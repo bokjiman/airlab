@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>학대와 정서 인식</title>
+<style>
+  @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.css");
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+  :root{
+    --font-display:'SF Pro Text',-apple-system,BlinkMacSystemFont,'Pretendard Variable',Pretendard,'Inter',system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+    --font-text:'SF Pro Text',-apple-system,BlinkMacSystemFont,'Pretendard Variable',Pretendard,'Inter',system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+    --white:#ffffff; --off:#f4f7fb; --ink:#20262e; --mid:#46505c; --light:#828d9b; --xlight:#aab4c1;
+    --rule:#e6ebf1; --coral:#e0573e; --coral-soft:#fdeee9;
+    --sky:#3f86c4; --sky-deep:#2f6fa8; --sky-bright:#6cb0e4; --sky-soft:#e8f1fa; --sky-soft2:#f2f8fd;
+    --mint:#3fa88a; --mint-soft:#e6f5f0; --amber:#c78a1e; --amber-soft:#fbf1dc;
+    --shadow-card:0 1px 2px rgba(36,64,102,0.04),0 10px 30px rgba(36,64,102,0.06);
+    --shadow-soft:0 1px 2px rgba(36,64,102,0.03),0 4px 14px rgba(36,64,102,0.05);
+    --r-sm:10px; --r-md:14px; --r-lg:20px; --r-pill:980px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:var(--font-text);color:var(--ink);background:var(--white);
+    line-height:1.7;font-size:15.5px;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;}
+  ::selection{background:var(--sky-bright);color:#fff}
+  .stripe{display:flex;height:3px;width:100%}
+  .stripe span{flex:1}
+  .stripe .s1{background:var(--sky-deep)}.stripe .s2{background:var(--sky)}.stripe .s3{background:var(--sky-bright)}
+  .stripe .s4{background:var(--sky)}.stripe .s5{background:var(--sky-deep)}
+  /* NAV */
+  nav{position:sticky;top:0;z-index:200;background:rgba(255,255,255,0.78);
+    -webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--rule);}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:54px;max-width:1180px;margin:0 auto;gap:1rem;}
+  .nav-logo{font-family:var(--font-display);font-weight:600;font-size:.95rem;letter-spacing:-.01em;color:var(--ink);display:flex;align-items:center;gap:.55rem;text-decoration:none;flex-shrink:0;}
+  .nav-logo-dot{display:flex;gap:3px;align-items:center}
+  .nav-logo-dot span{display:block;width:6px;height:6px;border-radius:50%}
+  .nav-logo-dot .d1{background:var(--sky-deep)}.nav-logo-dot .d2{background:var(--sky)}.nav-logo-dot .d3{background:var(--sky-bright)}
+  .nav-links{display:flex;gap:1.1rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+  .nav-links a{font-size:.78rem;letter-spacing:-.01em;color:var(--mid);text-decoration:none;font-weight:400;transition:color .15s;}
+  .nav-links a:hover{color:var(--sky-deep)}
+  .nav-actions{display:flex;gap:.5rem;flex-shrink:0}
+  .tool-btn{background:var(--sky-deep);color:#fff;border:none;padding:6px 13px;border-radius:var(--r-pill);font-size:.74rem;font-weight:600;cursor:pointer;transition:.18s;font-family:inherit;}
+  .tool-btn:hover{background:var(--sky)}
+  .tool-btn.ghost{background:transparent;color:var(--sky-deep);border:1px solid var(--rule);}
+  .tool-btn.ghost:hover{background:var(--hover-bg,#eef5fc);border-color:var(--sky-bright)}
+  /* HERO */
+  .hero{position:relative;overflow:hidden;}
+  .hero::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,var(--sky-soft) 0%,rgba(243,248,253,0.5) 46%,#fff 82%);z-index:-1;}
+  .hero-inner{max-width:1180px;margin:0 auto;padding:52px 2rem 60px;}
+  .overline{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--font-text);font-size:.66rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--sky-deep);margin-bottom:20px;}
+  .overline::before{content:'';width:26px;height:1.5px;background:var(--sky);}
+  .hero h1{margin:0;font-family:var(--font-display);font-size:clamp(28px,4.6vw,50px);line-height:1.08;font-weight:600;letter-spacing:-.03em;color:var(--ink);}
+  .hero h1 em{color:var(--sky-deep);font-style:normal;font-weight:600;}
+  .hero .citation{margin-top:20px;color:var(--light);font-size:13.5px;font-family:'Inter',var(--font-text);border-left:2px solid var(--sky-bright);padding-left:14px;line-height:1.6;}
+  .hero .citation em{color:var(--mid);font-style:italic;}
+  .hero .subtitle{max-width:900px;margin-top:22px;color:var(--mid);font-size:16.5px;line-height:1.68;}
+  .hero .subtitle strong{color:var(--ink);font-weight:600;}
+  .hero-meta{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap;}
+  .hero-meta .stat{background:rgba(255,255,255,0.7);border:1px solid var(--rule);border-radius:var(--r-md);padding:12px 18px;box-shadow:var(--shadow-soft);}
+  .hero-meta .stat .num{font-family:var(--font-display);font-size:20px;font-weight:600;color:var(--sky-deep);display:block;line-height:1.1;letter-spacing:-.02em;}
+  .hero-meta .stat .lbl{font-size:11px;color:var(--light);letter-spacing:.04em;margin-top:4px;}
+  /* CONTAINER */
+  .container{max-width:1180px;margin:0 auto;padding:20px 2rem 96px}
+  .section-head{display:flex;align-items:flex-start;gap:16px;margin:72px 0 24px;padding-bottom:14px;border-bottom:1px solid var(--rule);}
+  .section-head:first-of-type{margin-top:36px}
+  .section-num{font-family:var(--font-display);font-size:15px;font-weight:800;color:#fff;background:var(--sky-deep);min-width:44px;height:30px;padding:0 10px;border-radius:var(--r-pill);display:flex;align-items:center;justify-content:center;letter-spacing:.02em;flex-shrink:0;margin-top:1px;}
+  .section-title-block{flex:1}
+  .section-title-block h2{margin:0;font-family:var(--font-display);color:var(--ink);font-size:24px;font-weight:700;letter-spacing:-.03em;line-height:1.3;}
+  .section-subtitle{margin:3px 0 0;color:var(--light);font-size:13px;font-weight:300;}
+  .panel{background:var(--white);border:1px solid var(--rule);border-radius:var(--r-md);padding:26px 30px;margin-bottom:16px;box-shadow:var(--shadow-soft);}
+  .panel p{margin:0 0 12px}
+  .panel p:last-child{margin-bottom:0}
+  strong{color:var(--sky-deep);font-weight:600}
+  /* SUBHEAD */
+  .subhead{display:flex;align-items:center;gap:12px;margin:36px 0 14px;flex-wrap:wrap;}
+  .subhead .code{font-family:var(--font-display);font-weight:600;color:#fff;background:var(--sky);font-size:12.5px;padding:4px 11px;border-radius:var(--r-pill);flex-shrink:0;letter-spacing:.01em;}
+  .subhead h3{margin:0;font-family:var(--font-display);font-size:18px;font-weight:600;color:var(--ink);letter-spacing:-.02em;}
+  .subhead .en{font-size:12.5px;color:var(--light);font-family:'Inter',var(--font-text);font-style:italic;}
+  .verdict{margin-left:auto;flex-shrink:0;font-size:11px;font-weight:600;padding:4px 12px;border-radius:var(--r-pill);letter-spacing:.02em;}
+  .verdict.weak{background:var(--coral-soft);color:var(--coral)}
+  .verdict.promising{background:var(--sky-soft);color:var(--sky-deep)}
+  .verdict.mixed{background:var(--amber-soft);color:var(--amber)}
+  .verdict.new{background:var(--mint-soft);color:var(--mint)}
+  /* CONDITION CARD (filled header bar) */
+  .condition{background:var(--white);border:1px solid var(--rule);border-radius:var(--r-lg);overflow:hidden;margin:20px 0;box-shadow:var(--shadow-card);}
+  .condition-header{background:linear-gradient(135deg,var(--sky-deep) 0%,#255d8f 100%);color:#fff;padding:18px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+  .num-circle{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:800;font-size:18px;color:#fff;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,0.15);}
+  .num-circle.weak{background:var(--coral)}
+  .num-circle.promising{background:var(--mint)}
+  .num-circle.newm{background:var(--sky-bright)}
+  .cond-titles{flex:1;min-width:0}
+  .cond-code{font-family:'Inter',var(--font-text);font-size:10.5px;font-weight:600;letter-spacing:.14em;color:var(--sky-bright);text-transform:uppercase;}
+  .cond-titles h3{margin:1px 0 0;font-family:var(--font-display);font-size:18px;font-weight:700;color:#fff;letter-spacing:-.02em;}
+  .cond-en{font-family:'Inter',var(--font-text);font-style:italic;font-size:12.5px;color:#bcd6ee;}
+  .condition-header .verdict{margin-left:auto;}
+  .condition-body{padding:22px 26px;}
+  .condition-body>p{margin:0 0 12px}
+  .condition-body>p:last-child{margin-bottom:0}
+  .plain-meaning{background:var(--sky-soft);border-radius:var(--r-sm);padding:14px 16px;margin:0 0 14px;font-size:15px;font-weight:600;color:var(--sky-deep);line-height:1.5;}
+  .plain-meaning::before{content:'쉽게 풀면';display:block;font-family:'Inter',var(--font-text);font-size:10.5px;font-weight:700;letter-spacing:.12em;color:var(--sky);margin-bottom:5px;text-transform:uppercase;}
+  /* QUOTE */
+  .quote-box{background:var(--sky-soft2);border-left:3px solid var(--sky);padding:16px 20px;margin:16px 0;border-radius:0 var(--r-sm) var(--r-sm) 0;
+    font-family:'Inter',var(--font-text);font-style:italic;color:var(--mid);font-size:14.5px;line-height:1.68;}
+  .quote-box .attr{display:block;margin-top:8px;font-style:normal;font-size:12px;color:var(--xlight);}
+  .quote-box .trans{display:block;margin-top:10px;padding-top:10px;border-top:1px dashed #d4e3f2;font-family:var(--font-text);font-style:normal;font-size:13.5px;color:var(--ink);line-height:1.68;}
+  .quote-box .trans strong{color:var(--sky-deep);}
+  /* CALLOUT */
+  .callout{border-radius:var(--r-md);padding:16px 20px;margin:16px 0;font-size:14px;line-height:1.68;}
+  .callout.sky{background:var(--sky-soft);border-left:3px solid var(--sky);}
+  .callout.warm{background:var(--amber-soft);border-left:3px solid var(--amber);}
+  .callout.danger{background:var(--coral-soft);border-left:3px solid var(--coral);}
+  .callout.sage{background:var(--mint-soft);border-left:3px solid var(--mint);}
+  .callout strong{color:var(--ink);}
+  .callout-label{display:inline-block;font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:7px;padding:2px 9px;border-radius:var(--r-pill);}
+  .sky .callout-label{background:var(--sky-deep);color:#fff}
+  .warm .callout-label{background:var(--amber);color:#fff}
+  .danger .callout-label{background:var(--coral);color:#fff}
+  .sage .callout-label{background:var(--mint);color:#fff}
+  /* PAPER META CARD */
+  .paper-meta{background:linear-gradient(135deg,var(--sky-deep) 0%,#255d8f 100%);color:#fff;border-radius:var(--r-lg);padding:32px 34px;margin:20px 0;position:relative;overflow:hidden;box-shadow:var(--shadow-card);}
+  .paper-meta::before{content:'';position:absolute;right:-50px;top:-50px;width:190px;height:190px;border-radius:50%;background:rgba(108,176,228,0.18);}
+  .paper-meta-grid{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;margin-top:18px;}
+  .paper-meta-item .label{font-size:10px;color:var(--sky-bright);letter-spacing:.18em;text-transform:uppercase;font-weight:600;margin-bottom:6px;}
+  .paper-meta-item .value{font-size:14.5px;color:#eaf2fa;line-height:1.5;}
+  .paper-meta h3{margin:0 0 4px;font-family:var(--font-display);color:#fff;font-size:20px;font-weight:600;letter-spacing:-.02em;}
+  .paper-meta .sub{color:var(--sky-bright);font-style:italic;font-size:14px;font-family:'Inter',var(--font-text);}
+  /* FIGURE */
+  .figure-block{background:var(--white);border:1px solid var(--rule);border-radius:var(--r-md);padding:20px 22px;margin:20px 0;box-shadow:var(--shadow-soft);}
+  .figure-block .fig-title{font-family:var(--font-display);font-size:13.5px;font-weight:600;color:var(--ink);letter-spacing:-.01em;margin-bottom:4px;}
+  .fig-orig{text-align:center;background:var(--off);border:1px solid var(--rule);border-radius:var(--r-sm);padding:14px;margin:8px 0 4px;}
+  .fig-orig img{max-width:100%;height:auto;border-radius:6px;}
+  .fig-tag{display:inline-block;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:2px 10px;border-radius:var(--r-pill);margin-bottom:8px;}
+  .fig-tag.orig{background:var(--off);color:var(--light);border:1px solid var(--rule);}
+  .fig-tag.kr{background:var(--sky-soft);color:var(--sky-deep);}
+  .fig-cap{font-size:12px;color:var(--light);line-height:1.55;margin:6px 2px 0;}
+  .fig-kr{background:var(--sky-soft2);border:1px solid var(--rule);border-radius:var(--r-sm);padding:16px 14px 8px;margin-top:14px;text-align:center;}
+  .fig-implies{background:var(--sky-soft);border-radius:var(--r-sm);padding:13px 16px;margin-top:12px;font-size:13.5px;line-height:1.7;color:var(--mid);}
+  .fig-implies b{color:var(--sky-deep);}
+  .stat-inline{display:inline-block;background:var(--sky-deep);color:#fff;font-weight:600;font-size:12.5px;padding:1px 10px;border-radius:var(--r-pill);margin:0 2px;}
+  /* MINI TABLE */
+  .mini-table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0;}
+  .mini-table th{background:var(--off);font-weight:600;padding:9px 11px;text-align:left;border-bottom:2px solid var(--rule);color:var(--mid);}
+  .mini-table td{padding:8px 11px;border-bottom:1px solid var(--rule);}
+  .mini-table tr.hi td{background:var(--sky-soft2);font-weight:500;}
+  /* MOD GRID */
+  .mod-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0;}
+  .mod-card{background:var(--white);border:1px solid var(--rule);border-radius:var(--r-md);padding:18px 20px;box-shadow:var(--shadow-soft);border-top:3px solid var(--sky);}
+  .mod-card.risk{border-top-color:var(--coral)}
+  .mod-card.protect{border-top-color:var(--mint)}
+  .mod-card h4{margin:0 0 2px;font-family:var(--font-display);font-size:15px;font-weight:600;color:var(--ink);letter-spacing:-.01em;}
+  .mod-card .en{font-family:'Inter',var(--font-text);font-style:italic;font-size:12px;color:var(--light);margin-bottom:8px}
+  .mod-card p{margin:0;font-size:13.5px;line-height:1.62}
+  .mod-card .keynum{display:inline-block;margin-top:8px;background:var(--sky-soft);color:var(--sky-deep);font-weight:600;font-size:12px;padding:2px 11px;border-radius:var(--r-pill);}
+  /* PHRASES */
+  .phrase-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:8px 0;}
+  .phrase{background:var(--white);border:1px solid var(--rule);border-radius:var(--r-md);padding:18px 22px;box-shadow:var(--shadow-soft);}
+  .phrase.span2{grid-column:1 / -1;}
+  .phrase .en{font-family:'Inter',var(--font-text);font-style:italic;font-size:14.5px;color:var(--ink);line-height:1.62;}
+  .phrase .kr{margin-top:8px;font-size:13.5px;color:var(--sky-deep);line-height:1.62;font-weight:500;}
+  .phrase .why{margin-top:10px;padding-top:10px;border-top:1px dashed var(--rule);font-size:12.5px;color:var(--mid);line-height:1.6;}
+  .phrase .why b{color:var(--mint);font-weight:600;}
+  /* REFLECTION / WORKSHEET */
+  .reflection{background:var(--amber-soft);border:1px solid #f0e0bf;border-radius:var(--r-md);padding:16px 20px;margin-top:16px;}
+  .reflection h4{margin:0 0 10px;font-size:13px;font-weight:600;color:var(--amber);letter-spacing:.02em;}
+  .reflection h4::before{content:"\1F4A1  "}
+  .reflection ul{margin:0;padding-left:20px}
+  .reflection li{margin-bottom:6px;font-size:14px;line-height:1.62;color:var(--mid)}
+  .worksheet{background:var(--white);border:1px dashed var(--sky);border-radius:var(--r-md);padding:20px 24px;margin:14px 0;box-shadow:var(--shadow-soft);}
+  .worksheet h4{margin:0 0 8px;font-family:var(--font-display);color:var(--ink);font-size:15px;font-weight:600;}
+  .worksheet .prompt{font-size:14px;color:var(--mid);margin-bottom:12px;line-height:1.62;}
+  .worksheet textarea{width:100%;min-height:88px;border:1.5px solid var(--rule);border-radius:var(--r-sm);padding:12px 14px;font-family:inherit;font-size:14px;line-height:1.6;resize:vertical;background:var(--sky-soft2);color:var(--ink);transition:.18s;}
+  .worksheet textarea:focus{outline:none;border-color:var(--sky);box-shadow:0 0 0 3px rgba(63,134,196,0.15);background:#fff;}
+  .save-status{display:inline-block;font-size:11.5px;color:var(--mint);margin-top:6px;opacity:0;transition:opacity .3s;}
+  .save-status.show{opacity:1}
+  /* CLOSING */
+  .closing{background:linear-gradient(135deg,var(--sky-deep) 0%,#22537f 100%);color:#fff;border-radius:var(--r-lg);padding:38px 40px;margin-top:60px;position:relative;overflow:hidden;box-shadow:var(--shadow-card);}
+  .closing::before{content:'';position:absolute;right:-70px;bottom:-70px;width:230px;height:230px;border-radius:50%;background:rgba(108,176,228,0.18);}
+  .closing-inner{position:relative;z-index:1}
+  .closing h2{font-family:var(--font-display);color:var(--sky-bright);margin:0 0 14px;font-size:21px;font-weight:600;letter-spacing:-.02em;}
+  .closing p{color:#e6eef7;font-size:15px;line-height:1.72;margin:0 0 12px;}
+  .closing p strong{color:#fff;}
+  .closing .signature{margin-top:20px;padding-top:18px;border-top:1px solid rgba(255,255,255,0.18);font-family:'Inter',var(--font-text);font-style:italic;color:var(--sky-bright);font-size:13px;}
+  .footer{text-align:center;padding:28px 20px;color:var(--xlight);font-size:12px;border-top:1px solid var(--rule);margin-top:30px;}
+  svg text{font-family:var(--font-text);}
+  @media print{nav,.tool-btn{display:none!important}
+    .hero::before,.paper-meta,.closing{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .panel,.callout,.reflection,.phrase,.figure-block,.mod-card{break-inside:avoid}
+    body{font-size:11pt;line-height:1.55}.container{padding:20px}}
+  @media (max-width:900px){.mod-grid,.paper-meta-grid,.phrase-grid{grid-template-columns:1fr}
+    .nav-links{display:none}}
+  /* ════════ AIR Lab theme: navy → recovery-teal (synced with index) ════════ */
+  :root{ --sky:#2d6a9f; --sky-deep:#1f4e79; --sky-bright:#7fa9d1; --sky-soft:#e9eff6; --sky-soft2:#f4f7fb; --sky-soft-2:#f4f7fb; --mint:#3a9a8f; --mint-soft:#eaf5f2; --hover-bg:#eef3f9; }
+  .stripe{background:linear-gradient(90deg,#1f4e79 0%,#2d6a9f 45%,#3a9a8f 100%)}
+  .stripe span{background:transparent!important}
+  .nav-logo-dot .d3{background:#3a9a8f}
+  .hero{isolation:isolate}
+  .hero::before{background:radial-gradient(120% 140% at 88% 0%, rgba(58,154,143,0.38) 0%, rgba(58,154,143,0) 55%), linear-gradient(100deg, #15324f 0%, #1c4a73 48%, #22655f 100%)!important}
+  .overline{color:#9fd3ca!important}
+  .overline::before{background:#8cc7bd!important}
+  .hero h1{color:#fff!important}
+  .hero h1 em{color:#bfe6df!important}
+  .hero .citation{color:#b7c9da!important;border-left-color:#8cc7bd!important}
+  .hero .citation em{color:#d6e5f2!important}
+  .hero .citation a{color:#bfe6df!important}
+  .hero .subtitle{color:#d2e0ec!important}
+  .hero .subtitle strong,.hero .subtitle b{color:#fff!important}
+  .hero .subtitle em{color:#bfe6df}
+  .hero .stat{background:rgba(255,255,255,0.08)!important;border-color:rgba(255,255,255,0.2)!important;box-shadow:none!important;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+  .hero .stat .num{color:#fff!important}
+  .hero .stat .lbl{color:#a9c1d6!important}
+  .paper-meta,.condition-header{background:linear-gradient(120deg,#1c4a73 0%,#22655f 100%)!important}
+  .section-num{background:linear-gradient(120deg,#1f4e79 0%,#2d7d78 100%)!important}
+
+  /* ════════ figure originals + line-drawing helpers ════════ */
+  .fig-orig a{display:block}
+  .fig-orig img{display:block;margin:0 auto;background:#fff}
+  .fig-lic{font-size:11.5px;color:var(--light);line-height:1.55;margin:8px 2px 0;text-align:left}
+  .fig-lic a{color:var(--sky-deep)}
+  .guide-list{margin:6px 0 0;padding-left:20px}
+  .guide-list li{margin-bottom:5px}
+  .mini-table td.num,.mini-table th.num{text-align:right;font-variant-numeric:tabular-nums}
+  .mini-table td small{color:var(--light)}
+  .tbl-wrap{overflow-x:auto}
+  .three-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin:16px 0}
+  @media (max-width:900px){.three-grid{grid-template-columns:1fr}}
+  svg .ink{stroke:#20262e;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  svg .inkthin{stroke:#46505c;stroke-width:1.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+  .guide-list{margin:6px 0 0;padding-left:20px}
+  .num-chip{display:inline-block;background:var(--off);border:1px solid var(--rule);border-radius:999px;padding:1px 9px;font-size:12px;color:var(--mid);margin:0 2px}
+  .two-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+  @media (max-width:900px){.two-grid{grid-template-columns:1fr}}
+  .fig-orig img{width:100%;max-width:880px}
+</style>
+
+
+</head>
+<body id="top">
+<div class="stripe"><span class="s1"></span><span class="s2"></span><span class="s3"></span><span class="s4"></span><span class="s5"></span></div>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="../index.html">
+      <span class="nav-logo-dot"><span class="d1"></span><span class="d2"></span><span class="d3"></span></span>
+      AIR Lab · Journal Club
+    </a>
+    <ul class="nav-links">
+      <li><a href="#paper">논문 소개</a></li>
+      <li><a href="#intro">배경</a></li>
+      <li><a href="#methods">방법</a></li>
+      <li><a href="#accuracy">정확도</a></li>
+      <li><a href="#association">상관</a></li>
+      <li><a href="#rt">반응시간</a></li>
+      <li><a href="#narrative">서술 종합</a></li>
+      <li><a href="#disc">논의</a></li>
+      <li><a href="#phrases">명문장</a></li>
+      <li><a href="#ourstudy">우리 연구</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="tool-btn ghost" onclick="window.print()">인쇄</button>
+      <button class="tool-btn" onclick="saveAll()">저장</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="overline">Fuchs et al. 2026 · Journal Club</div>
+    <h1>학대를 겪은 사람은 표정을 못 읽는가:<br><em>"전반적 결손"에서 "작고 특정한 변화"로 다시 그린 정서 인식의 지도</em></h1>
+    <div class="citation">Fuchs, F. O., Konrad, A. C., Kanske, P., Geyer, L., &amp; Trautmann, S. (2026). The association between childhood maltreatment and emotion recognition: A systematic review and meta-analysis. <em>Journal of Psychopathology and Clinical Science</em>. Advance online publication. https://doi.org/10.1037/abn0001173</div>
+    <p class="subtitle">아동기 학대가 다른 사람의 감정을 읽는 능력, 즉 <strong>정서 인식(emotion recognition, ER)</strong>을 손상시킨다는 주장은 학대와 대인관계 어려움을 잇는 매력적인 설명입니다. 이 메타분석은 성인 40편의 연구를 모아 그 주장을 정확도와 반응시간, 집단 비교와 연속 상관으로 나누어 다시 따집니다. 읽을 때는 세 가지를 따라가면 됩니다: 효과는 얼마나 큰가, 왜 <strong>중립 표정과 혐오 표정</strong>에서만 차이가 보이는가, 그리고 왜 <strong>집단 비교에서는 유의하고 상관에서는 유의하지 않은가</strong>.</p>
+    <div class="hero-meta">
+      <div class="stat"><span class="num">40편</span><div class="lbl">성인 6,369명 · 메타분석 31편 + 서술 종합 9편</div></div>
+      <div class="stat"><span class="num">g = −0.13</span><div class="lbl">정확도 집단 차이 (고학대 &lt; 저학대)</div></div>
+      <div class="stat"><span class="num">−0.28 · −0.32</span><div class="lbl">중립 표정 · 혐오 표정의 집단 차이</div></div>
+      <div class="stat"><span class="num">r = −.03</span><div class="lbl">학대 수준과 정확도의 상관 (유의하지 않음)</div></div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+<div style="padding:1.3rem 0 0;font-size:0.8rem;color:var(--light);"><a href="../journal-club.html" style="color:var(--sky-deep);text-decoration:none;font-weight:500;">Journal Club</a><span style="margin:0 0.45rem;color:var(--xlight);">/</span>Fuchs et al. (2026)</div>
+
+<!-- §01 -->
+<div class="section-head" id="paper">
+  <div class="section-num">01</div>
+  <div class="section-title-block"><h2>논문 소개</h2><p class="section-subtitle">매력적인 기제 가설을 작은 효과로 재조정하기</p></div>
+</div>
+
+<div class="panel">
+  <p>아동기 학대가 왜 성인기의 관계 어려움과 정신건강 문제로 이어지는가에 대한 설명 가운데, <strong>사회인지</strong>는 가장 직관적인 후보입니다. 그중 정서 인식은 다른 사람의 표정에서 감정을 지각하고 해석하는 능력으로, 정서적 공감, 사회적 상호작용의 예측, 관계 형성과 유지의 기반이 됩니다. 정서 인식의 이상은 조현병, 자폐 스펙트럼, 주요우울, PTSD 등 여러 장애에서 관찰되어 <strong>진단 횡단적</strong> 의미도 가집니다.</p>
+  <p>그런데 개별 연구의 결과는 엇갈려 왔습니다. 학대를 겪은 아동이 분노와 공포에 더 민감하다는 연구가 있는가 하면, 아무 차이가 없다는 연구, 긍정 정서를 덜 정확히 인식한다는 연구도 있습니다. 성인만을 다룬 선행 리뷰는 체계적 고찰 한 편(Bérubé et al., 2023)뿐이었습니다. 독일 함부르크 의대와 드레스덴 공대 연구팀은 이 질문에 처음으로 <strong>성인 대상의 정량적 통합</strong>을 시도합니다.</p>
+  <p>이 논문의 결론은 극적이지 않습니다. 그래서 오히려 좋은 세미나 텍스트입니다. 효과는 <strong>작고</strong>, 특정 정서에 <strong>국한되며</strong>, 분석 방식에 따라 <strong>나타났다 사라집니다</strong>. 저자들은 이 결과를 "학대가 정서 인식을 망가뜨린다"는 단순한 이야기 대신 "개인과 맥락 요인이 얽힌 복합적 관계"로 정리합니다. 작은 효과와 엇갈리는 결과를 정직하게 해석하는 법을 배우기에 적합합니다.</p>
+</div>
+
+<div class="paper-meta">
+  <h3>The Association Between Childhood Maltreatment and Emotion Recognition: A Systematic Review and Meta-Analysis</h3>
+  <div class="sub">Fée O. Fuchs · Annika C. Konrad · Philipp Kanske · Leonie Geyer · Sebastian Trautmann (Medical School Hamburg · TUD Dresden University of Technology)</div>
+  <div class="paper-meta-grid">
+    <div class="paper-meta-item"><div class="label">Journal</div><div class="value">Journal of Psychopathology and Clinical Science (APA, 구 Journal of Abnormal Psychology; SSCI). 온라인 선출판 2026년 10월 15일 · 권·호·쪽수는 확인 필요</div></div>
+    <div class="paper-meta-item"><div class="label">Type</div><div class="value">사전등록(PROSPERO CRD42023453095) 체계적 고찰과 다수준 메타분석(CHE 모형 + 강건 분산 추정). 자료와 코드 OSF 공개</div></div>
+    <div class="paper-meta-item"><div class="label">Core claim</div><div class="value">아동기 학대는 성인기 정서 인식의 미묘하고 정서 특정적인 변화와 연관되며, 그 관계는 개인과 맥락 요인에 의해 형성되는 복합적 관계이다</div></div>
+  </div>
+</div>
+
+<div class="quote-box">
+  "These results suggest that childhood maltreatment is linked to subtle, emotion-specific alterations in adult emotion recognition, highlighting its long-term relevance and pointing to a complex, multifactorial relationship shaped by individual and contextual influences."
+  <span class="trans">이 결과는 아동기 학대가 성인기 정서 인식의 <strong>미묘하고 정서 특정적인 변화</strong>와 연관됨을 시사하며, 그 장기적 관련성을 부각하는 동시에 개인적·맥락적 영향에 의해 형성되는 <strong>복합적이고 다요인적인 관계</strong>를 가리킨다.</span>
+  <span class="attr">출처: Abstract</span>
+</div>
+
+<div class="callout sky">
+  <span class="callout-label">🧭 길잡이 · 이 메타분석의 세 가지 목표</span><br>
+  <strong>목표 1.</strong> 성인기 전반적 학대와 정서 인식의 연관을 정량화한다.<br>
+  <strong>목표 2.</strong> 특정 정서(분노, 공포, 슬픔, 행복, 혐오, 놀람, 중립 등)별로 인식의 차이가 있는지 본다.<br>
+  <strong>목표 3.</strong> 학대 하위유형(신체·정서·성학대, 신체·정서방임)에 따라 차이가 있는지 본다.
+</div>
+
+<!-- §02 -->
+<div class="section-head" id="intro">
+  <div class="section-num">02</div>
+  <div class="section-title-block"><h2>배경: 두 가지 이론적 예측</h2><p class="section-subtitle">Hypervigilance vs. deprivation</p></div>
+</div>
+
+<div class="panel">
+  <p>서론은 학대가 정서 인식에 영향을 미치는 경로로 두 가지 신경인지적 적응을 듭니다. 첫째, 학대 노출은 정서 처리 회로의 발달을 바꾸며, 특히 위협 단서에 대한 <strong>편도체 반응성</strong>을 높일 수 있습니다(McCrory et al., 2011). 둘째, 적대적인 양육 환경에 반복 노출되면 정서 자극으로 주의가 쏠리거나 반대로 피하는 <strong>학습된 주의 편향</strong>이 생길 수 있습니다(Pollak, 2008). 이 기제들은 분노와 공포처럼 위협과 관련된 정서에 대한 과민성으로 이어질 수 있고, 그 과민성은 위험한 환경에서는 빠른 위협 탐지로 안전에 도움이 되었을 수 있습니다.</p>
+  <p>여기에 McLaughlin 등(2015)의 <strong>위협-박탈 차원 모형</strong>이 더해집니다. 신체학대를 겪은 아동은 분노와 공포에 과잉경계를 보이고 분노 자극에 더 빨리 반응하며 위협을 인식하는 데 더 적은 맥락 정보로도 충분한 반면, 방임된 아동은 정서 인식의 정확도가 낮고 정서들을 구별하는 데 어려움을 보인다는 연구들이 있습니다. 이 분화된 예측이 성인기까지 유지되는지가 이 논문의 질문입니다.</p>
+</div>
+
+<div class="figure-block">
+  <div class="fig-title">서론의 두 가지 예측을 한눈에</div>
+  <span class="fig-tag kr">AIR Lab 개념도</span>
+  <div class="fig-kr">
+  <svg viewBox="0 0 900 300" width="100%" style="max-width:900px" role="img" aria-label="위협과 박탈의 예측 비교">
+    <defs><marker id="arF" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#46505c"/></marker></defs>
+    <g font-size="13">
+      <rect x="20" y="20" width="420" height="260" rx="16" fill="#fff" stroke="#e0573e"/>
+      <text x="230" y="48" text-anchor="middle" font-weight="700" fill="#e0573e">위협 경로 (학대)</text>
+      <circle cx="90" cy="120" r="30" class="inkthin"/><path d="M76 110 l8 4 M104 110 l-8 4" class="ink"/><path d="M78 134 Q90 126 102 134" class="inkthin"/>
+      <text x="90" y="172" text-anchor="middle" fill="#46505c" font-size="12">화난 얼굴</text>
+      <line x1="130" y1="120" x2="186" y2="120" stroke="#46505c" stroke-width="1.6" marker-end="url(#arF)"/>
+      <ellipse cx="250" cy="120" rx="58" ry="32" fill="#fdeee9" stroke="#e0573e"/><text x="250" y="116" text-anchor="middle" fill="#20262e" font-size="12">편도체 반응↑</text><text x="250" y="134" text-anchor="middle" fill="#20262e" font-size="12">주의 편향</text>
+      <line x1="310" y1="120" x2="346" y2="120" stroke="#46505c" stroke-width="1.6" marker-end="url(#arF)"/>
+      <text x="392" y="114" text-anchor="middle" fill="#e0573e" font-weight="700" font-size="12.5">빨리 본다</text><text x="392" y="132" text-anchor="middle" fill="#e0573e" font-size="12">분노·공포</text>
+      <text x="230" y="214" text-anchor="middle" fill="#46505c" font-size="12.5">예측: 위협 정서에 더 민감하고 더 빠름</text>
+      <text x="230" y="236" text-anchor="middle" fill="#46505c" font-size="12.5">애매한 단서를 위협으로 읽는 경향</text>
+      <rect x="460" y="20" width="420" height="260" rx="16" fill="#fff" stroke="#3a9a8f"/>
+      <text x="670" y="48" text-anchor="middle" font-weight="700" fill="#3a9a8f">박탈 경로 (방임)</text>
+      <circle cx="530" cy="120" r="30" class="inkthin"/><circle cx="520" cy="114" r="2.6" fill="#20262e"/><circle cx="540" cy="114" r="2.6" fill="#20262e"/><path d="M520 132 h20" class="inkthin"/>
+      <text x="530" y="172" text-anchor="middle" fill="#46505c" font-size="12">표정을 보여 줄</text><text x="530" y="188" text-anchor="middle" fill="#46505c" font-size="12">어른이 적다</text>
+      <line x1="570" y1="120" x2="626" y2="120" stroke="#46505c" stroke-width="1.6" marker-end="url(#arF)"/>
+      <ellipse cx="690" cy="120" rx="58" ry="32" fill="#eaf5f2" stroke="#3a9a8f"/><text x="690" y="116" text-anchor="middle" fill="#20262e" font-size="12">학습 기회↓</text><text x="690" y="134" text-anchor="middle" fill="#20262e" font-size="12">모델링 부족</text>
+      <line x1="750" y1="120" x2="786" y2="120" stroke="#46505c" stroke-width="1.6" marker-end="url(#arF)"/>
+      <text x="832" y="114" text-anchor="middle" fill="#3a9a8f" font-weight="700" font-size="12.5">덜 정확</text><text x="832" y="132" text-anchor="middle" fill="#3a9a8f" font-size="12">구별 어려움</text>
+      <text x="670" y="214" text-anchor="middle" fill="#46505c" font-size="12.5">예측: 전반적 정확도가 낮고</text>
+      <text x="670" y="236" text-anchor="middle" fill="#46505c" font-size="12.5">정서들 사이의 구별이 어렵다</text>
+    </g>
+  </svg>
+  </div>
+  <div class="fig-implies"><b>이게 무슨 뜻인가.</b> 두 경로는 서로 다른 결과를 예측합니다. 위협 경로라면 학대 경험자는 위협 정서를 <b>더 잘, 더 빨리</b> 읽을 수도 있습니다. 박탈 경로라면 전반적으로 <b>덜 정확</b>해야 합니다. 그래서 "학대 경험자는 정서 인식이 떨어진다"는 한 문장은 이론적으로 너무 거칩니다. 이 메타분석이 정서 종류와 학대 하위유형을 따로 분석하려 한 이유가 여기에 있습니다. 결과를 미리 말하면, 위협 정서에서의 특이성은 확인되지 않았고 하위유형 차이도 검정력 부족으로 판단하기 어려웠습니다.</div>
+</div>
+
+<!-- §03 -->
+<div class="section-head" id="methods">
+  <div class="section-num">03</div>
+  <div class="section-title-block"><h2>방법: 네 개의 메타분석으로 나누기</h2><p class="section-subtitle">Accuracy vs RT × group difference vs association</p></div>
+</div>
+
+<div class="panel">
+  <p><strong>포함기준.</strong> 18세 이상 성인 표본, 학대와 정서 인식의 연관을 보고한 연구, 동료심사 학술지에 실린 영어 논문, 정서적 얼굴 자극(성인 또는 아동 얼굴, 정지 또는 동영상)을 쓴 실험 과제로 정서 인식을 측정한 연구입니다. 학대는 18세 이전의 정서·신체·성학대 또는 정서·신체방임으로 정의했고, 초기 생활 스트레스나 ACEs처럼 넓은 구성개념은 이 학대 유형들을 구체적으로 지표화한 경우에만 포함했습니다. 점-탐침(dot-probe)이나 정서 Stroop처럼 자동적 주의나 암묵적 편향을 보는 과제는 제외했습니다. 원래 마음이론 측정으로 개발된 <strong>눈으로 마음 읽기 검사(RMET)</strong>는 부분적 얼굴 자극에 기반하고 정서 인식 과정을 포착한다는 근거가 있어 포함했습니다.</p>
+  <p><strong>검색과 선정.</strong> 2023년 9월에 검색하고 2025년 6월에 갱신했습니다(EBSCO 전체, PubMed, Web of Science). 911편에서 중복 410편을 빼고 501편의 초록을 검토해 390편을 제외했으며, 111편의 전문을 검토해 최종 40편을 포함했습니다. 정확도와 반응시간 외의 지표(적중률, 정서 강도 평정, 오분류)를 보고한 9편은 메타분석에서 빼고 서술 종합에만 넣었습니다. 나머지 <strong>31편이 337개 효과크기</strong>를 제공했습니다.</p>
+</div>
+
+<div class="callout danger">
+  <span class="callout-label">비판적 읽기 · 포함기준의 날짜 (확인 필요)</span><br>
+  방법 절의 포함기준에는 "2024년 5월 이전에 동료심사 학술지에 출간된" 논문이라고 적혀 있습니다. 그런데 검색은 2025년 6월에 갱신되었고, 원문 Table 1과 Table 2에는 Pfaltz 등(2025), Buisman 등(2024), Flechsenhar 등(2024) 같은 연구가 들어 있습니다. 포함기준의 날짜가 갱신 전 기준이 그대로 남은 것인지, 다른 의미인지는 원문에서 설명되지 않습니다. 인용할 때 검색 기간은 "2023년 9월 검색, 2025년 6월 갱신"으로 쓰는 편이 안전합니다.
+</div>
+
+<div class="figure-block">
+  <div class="fig-title">이 논문의 분석 설계: 2 × 2 = 네 개의 메타분석</div>
+  <span class="fig-tag kr">AIR Lab 재구성</span>
+  <div class="fig-kr">
+  <svg viewBox="0 0 900 330" width="100%" style="max-width:900px" role="img" aria-label="네 개의 메타분석 설계">
+    <g font-size="13">
+      <text x="340" y="32" text-anchor="middle" fill="#1f4e79" font-weight="700">집단 비교 (Hedges' g)</text>
+      <text x="340" y="50" text-anchor="middle" fill="#828d9b" font-size="11.5">고학대 vs 저학대: 학대 "발생"의 효과</text>
+      <text x="680" y="32" text-anchor="middle" fill="#1f4e79" font-weight="700">연속 상관 (Pearson r)</text>
+      <text x="680" y="50" text-anchor="middle" fill="#828d9b" font-size="11.5">학대 심각도와의 용량-반응</text>
+      <text x="90" y="130" text-anchor="middle" fill="#20262e" font-weight="700">정확도</text><text x="90" y="148" text-anchor="middle" fill="#828d9b" font-size="11.5">맞게 알아봤는가</text>
+      <text x="90" y="250" text-anchor="middle" fill="#20262e" font-weight="700">반응시간</text><text x="90" y="268" text-anchor="middle" fill="#828d9b" font-size="11.5">얼마나 빨리</text>
+      <rect x="180" y="70" width="320" height="110" rx="12" fill="#1f4e79"/>
+      <text x="340" y="104" text-anchor="middle" fill="#fff" font-weight="700" font-size="15">g = −0.13 (유의)</text>
+      <text x="340" y="128" text-anchor="middle" fill="#d6e5f2" font-size="12">18편 · 1,358명 · 효과크기 74개</text>
+      <text x="340" y="150" text-anchor="middle" fill="#d6e5f2" font-size="12">I² = 46%</text>
+      <rect x="520" y="70" width="320" height="110" rx="12" fill="#fff" stroke="#46505c"/>
+      <text x="680" y="104" text-anchor="middle" fill="#20262e" font-weight="700" font-size="15">r = −.03 (비유의)</text>
+      <text x="680" y="128" text-anchor="middle" fill="#46505c" font-size="12">14편 · 4,204명 · 효과크기 147개</text>
+      <text x="680" y="150" text-anchor="middle" fill="#46505c" font-size="12">I² = 86%</text>
+      <rect x="180" y="196" width="320" height="110" rx="12" fill="#fff" stroke="#46505c"/>
+      <text x="340" y="230" text-anchor="middle" fill="#20262e" font-weight="700" font-size="15">g = 0.07 (비유의)</text>
+      <text x="340" y="254" text-anchor="middle" fill="#46505c" font-size="12">9편 · 670명 · 효과크기 29개</text>
+      <text x="340" y="276" text-anchor="middle" fill="#46505c" font-size="12">I² = 65%</text>
+      <rect x="520" y="196" width="320" height="110" rx="12" fill="#fff" stroke="#46505c"/>
+      <text x="680" y="230" text-anchor="middle" fill="#20262e" font-weight="700" font-size="15">r = .021 (비유의)</text>
+      <text x="680" y="254" text-anchor="middle" fill="#46505c" font-size="12">3편(6개 표본) · 450명 · 효과크기 30개</text>
+      <text x="680" y="276" text-anchor="middle" fill="#46505c" font-size="12">I² = 85%</text>
+    </g>
+  </svg>
+  </div>
+  <div class="fig-implies"><b>이게 무슨 뜻인가.</b> 저자들은 효과크기 지표를 서로 무리하게 변환하지 않으려고, 집단 차이(g)와 연속 상관(r)을 <b>따로</b> 분석했습니다. 집단 차이는 학대 "발생"의 효과를, 상관은 용량-반응 관계를 반영한다는 논리입니다. 또 정확도(맞게 알아봤는가)와 반응시간(얼마나 빨리 처리하는가)은 서로 다른 처리 차원이고 속도-정확도 상충이 있을 수 있어 역시 따로 분석했습니다. 네 칸 가운데 <b>유의한 것은 왼쪽 위 한 칸뿐</b>입니다. 이 그림이 이 논문 전체의 요약입니다.</div>
+</div>
+
+<div class="panel">
+  <p><strong>통계 모형.</strong> 대부분의 연구가 여러 효과크기(학대 하위유형별, 정서별, 표본별)를 내므로, 연구 내 효과크기의 상관 구조를 직접 모형화하는 <strong>상관 위계 효과(correlated hierarchical effects, CHE) 모형</strong>(Pustejovsky &amp; Tipton, 2022)을 썼습니다. 연구 내 효과크기 사이의 표집 상관은 ρ = .6으로 가정했고, .3이나 .5로 바꾼 민감도 분석에서도 결과가 강건했습니다. 표준오차는 <strong>강건 분산 추정(RVE)</strong>으로, 소표본 보정은 CR2로 했고, 예측구간을 함께 보고했습니다. 영향 진단(Cook's distance, DFBETAS, hat 값)으로 이상치를 점검했고, 효과크기 의존성을 고려한 Egger 검정 변형으로 출판편향을 보았습니다.</p>
+</div>
+
+<div class="callout sky">
+  <span class="callout-label">🧪 용어 정리</span><br>
+  <strong>CHE 모형.</strong> 표준 3수준 모형은 수준별 분산을 독립으로 보지만, CHE는 같은 연구에서 나온 효과크기들이 서로 상관되어 있다고 보고 공분산 구조를 넣습니다. 모든 효과크기 쌍이 같은 상관(ρ)을 가진다는 단순화 가정을 씁니다.<br>
+  <strong>예측구간(prediction interval).</strong> 신뢰구간이 "평균 효과"의 불확실성이라면, 예측구간은 "다음에 수행될 연구 하나의 효과"가 떨어질 범위입니다. 이질성이 크면 평균이 유의해도 예측구간은 0을 넓게 포함할 수 있습니다.<br>
+  <strong>RMET.</strong> 눈 부위 사진만 보고 마음 상태를 고르는 과제. 원래 마음이론 측정이지만 정서 인식을 주로 포착한다는 근거가 있습니다.
+</div>
+
+<!-- §04 -->
+<div class="section-head" id="accuracy">
+  <div class="section-num">04</div>
+  <div class="section-title-block"><h2>결과 1: 정확도의 집단 차이는 작지만 유의하다</h2><p class="section-subtitle">Group differences in accuracy</p></div>
+</div>
+
+<div class="condition">
+  <div class="condition-header">
+    <div class="num-circle promising">1</div>
+    <div class="cond-titles"><div class="cond-code">Accuracy · Group difference</div><h3>고학대 집단은 정서를 조금 덜 정확히 인식한다</h3><div class="cond-en">g = −0.13, 95% CI [−0.256, −0.004], p = .04</div></div>
+    <span class="verdict mixed">작은 효과 · 경계적 유의</span>
+  </div>
+  <div class="condition-body">
+    <div class="plain-meaning">평균적으로 차이가 있긴 하지만, 두 집단 분포가 거의 겹칠 만큼 작다.</div>
+    <p>18편의 연구(1,358명, 효과크기 74개)에서 고학대 집단의 정서 인식 정확도가 저학대 집단보다 낮았습니다. 연구 간 분산은 사실상 0이었고(σ₁² = 0.000), 연구 내 분산은 0.057이었습니다. 이질성은 I² = 46%로 중간 수준이었고, <strong>95% 예측구간은 −0.613에서 0.354</strong>까지 넓게 퍼져 0을 포함했습니다. 출판편향의 증거는 없었고(p = .28), 나이, 성별, 임상 표본 여부, 과제 종류(RMET 대 기타)는 결과를 조절하지 않았습니다.</p>
+    <p>신뢰구간의 위쪽 끝이 −0.004로 0에 거의 붙어 있다는 점도 함께 보아야 합니다. 효과의 방향은 일관되지만, 크기는 Cohen의 관례로 "작은 효과"(0.2)에도 미치지 못합니다.</p>
+  </div>
+</div>
+
+<div class="figure-block">
+  <div class="fig-title">g = −0.13은 어느 정도의 차이인가</div>
+  <span class="fig-tag kr">AIR Lab 개념도</span>
+  <div class="fig-kr">
+  <svg viewBox="0 0 900 260" width="100%" style="max-width:900px" role="img" aria-label="두 정규분포의 겹침">
+    <g>
+      <line x1="60" y1="200" x2="840" y2="200" stroke="#aab4c1" stroke-width="1.4"/>
+      <path id="dLow" d="M90 200 C250 200 330 40 450 40 C570 40 650 200 810 200" fill="rgba(31,78,121,0.12)" stroke="#1f4e79" stroke-width="2.2"/>
+      <path d="M78 200 C238 200 318 40 438 40 C558 40 638 200 798 200" fill="rgba(224,87,62,0.10)" stroke="#e0573e" stroke-width="2.2" stroke-dasharray="7 5"/>
+      <line x1="450" y1="40" x2="450" y2="200" stroke="#1f4e79" stroke-width="1.2"/>
+      <line x1="438" y1="40" x2="438" y2="200" stroke="#e0573e" stroke-width="1.2" stroke-dasharray="4 4"/>
+      <text x="600" y="70" fill="#1f4e79" font-size="13" font-weight="700">저학대 집단</text>
+      <text x="200" y="70" fill="#e0573e" font-size="13" font-weight="700">고학대 집단</text>
+      <text x="450" y="228" text-anchor="middle" fill="#46505c" font-size="13">평균의 차이는 표준편차의 약 0.13배: 두 분포는 거의 완전히 겹친다</text>
+      <text x="450" y="250" text-anchor="middle" fill="#828d9b" font-size="12">정서 인식 정확도 →</text>
+    </g>
+  </svg>
+  </div>
+  <div class="fig-implies"><b>이게 무슨 뜻인가.</b> 표준편차의 0.13배만큼 평균이 이동한 두 정규분포를 그린 설명용 그림입니다(원문 그림이 아님). 고학대 집단의 많은 사람이 저학대 집단 평균보다 정서를 더 잘 읽습니다. 그래서 이 결과를 "학대 경험자는 정서 인식이 손상되어 있다"는 개인 수준의 진술로 옮기면 안 됩니다. <b>집단 평균의 작은 이동</b>이라고 써야 정확합니다.</div>
+</div>
+
+<div class="subhead"><span class="code">E</span><h3>정서별 분석: 중립과 혐오에서만</h3><span class="en">emotion-specific subgroup analyses</span></div>
+
+<div class="mod-grid">
+  <div class="mod-card risk"><h4>중립 표정</h4><div class="en">neutral faces · k = 8</div><p>고학대 집단이 중립 표정을 덜 정확히 인식했습니다.</p><span class="keynum">g = −0.28 [−0.544, −0.012], p = .04</span></div>
+  <div class="mod-card risk"><h4>혐오 표정</h4><div class="en">disgusted faces · k = 4</div><p>고학대 집단이 혐오 표정을 덜 정확히 인식했습니다. 연구 수가 4편으로 적습니다.</p><span class="keynum">g = −0.32 [−0.636, −0.006], p = .05</span></div>
+  <div class="mod-card"><h4>정서 간 대비</h4><div class="en">linear contrasts</div><p>개별 정서 사이에서, 또 긍정·부정·중립 범주 사이에서 유의한 차이는 없었습니다. 즉 중립과 혐오가 다른 정서보다 "유의하게 더 크다"고 말할 근거는 없습니다.</p></div>
+  <div class="mod-card"><h4>학대 하위유형</h4><div class="en">CM subtypes</div><p>하위유형별 효과도, 하위유형 사이의 차이도 유의하지 않았습니다. 세부 결과는 보충자료(Tables S15-S22)에 있습니다.</p></div>
+</div>
+
+<div class="callout warm">
+  <span class="callout-label">대학원생을 위한 방법론 포인트 · "이것은 유의, 저것은 비유의"는 차이의 증거가 아니다</span><br>
+  중립 표정(p = .04)과 혐오 표정(p = .05)에서는 집단 차이가 유의했고 분노나 공포에서는 아니었습니다. 그러나 정서 사이의 대비 검정은 유의하지 않았습니다. 따라서 "학대는 특히 중립과 혐오 표정의 인식을 손상시킨다"는 문장은 엄밀히 말하면 과잉 해석입니다. 저자들은 "the group difference appears to be primarily driven by"라는 조심스러운 표현을 씁니다. 하위집단마다 따로 유의성을 보고 차이를 주장하는 것은 우리 논문에서도 흔히 하는 실수이므로, <strong>차이를 주장하려면 차이 자체를 검정</strong>해야 합니다. 또 원문 초록에는 중립 표정이 g = −0.27로, 결과 절에는 −0.28로 적혀 있어 소수점 반올림 차이로 보입니다.
+</div>
+
+<!-- §05 -->
+<div class="section-head" id="association">
+  <div class="section-num">05</div>
+  <div class="section-title-block"><h2>결과 2: 연속 상관으로 보면 효과가 사라진다</h2><p class="section-subtitle">Associations with accuracy</p></div>
+</div>
+
+<div class="condition">
+  <div class="condition-header">
+    <div class="num-circle weak">2</div>
+    <div class="cond-titles"><div class="cond-code">Accuracy · Association</div><h3>학대 심각도와 정확도 사이에는 유의한 상관이 없다</h3><div class="cond-en">r = −.03, 95% CI [−.136, .07], p = .51</div></div>
+    <span class="verdict weak">효과 없음</span>
+  </div>
+  <div class="condition-body">
+    <div class="plain-meaning">학대 점수가 높을수록 정서를 조금씩 더 못 읽는다는 직선적 관계는 확인되지 않았다.</div>
+    <p>14편의 연구(4,204명, 효과크기 147개)에서 통합 상관은 r = −.03으로 유의하지 않았고, 95% 예측구간은 −.398에서 .333이었습니다. 이질성은 I² = 86%로 컸습니다. 나이, 성별, 과제 종류는 결과를 조절하지 않았지만, <strong>임상 표본 여부</strong>는 유의한 조절변수였습니다(b = .167, p = .03).</p>
+    <p>정서별, 하위유형별로 유의한 상관은 없었지만, 쌍별 비교에서 놀람이 부정 정서보다 효과크기가 컸고(r = .13, 95% CI [.001, .265], p = .049), 정서학대가 신체학대보다 효과크기가 컸습니다(r = −.11, [−.206, −.010], p = .042).</p>
+  </div>
+</div>
+
+<div class="callout danger">
+  <span class="callout-label">비판적 읽기 · 임상 표본에서 연관은 약해지는가, 강해지는가 (확인 필요)</span><br>
+  결과 절은 임상 표본 조절효과(b = .167)를 "잠재적인 부적 연관이 임상 표본에서 <strong>약화될</strong> 수 있음을 시사한다"고 해석합니다. 그런데 논의 절은 같은 메타회귀 결과가 임상 표본에서 연관이 비임상 표본보다 "<strong>약간 더 강했음</strong>"을 보여 준다고 쓰고, 이를 학대 수준이 임상적으로 높을 때 정서 인식 손상이 뚜렷해진다는 해석의 근거로 씁니다. 부적 상관에 양의 계수가 더해지면 일반적으로 연관은 0 쪽으로 약해지므로 결과 절의 해석이 계수의 부호와 맞아 보이지만, 코딩 방향(임상 = 1인지)과 보충자료 Table S13을 확인하기 전에는 단정할 수 없습니다. 이 결과를 인용한다면 논의 절의 해석은 피하고 계수와 결과 절의 서술을 그대로 쓰는 편이 안전합니다.
+</div>
+
+<!-- §06 -->
+<div class="section-head" id="rt">
+  <div class="section-num">06</div>
+  <div class="section-title-block"><h2>결과 3: 반응시간에는 차이가 없다</h2><p class="section-subtitle">Reaction times</p></div>
+</div>
+
+<div class="two-grid">
+  <div class="mod-card"><h4>집단 차이</h4><div class="en">group differences · 9편, 670명, 효과크기 29개</div><p>g = 0.07, 95% CI [−0.236, 0.382], p = .6. 예측구간 [−0.752, 0.899], I² = 65%. 정서별 효과도 유의하지 않았고, 모든 연구가 전반적 학대 점수만 보고해 하위유형 분석은 불가능했습니다.</p></div>
+  <div class="mod-card"><h4>연속 상관</h4><div class="en">associations · 3편(6개 표본), 450명, 효과크기 30개</div><p>r = .021, 95% CI [−.459, .501], p = .86. 예측구간 [−.484, .526], I² = 85%. 쌍별 비교에서 행복이 공포보다 효과크기가 컸습니다(r = −.215, [−.317, −.113], p = .02).</p></div>
+</div>
+
+<div class="panel">
+  <p>이 결과는 학대 경험이 있는 성인이 부정 정서에 더 빨리 반응한다고 보고한 선행 체계적 고찰(Bérubé et al., 2023)과 다릅니다. 저자들은 그 차이가 포함기준에서 비롯될 수 있다고 봅니다. Bérubé 등은 주의 편향을 본 연구도 포함했지만, 이 메타분석은 정서 인식 과제에서 나온 반응시간만 다뤘기 때문입니다. 동시에 저자들은 반응시간이 주의의 끌림이나 회피, 정서적 현저성, 자극의 모호성, 접근-회피 경향 등 여러 과정에 영향을 받는 복잡한 지표라는 점, 특히 빠른 반응 과제에서는 반응시간이 순수한 인식 속도보다 주의 역동을 반영할 수 있다는 점을 인정합니다.</p>
+  <p>연속 상관의 신뢰구간이 −.459에서 .501까지라는 점은 사실상 <strong>아무것도 말할 수 없다</strong>는 뜻에 가깝습니다. 세 편의 연구로는 효과가 없다는 것도, 있다는 것도 주장할 수 없습니다.</p>
+</div>
+
+<!-- §07 -->
+<div class="section-head" id="narrative">
+  <div class="section-num">07</div>
+  <div class="section-title-block"><h2>서술 종합: 숫자 밖의 9편이 보여 주는 것</h2><p class="section-subtitle">Narrative synthesis of alternative outcomes</p></div>
+</div>
+
+<div class="panel">
+  <p>메타분석에서 빠진 9편은 정확도와 반응시간 대신 다른 지표를 썼습니다. 이들의 결과는 한 방향으로 모입니다. <strong>적중률</strong>(특정 정서를 얼마나 자주 고르는가)을 본 연구들에서는 학대 수준이 높을수록 정서 표현을 더 부정적으로 해석했습니다. <strong>정서 강도 평정</strong> 연구들에서는 학대가 높을수록 표정을 더 부정적으로 평정하고, 행복을 덜 인식하며, 더 적은 정서 정보로도 공포를 알아보았습니다. <strong>오분류</strong>를 본 연구들에서는 학대 경험자가 중립 표정을 <strong>경멸이나 분노</strong>로 잘못 읽는 경우가 더 많았습니다(Pfaltz et al., 2019, 2025; Seitz et al., 2021).</p>
+</div>
+
+<div class="figure-block">
+  <div class="fig-title">같은 중립 표정, 다른 해석 (서술 종합 결과의 그림 요약)</div>
+  <span class="fig-tag kr">AIR Lab 개념도</span>
+  <div class="fig-kr">
+  <svg viewBox="0 0 900 250" width="100%" style="max-width:900px" role="img" aria-label="중립 표정의 해석 차이">
+    <g font-size="13">
+      <circle cx="450" cy="110" r="56" class="ink"/><circle cx="430" cy="96" r="4" fill="#20262e"/><circle cx="470" cy="96" r="4" fill="#20262e"/><path d="M428 134 h44" class="ink"/>
+      <text x="450" y="196" text-anchor="middle" fill="#46505c">중립 표정</text>
+      <path d="M200 70 h150 a14 14 0 0 1 14 14 v32 a14 14 0 0 1 -14 14 h-110 l-16 18 v-18 h-24 a14 14 0 0 1 -14 -14 v-32 a14 14 0 0 1 14 -14 z" fill="#fff" stroke="#3a9a8f" stroke-width="1.6"/>
+      <text x="272" y="98" text-anchor="middle" fill="#20262e">"그냥 무표정이네"</text>
+      <text x="272" y="118" text-anchor="middle" fill="#3a9a8f" font-size="12">저학대 집단의 흔한 응답</text>
+      <path d="M560 70 h150 a14 14 0 0 1 14 14 v32 a14 14 0 0 1 -14 14 h-24 v18 l-16 -18 h-110 a14 14 0 0 1 -14 -14 v-32 a14 14 0 0 1 14 -14 z" fill="#fdeee9" stroke="#e0573e" stroke-width="1.6"/>
+      <text x="628" y="98" text-anchor="middle" fill="#20262e">"나한테 화났나?"</text>
+      <text x="628" y="118" text-anchor="middle" fill="#e0573e" font-size="12">고학대 집단에서 더 잦은 오분류</text>
+      <text x="450" y="236" text-anchor="middle" fill="#828d9b" font-size="12">애매한 단서를 위협으로 읽는 경향 = 과잉경계 가설과 일치</text>
+    </g>
+  </svg>
+  </div>
+  <div class="fig-implies"><b>이게 무슨 뜻인가.</b> 중립 표정은 뚜렷한 정서 단서가 없어 본질적으로 <b>애매합니다</b>. 위협에 민감해진 사람에게는 이 애매함이 위협으로 채워질 수 있습니다. 메타분석에서 중립 표정의 정확도가 낮게 나온 것과 서술 종합에서 중립 표정을 분노나 경멸로 오분류한 결과가 같은 그림을 그립니다. 다만 저자들이 지적하듯 중립 표정을 명시적으로 다룬 연구는 많지 않습니다.</div>
+</div>
+
+<!-- §08 -->
+<div class="section-head" id="disc">
+  <div class="section-num">08</div>
+  <div class="section-title-block"><h2>논의: 작은 효과를 이론과 어떻게 연결하는가</h2><p class="section-subtitle">Interpreting subtle, emotion-specific effects</p></div>
+</div>
+
+<div class="condition">
+  <div class="condition-header">
+    <div class="num-circle promising">A</div>
+    <div class="cond-titles"><div class="cond-code">Interpretation · Neutral faces</div><h3>중립 표정: 과잉경계와 부정적 해석 편향</h3><div class="cond-en">hypervigilance hypothesis</div></div>
+    <span class="verdict promising">서술 종합과 수렴</span>
+  </div>
+  <div class="condition-body">
+    <p>초기의 역경이 사람을 잠재적 사회적 위협에 민감하게 만들어 애매한 단서를 부정적이거나 위협적으로 과잉 해석하게 한다는 <strong>과잉경계 가설</strong>과 일치합니다. 저자들은 이 부정적 해석 편향이 위협적 환경에서는 보호 기제였지만 중립적이거나 안전한 맥락에서는 사회적 지각과 의사소통을 해치는 부적응이 될 수 있다는 발달적 해석을 덧붙입니다. 중립 표정을 자주 부정적으로 읽거나 혐오 같은 사회적 신호를 놓치면 오해, 대인 갈등, 사회적 철수로 이어질 수 있고, 작은 정서 인식 손상도 학대가 장기적 사회 적응에 영향을 미치는 기제 가운데 하나일 수 있다고 봅니다.</p>
+  </div>
+</div>
+
+<div class="condition">
+  <div class="condition-header">
+    <div class="num-circle newm">B</div>
+    <div class="cond-titles"><div class="cond-code">Interpretation · Disgust</div><h3>혐오 표정: 박탈 가설은 아직 추측</h3><div class="cond-en">deprivation hypothesis (speculative)</div></div>
+    <span class="verdict mixed">근거 부족</span>
+  </div>
+  <div class="condition-body">
+    <p>혐오는 상한 음식이나 병원체처럼 해로운 자극을 피하게 하고, 대인관계의 경계를 조절하는 데 중요한 정서입니다. 저자들은 방임된 아이들이 정상적인 혐오 표현(상한 음식이나 위생 문제에 대한 반응)에 덜 노출되고 양육자의 모델링이 부족해 혐오 인식을 배울 기회가 적었을 수 있다는 <strong>박탈 가설</strong>을 제시합니다. 그러나 곧바로 단서를 붙입니다. 혐오 요소가 뚜렷한 과제를 쓴 연구가 적고 그중 여럿이 자체 개발 과제였으며, 혐오 인식을 본 연구 가운데 <strong>명확히 정의된 박탈 표본을 포함한 연구는 하나도 없어</strong> 박탈 가설에 근거한 해석은 추측에 머문다는 것입니다.</p>
+  </div>
+</div>
+
+<div class="condition">
+  <div class="condition-header">
+    <div class="num-circle newm">C</div>
+    <div class="cond-titles"><div class="cond-code">Interpretation · g vs r</div><h3>집단 차이는 있는데 상관은 없는 이유</h3><div class="cond-en">thresholds and nonlinearity</div></div>
+    <span class="verdict new">새 가설</span>
+  </div>
+  <div class="condition-body">
+    <div class="plain-meaning">학대가 어느 문턱을 넘어설 때만 정서 인식이 달라진다면, 직선 상관으로는 잡히지 않고 집단 비교로만 보일 수 있다.</div>
+    <p>집단 비교는 참여자를 고학대와 저학대로 나누는데, 이 분류는 더 뚜렷하거나 임상적으로 의미 있는 학대 수준을 가리킬 수 있습니다. 반면 연속 상관은 직선 관계를 가정하므로, 상당한 수준을 넘는 학대에서만 영향이 나타나는 비선형 패턴을 놓칠 수 있습니다. 평균 학대 수준이 낮거나 중간인 비임상 표본에서는 특히 그렇습니다. 저자들은 가벼운 생활 스트레스와 이후 회복탄력성 사이의 U자형 관계(Seery et al., 2010)를 예로 들어, 학대에 직접 해당하지는 않지만 문턱 효과나 비선형 효과의 가능성을 제기합니다. 이 설명은 이 메타분석에서 검정되지 않은 가설입니다.</p>
+  </div>
+</div>
+
+<div class="figure-block">
+  <div class="fig-title">문턱 효과라면 왜 상관은 0에 가깝고 집단 차이는 나타날까</div>
+  <span class="fig-tag kr">AIR Lab 개념도</span>
+  <div class="fig-kr">
+  <svg viewBox="0 0 900 290" width="100%" style="max-width:900px" role="img" aria-label="문턱 효과 개념도">
+    <g font-size="13">
+      <line x1="90" y1="240" x2="820" y2="240" stroke="#46505c" stroke-width="1.6"/>
+      <line x1="90" y1="240" x2="90" y2="30" stroke="#46505c" stroke-width="1.6"/>
+      <text x="455" y="275" text-anchor="middle" fill="#46505c">학대 수준 →</text>
+      <text x="40" y="135" text-anchor="middle" fill="#46505c" transform="rotate(-90 40 135)">정서 인식 정확도 →</text>
+      <rect x="560" y="40" width="260" height="200" fill="rgba(224,87,62,0.07)"/>
+      <text x="690" y="62" text-anchor="middle" fill="#e0573e" font-size="12.5">"고학대" 집단 (절단점 이상)</text>
+      <line x1="560" y1="40" x2="560" y2="240" stroke="#e0573e" stroke-dasharray="6 5"/>
+      <path d="M100 90 L560 92 C620 96 660 140 810 160" fill="none" stroke="#1f4e79" stroke-width="2.6"/>
+      <g fill="#1f4e79" opacity="0.55">
+        <circle cx="130" cy="80" r="3.5"/><circle cx="170" cy="104" r="3.5"/><circle cx="210" cy="86" r="3.5"/><circle cx="250" cy="98" r="3.5"/><circle cx="290" cy="82" r="3.5"/><circle cx="330" cy="100" r="3.5"/><circle cx="370" cy="88" r="3.5"/><circle cx="410" cy="96" r="3.5"/><circle cx="450" cy="84" r="3.5"/><circle cx="490" cy="102" r="3.5"/><circle cx="530" cy="90" r="3.5"/>
+        <circle cx="150" cy="96" r="3.5"/><circle cx="230" cy="92" r="3.5"/><circle cx="310" cy="90" r="3.5"/><circle cx="390" cy="100" r="3.5"/><circle cx="470" cy="92" r="3.5"/>
+      </g>
+      <g fill="#e0573e" opacity="0.6"><circle cx="600" cy="110" r="3.5"/><circle cx="650" cy="132" r="3.5"/><circle cx="700" cy="140" r="3.5"/><circle cx="760" cy="162" r="3.5"/><circle cx="790" cy="150" r="3.5"/></g>
+      <text x="320" y="140" text-anchor="middle" fill="#1f4e79" font-size="12.5">대부분의 사람은 이 구간: 기울기 거의 0</text>
+      <text x="690" y="200" text-anchor="middle" fill="#e0573e" font-size="12.5">문턱 이후에만 하락</text>
+    </g>
+  </svg>
+  </div>
+  <div class="fig-implies"><b>이게 무슨 뜻인가.</b> 저자들의 설명을 그림으로 옮긴 가상의 예시입니다(실제 자료가 아님). 비임상 표본의 대부분이 왼쪽 평평한 구간에 있으면 전체 상관은 0에 가깝게 나옵니다. 그러나 절단점으로 오른쪽 끝의 사람들을 따로 묶어 비교하면 평균 차이가 드러날 수 있습니다. 이 가설을 검정하려면 비선형 모형(구간 회귀, 스플라인)이나 학대 심각도가 넓게 분포한 표본이 필요합니다.</div>
+</div>
+
+<div class="callout sky">
+  <span class="callout-label">🍳 비유 · "정확도"란 무엇에 대한 정확도인가</span><br>
+  저자들은 구성주의 관점(Barrett et al., 2019)을 소개하며 "정확도"라는 개념 자체에 단서를 답니다. 정서 인식 과제의 정답은 얼굴 근육 움직임 뒤에 있는 "진짜 감정"이라기보다 <strong>문화적으로 공유된 정서 개념과의 합의</strong>일 수 있다는 것입니다. 시험지의 정답이 출제자의 관점을 반영하듯, 중립 표정을 "화남"으로 읽는 것은 틀린 답이기도 하지만 위험한 환경에서 학습된 다른 기준일 수도 있습니다. 그래서 저자들은 결과가 신뢰할 만한 개인차를 보여 주더라도 정확도의 개념적 의미는 신중히 해석해야 한다고 씁니다.
+</div>
+
+<div class="panel">
+  <p><strong>저자들이 밝힌 한계.</strong> 첫째, 특정 하위유형, 특히 정서방임과 신체방임을 본 연구가 적어 하위유형 분석의 검정력이 낮습니다. 하위유형들은 서로 높게 상관되어 있고 차원 점수를 쓰기 때문에 단일 학대인지 중복 학대인지 판단하기 어렵습니다. 또 CTQ 신체방임 하위척도의 내적 일관성이 상대적으로 낮다는 점도 방임 관련 추정의 정확성을 떨어뜨릴 수 있습니다. 둘째, 조절변수를 검토한 뒤에도 연구 간 이질성(I² = 46-86%)이 컸습니다. 과제의 복잡성, 자극 특성, 응답 형식이 연구마다 달랐고, RMET처럼 개념이 모호한 과제도 있습니다. 셋째, 학대 측정이 주로 CTQ 같은 <strong>회고적 자기보고</strong>에 기대고 있어 회상 편향이나 현재 심리 상태의 영향을 받을 수 있습니다. 넷째, 표본의 인종, 성정체성, 사회경제적 지위, 문화적 배경 다양성이 제한적입니다.</p>
+</div>
+
+<div class="callout sage">
+  <span class="callout-label">함께 읽기 · Coleman et al. (2026)과의 연결</span><br>
+  이 논문은 회고적 자기보고의 한계를 언급하면서도, 주관적 보고가 정신건강 결과와 일관되게 연관되며 개인의 평가와 심리적 영향을 반영할 수 있다고 덧붙입니다. 같은 주에 읽는 Coleman 등(2026)의 메타분석은 그 회고적 보고가 시간에 따라 상당히 안정적이지만 <strong>방임에서는 덜 안정적</strong>이라는 점을 보여 줍니다. 두 논문을 겹쳐 보면, 이 메타분석에서 방임 관련 결과가 약하거나 불분명한 이유 가운데 하나로 <strong>방임 측정 자체의 불안정성</strong>을 함께 고려할 수 있습니다. 이 연결은 두 논문을 함께 읽은 랩의 해석이며, 어느 논문도 직접 검정하지 않았습니다.
+</div>
+
+<!-- §09 -->
+<div class="section-head" id="phrases">
+  <div class="section-num">09</div>
+  <div class="section-title-block"><h2>명문장</h2><p class="section-subtitle">우리 영어 논문에 가져다 쓸 수 있는 문장들</p></div>
+</div>
+
+<div class="phrase-grid">
+  <div class="phrase">
+    <div class="en">"To prevent biases caused by inappropriate or overly approximative conversions between effect size metrics (Pek &amp; Flora, 2018), group differences (between individuals with low and high CM) and dimensional associations (with CM severity) were analyzed separately."</div>
+    <div class="kr">효과크기 지표 사이의 부적절하거나 지나치게 근사적인 변환으로 인한 편향을 막기 위해, 집단 차이(저학대와 고학대 사이)와 차원적 연관(학대 심각도와의)을 따로 분석했다.</div>
+    <div class="why"><b>왜 유용한가.</b> 분석 결정의 이유를 먼저 밝히고("To prevent...") 결정을 뒤에 두는 구조입니다. 메타분석이나 2차 분석의 Methods에서 분석 선택을 정당화할 때 그대로 응용할 수 있습니다.</div>
+  </div>
+  <div class="phrase">
+    <div class="en">"Mean differences reflect potential effects of the occurrence of CM, whereas association strength effect sizes reflect potential dose-response relationships, which also warrant separate analyses."</div>
+    <div class="kr">평균 차이는 학대 발생의 잠재적 효과를 반영하는 반면, 연관 강도 효과크기는 잠재적 용량-반응 관계를 반영하므로 이 역시 별도 분석이 필요하다.</div>
+    <div class="why"><b>왜 유용한가.</b> 두 지표가 서로 다른 이론적 질문에 답한다는 점을 "whereas"로 대비합니다. ACE 유무와 ACE 점수를 함께 쓰는 우리 연구에서 두 분석을 모두 보고하는 이유를 쓸 때 좋습니다.</div>
+  </div>
+  <div class="phrase">
+    <div class="en">"Importantly, such heightened sensitivity may have been adaptive in early adverse environments, where rapid detection of threat could promote safety and survival."</div>
+    <div class="kr">중요한 점은, 이렇게 높아진 민감성이 위협의 빠른 탐지가 안전과 생존을 도울 수 있었던 초기의 역경 환경에서는 적응적이었을 수 있다는 것이다.</div>
+    <div class="why"><b>왜 유용한가.</b> 결손 관점과 적응 관점을 한 문장에서 잇습니다. 강점 기반, 트라우마 기반 관점을 서론에 넣을 때 쓰기 좋은 문장입니다.</div>
+  </div>
+  <div class="phrase">
+    <div class="en">"Interestingly, we found significant group differences in ER accuracy, but no association between CM and ER accuracy."</div>
+    <div class="kr">흥미롭게도 정서 인식 정확도에서 유의한 집단 차이는 발견했지만, 학대와 정서 인식 정확도 사이의 연관은 발견하지 못했다.</div>
+    <div class="why"><b>왜 유용한가.</b> 엇갈린 결과를 숨기지 않고 논의의 출발점으로 삼는 문장입니다. "Interestingly"로 시작해 그다음 문장에서 해석을 이어 가는 구조가 Discussion 문단의 좋은 모범입니다.</div>
+  </div>
+  <div class="phrase">
+    <div class="en">"Thus, even subtle ER impairments might represent one mechanism by which CM shapes long-term difficulties in social adjustment."</div>
+    <div class="kr">따라서 미묘한 정서 인식 손상조차 학대가 사회 적응의 장기적 어려움을 형성하는 하나의 기제일 수 있다.</div>
+    <div class="why"><b>왜 유용한가.</b> 작은 효과의 의미를 과장하지 않으면서도 이론적 중요성을 주장하는 표현입니다. "even subtle", "might represent one mechanism"의 신중한 조합을 눈여겨보세요.</div>
+  </div>
+  <div class="phrase">
+    <div class="en">"Moreover, none of the studies specifically assessing disgust recognition included clearly defined deprivation samples; thus, interpretations based on the deprivation hypothesis remain speculative."</div>
+    <div class="kr">또한 혐오 인식을 구체적으로 평가한 연구 가운데 명확히 정의된 박탈 표본을 포함한 연구는 없었으므로, 박탈 가설에 근거한 해석은 추측으로 남는다.</div>
+    <div class="why"><b>왜 유용한가.</b> 스스로 제시한 해석의 한계를 바로 다음 문장에서 명시하는 정직한 서술입니다. "remain speculative"는 리뷰어의 지적을 미리 막는 표현으로 유용합니다.</div>
+  </div>
+  <div class="phrase span2">
+    <div class="en">"Thus, although our findings highlight reliable individual differences, the conceptual meaning of accuracy warrants cautious interpretation."</div>
+    <div class="kr">따라서 우리 결과가 신뢰할 만한 개인차를 보여 주기는 하지만, 정확도의 개념적 의미는 신중한 해석을 요한다.</div>
+    <div class="why"><b>왜 유용한가.</b> 측정 결과의 신뢰성과 그 측정이 가리키는 구성개념의 의미를 구분합니다. 문화 간 비교나 한국 표본에 서구 척도를 쓸 때 측정의 의미를 논의하는 문장으로 응용할 수 있습니다.</div>
+  </div>
+</div>
+
+<!-- §10 -->
+<div class="section-head" id="ourstudy">
+  <div class="section-num">10</div>
+  <div class="section-title-block"><h2>AIR Lab 연구와의 연결</h2><p class="section-subtitle">기제 연구, 하위유형 연구, 실천에 주는 시사점</p></div>
+</div>
+
+<div class="panel">
+  <p>우리 랩은 학대 하위유형과 위협·박탈 차원을 구분하는 연구, 그리고 사회인지나 정서조절을 매개 기제로 보는 연구를 함께 수행합니다. 이 논문은 두 가지 점에서 경고를 줍니다. 첫째, <strong>기제 후보의 효과크기</strong>를 먼저 확인해야 합니다. 정서 인식이 학대와 정신건강을 잇는 매개변수라고 가정한다면, 학대에서 정서 인식으로 가는 첫 경로가 성인기에는 g = −0.13 정도라는 점을 검정력 계획에 반영해야 합니다. 둘째, 하위유형 비교를 하려면 <strong>방임 측정</strong>을 먼저 다듬어야 합니다. 방임을 본 연구가 적고 CTQ 신체방임 하위척도의 신뢰도가 낮다는 점은 우리 자료에도 똑같이 적용됩니다.</p>
+  <p>실천에서는 중립 표정을 위협으로 읽는 경향이 시사하는 바가 큽니다. 학대 경험이 있는 청소년이 교사나 상담자의 무표정을 거절이나 분노로 받아들일 수 있다면, 트라우마 기반 실천에서 <strong>표정과 의도를 말로 분명히 전하는 것</strong>이 관계 형성의 작은 기술이 될 수 있습니다. 다만 이 연결은 성인 연구에서 나온 결과를 아동·청소년 실천으로 옮긴 추론이므로, 그 점을 밝혀 두어야 합니다.</p>
+</div>
+
+<div class="tbl-wrap">
+<table class="mini-table">
+  <thead><tr><th>우리 연구 요소</th><th>이 논문에서의 대응</th><th>논문 작성 시 활용</th></tr></thead>
+  <tbody>
+    <tr><td>위협·박탈 차원 구분 연구</td><td>하위유형 차이 비유의, 방임 연구 부족</td><td>차원 구분의 실증 근거가 사회인지 영역에서는 아직 약하다는 점 언급</td></tr>
+    <tr><td>사회인지·정서조절 매개 모형</td><td>정확도 집단 차이 g = −0.13, 상관 r = −.03</td><td>첫 경로의 기대 효과크기를 검정력 계획에 반영</td></tr>
+    <tr><td>ACE 유무 vs ACE 점수</td><td>집단 비교와 연속 상관의 결과가 다름</td><td>두 분석을 모두 보고하고 비선형성(문턱)을 검토</td></tr>
+    <tr><td>학대 경험 청소년 대상 실천</td><td>중립 표정을 분노·경멸로 읽는 경향(서술 종합)</td><td>관계 형성에서 의도를 명시적으로 전달하는 개입의 근거(성인 결과임을 명시)</td></tr>
+    <tr><td>CTQ 방임 하위척도 사용</td><td>신체방임 하위척도의 낮은 내적 일관성 언급</td><td>방임 결과 해석 시 측정 한계를 함께 서술</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="callout sky">
+  <span class="callout-label">스터디 토론 질문</span><br>
+  <strong>Q1.</strong> 집단 비교는 유의하고 연속 상관은 유의하지 않은 결과를 두고, 저자들은 문턱 효과를 제안합니다. 같은 결과를 설명할 수 있는 다른 가능성(예: 집단 비교 연구와 상관 연구의 표본이나 과제 차이)은 무엇이 있을까요?<br>
+  <strong>Q2.</strong> 중립 표정을 "화난 표정"으로 읽는 것을 오류로 볼지, 위험한 환경에서 학습된 적응적 기준으로 볼지에 따라 개입의 방향은 어떻게 달라질까요?<br>
+  <strong>Q3.</strong> 이 메타분석의 효과크기를 근거로, 우리 랩에서 학대 하위유형별 정서 인식 차이를 검정하려면 대략 어느 정도의 표본이 필요할까요? 어떤 설계가 이 논문이 남긴 공백을 가장 잘 메울 수 있을까요?
+</div>
+
+<!-- §11 -->
+<div class="section-head" id="work">
+  <div class="section-num">11</div>
+  <div class="section-title-block"><h2>정리 활동</h2><p class="section-subtitle">입력한 내용은 이 브라우저에 자동 저장됩니다</p></div>
+</div>
+
+<div class="worksheet">
+  <h4>활동 1 · 작은 효과를 정직하게 쓰기</h4>
+  <div class="prompt">g = −0.13이라는 결과를 (1) 과장한 문장, (2) 지나치게 축소한 문장, (3) 정확한 문장으로 각각 한 번씩 영어로 써 보세요. 세 문장의 차이를 만드는 단어가 무엇인지 표시합니다.</div>
+  <textarea data-key="w1" placeholder="(1) 과장: ...&#10;(2) 축소: ...&#10;(3) 정확: ..."></textarea>
+  <span class="save-status">저장됨</span>
+</div>
+
+<div class="worksheet">
+  <h4>활동 2 · 문턱 효과를 검정하는 분석 설계</h4>
+  <div class="prompt">우리 랩 자료 가운데 학대·역경 점수와 사회인지 또는 정서조절 변수가 함께 있는 자료를 골라, 직선 모형과 비선형 모형(구간 회귀, 스플라인, 잠재계층)을 비교하는 분석 계획을 적어 보세요.</div>
+  <textarea data-key="w2" placeholder="자료: ...&#10;직선 모형: ...&#10;비선형 모형과 비교 기준: ..."></textarea>
+  <span class="save-status">저장됨</span>
+</div>
+
+<div class="worksheet">
+  <h4>활동 3 · 현장 언어로 번역하기</h4>
+  <div class="prompt">이 논문의 결과를 아동보호 현장 실무자 교육 자료의 세 문장으로 요약해 보세요. 성인 대상 연구라는 점, 효과가 작다는 점을 빠뜨리지 않습니다.</div>
+  <textarea data-key="w3" placeholder="1. ...&#10;2. ...&#10;3. ..."></textarea>
+  <span class="save-status">저장됨</span>
+</div>
+
+<div class="closing">
+  <div class="closing-inner">
+    <h2>이 논문이 보여 주는 것: 매력적인 기제일수록 효과크기로 다시 재야 한다</h2>
+    <p>"학대를 겪은 사람은 다른 사람의 감정을 잘 못 읽는다"는 이야기는 학대와 관계 어려움을 깔끔하게 이어 주는, 그래서 매력적인 설명입니다. 이 메타분석은 그 이야기를 버리지 않으면서 크기를 다시 잽니다. 효과는 있지만 <strong>작고</strong>, 모든 정서가 아니라 <strong>애매한 표정과 일부 정서</strong>에서 보이며, 학대를 집단으로 나누어 볼 때만 드러나고 연속 점수로는 보이지 않습니다.</p>
+    <p>이론은 이렇게 조정되며 자랍니다. 크고 전반적인 결손이라는 그림이 작고 특정하며 조건적인 변화라는 그림으로 바뀌고, 그 자리에 새 질문들이 생깁니다. 문턱이 있는가, 방임은 정말 다른 경로를 밟는가, "정확도"란 누구의 기준인가. 저자들이 자신의 해석에 "speculative"와 "cautious"라는 단서를 붙이는 방식은 작은 효과를 다루는 연구자가 지녀야 할 태도를 잘 보여 줍니다.</p>
+    <div class="signature">Fuchs, F. O., Konrad, A. C., Kanske, P., Geyer, L., &amp; Trautmann, S. (2026). The association between childhood maltreatment and emotion recognition: A systematic review and meta-analysis. Journal of Psychopathology and Clinical Science. https://doi.org/10.1037/abn0001173 · AIR Lab Journal Club</div>
+  </div>
+</div>
+
+</main>
+
+
+<div style="text-align:center;margin:2.6rem 0 0;"><a href="../journal-club.html" style="display:inline-flex;align-items:center;gap:0.6rem;padding:0.8rem 1.5rem;border-radius:980px;background:#fff;border:1px solid var(--rule);color:var(--sky-deep);font-weight:600;font-size:0.92rem;text-decoration:none;box-shadow:0 6px 22px rgba(31,78,121,0.12);"><span style="width:20px;height:20px;display:inline-flex;"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="7" height="7" rx="1.5" fill="#1f4e79"/><rect x="14" y="3" width="7" height="7" rx="1.5" fill="#3a9a8f"/><rect x="3" y="14" width="7" height="7" rx="1.5" fill="#3a9a8f"/><rect x="14" y="14" width="7" height="7" rx="1.5" fill="#1f4e79"/></svg></span>Journal Club의 다른 리뷰 보기</a></div>
+
+<footer class="footer">
+  이 페이지는 AIR Lab(ACEs-Informed Recovery Lab) 대학원 세미나의 교육 목적으로 제작되었습니다. 원문의 짧은 인용은 출처를 밝혀 사용했습니다. 이 논문은 American Psychological Association의 저작물로 오픈액세스로 공개되지 않았으므로 원문의 그림과 표를 이미지로 싣지 않았습니다. "AIR Lab 재구성"과 "AIR Lab 개념도"로 표시한 그림은 원문의 수치와 서술을 바탕으로 랩에서 새로 그린 설명용 그림이며, 분포와 산점도 그림은 개념 설명을 위한 가상의 예시입니다. 정확한 수치와 전체 내용은 원문과 보충자료를 확인하십시오.
+</footer>
+
+<script>
+(function(){
+  var PREFIX='jc_fuchs2026_';
+  var areas=document.querySelectorAll('.worksheet textarea[data-key]');
+  function store(k,v){try{localStorage.setItem(PREFIX+k,v);return true;}catch(e){return false;}}
+  function load(k){try{return localStorage.getItem(PREFIX+k);}catch(e){return null;}}
+  function flash(ta){var s=ta.parentNode.querySelector('.save-status');if(!s)return;s.classList.add('show');clearTimeout(s._t);s._t=setTimeout(function(){s.classList.remove('show');},1400);}
+  areas.forEach(function(ta){
+    var v=load(ta.getAttribute('data-key'));
+    if(v!==null)ta.value=v;
+    var timer;
+    ta.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(function(){if(store(ta.getAttribute('data-key'),ta.value))flash(ta);},400);});
+  });
+  window.saveAll=function(){var ok=true;areas.forEach(function(ta){if(store(ta.getAttribute('data-key'),ta.value))flash(ta);else ok=false;});if(!ok)alert('이 브라우저에서는 저장 공간을 사용할 수 없습니다. 내용을 따로 복사해 두세요.');};
+})();
+</script>
+</body>
+</html>

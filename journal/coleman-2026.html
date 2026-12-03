@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>기억은 정말 흔들리는가</title>
+<style>
+  @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.css");
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+  :root{
+    --font-display:'SF Pro Text',-apple-system,BlinkMacSystemFont,'Pretendard Variable',Pretendard,'Inter',system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+    --font-text:'SF Pro Text',-apple-system,BlinkMacSystemFont,'Pretendard Variable',Pretendard,'Inter',system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+    --white:#ffffff; --off:#f4f7fb; --ink:#20262e; --mid:#46505c; --light:#828d9b; --xlight:#aab4c1;
+    --rule:#e6ebf1; --coral:#e0573e; --coral-soft:#fdeee9;
+    --sky:#3f86c4; --sky-deep:#2f6fa8; --sky-bright:#6cb0e4; --sky-soft:#e8f1fa; --sky-soft2:#f2f8fd;
+    --mint:#3fa88a; --mint-soft:#e6f5f0; --amber:#c78a1e; --amber-soft:#fbf1dc;
+    --shadow-card:0 1px 2px rgba(36,64,102,0.04),0 10px 30px rgba(36,64,102,0.06);
+    --shadow-soft:0 1px 2px rgba(36,64,102,0.03),0 4px 14px rgba(36,64,102,0.05);
+    --r-sm:10px; --r-md:14px; --r-lg:20px; --r-pill:980px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:var(--font-text);color:var(--ink);background:var(--white);
+    line-height:1.7;font-size:15.5px;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;}
+  ::selection{background:var(--sky-bright);color:#fff}
+  .stripe{display:flex;height:3px;width:100%}
+  .stripe span{flex:1}
+  .stripe .s1{background:var(--sky-deep)}.stripe .s2{background:var(--sky)}.stripe .s3{background:var(--sky-bright)}
+  .stripe .s4{background:var(--sky)}.stripe .s5{background:var(--sky-deep)}
+  /* NAV */
+  nav{position:sticky;top:0;z-index:200;background:rgba(255,255,255,0.78);
+    -webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--rule);}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:54px;max-width:1180px;margin:0 auto;gap:1rem;}
+  .nav-logo{font-family:var(--font-display);font-weight:600;font-size:.95rem;letter-spacing:-.01em;color:var(--ink);display:flex;align-items:center;gap:.55rem;text-decoration:none;flex-shrink:0;}
+  .nav-logo-dot{display:flex;gap:3px;align-items:center}
+  .nav-logo-dot span{display:block;width:6px;height:6px;border-radius:50%}
+  .nav-logo-dot .d1{background:var(--sky-deep)}.nav-logo-dot .d2{background:var(--sky)}.nav-logo-dot .d3{background:var(--sky-bright)}
+  .nav-links{display:flex;gap:1.1rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+  .nav-links a{font-size:.78rem;letter-spacing:-.01em;color:var(--mid);text-decoration:none;font-weight:400;transition:color .15s;}
+  .nav-links a:hover{color:var(--sky-deep)}
+  .nav-actions{display:flex;gap:.5rem;flex-shrink:0}
+  .tool-btn{background:var(--sky-deep);color:#fff;border:none;padding:6px 13px;border-radius:var(--r-pill);font-size:.74rem;font-weight:600;cursor:pointer;transition:.18s;font-family:inherit;}
+  .tool-btn:hover{background:var(--sky)}
+  .tool-btn.ghost{background:transparent;color:var(--sky-deep);border:1px solid var(--rule);}
+  .tool-btn.ghost:hover{background:var(--hover-bg,#eef5fc);border-color:var(--sky-bright)}
+  /* HERO */
+  .hero{position:relative;overflow:hidden;}
+  .hero::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,var(--sky-soft) 0%,rgba(243,248,253,0.5) 46%,#fff 82%);z-index:-1;}
+  .hero-inner{max-width:1180px;margin:0 auto;padding:52px 2rem 60px;}
+  .overline{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--font-text);font-size:.66rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--sky-deep);margin-bottom:20px;}
+  .overline::before{content:'';width:26px;height:1.5px;background:var(--sky);}
+  .hero h1{margin:0;font-family:var(--font-display);font-size:clamp(28px,4.6vw,50px);line-height:1.08;font-weight:600;letter-spacing:-.03em;color:var(--ink);}
+  .hero h1 em{color:var(--sky-deep);font-style:normal;font-weight:600;}
+  .hero .citation{margin-top:20px;color:var(--light);font-size:13.5px;font-family:'Inter',var(--font-text);border-left:2px solid var(--sky-bright);padding-left:14px;line-height:1.6;}
+  .hero .citation em{color:var(--mid);font-style:italic;}
+  .hero .subtitle{max-width:900px;margin-top:22px;color:var(--mid);font-size:16.5px;line-height:1.68;}
+  .hero .subtitle strong{color:var(--ink);font-weight:600;}
+  .hero-meta{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap;}
+  .hero-meta .stat{background:rgba(255,255,255,0.7);border:1px solid var(--rule);border-radius:var(--r-md);padding:12px 18px;box-shadow:var(--shadow-soft);}
+  .hero-meta .stat .num{font-family:var(--font-display);font-size:20px;font-weight:600;color:var(--sky-deep);display:block;line-height:1.1;letter-spacing:-.02em;}
+  .hero-meta .stat .lbl{font-size:11px;color:var(--light);letter-spacing:.04em;margin-top:4px;}
+  /* CONTAINER */
+  .container{max-width:1180px;margin:0 auto;padding:20px 2rem 96px}
+  .section-head{display:flex;align-items:flex-start;gap:16px;margin:72px 0 24px;padding-bottom:14px;border-bottom:1px solid var(--rule);}
+  .section-head:first-of-type{margin-top:36px}
+  .section-num{font-family:var(--font-display);font-size:15px;font-weight:800;color:#fff;background:var(--sky-deep);min-width:44px;height:30px;padding:0 10px;border-radius:var(--r-pill);display:flex;align-items:center;justify-content:center;letter-spacing:.02em;flex-shrink:0;margin-top:1px;}
+  .section-title-block{flex:1}
+  .section-title-block h2{margin:0;font-family:var(--font-display);color:var(--ink);font-size:24px;font-weight:700;letter-spacing:-.03em;line-height:1.3;}
+  .section-subtitle{margin:3px 0 0;color:var(--light);font-size:13px;font-weight:300;}
+  .panel{background:var(--white);border:1px solid var(--rule);border-radius:var(--r-md);padding:26px 30px;margin-bottom:16px;box-shadow:var(--shadow-soft);}
+  .panel p{margin:0 0 12px}
+  .panel p:last-child{margin-bottom:0}
+  strong{color:var(--sky-deep);font-weight:600}
+  /* SUBHEAD */
+  .subhead{display:flex;align-items:center;gap:12px;margin:36px 0 14px;flex-wrap:wrap;}
+  .subhead .code{font-family:var(--font-display);font-weight:600;color:#fff;background:var(--sky);font-size:12.5px;padding:4px 11px;border-radius:var(--r-pill);flex-shrink:0;letter-spacing:.01em;}
+  .subhead h3{margin:0;font-family:var(--font-display);font-size:18px;font-weight:600;color:var(--ink);letter-spacing:-.02em;}
+  .subhead .en{font-size:12.5px;color:var(--light);font-family:'Inter',var(--font-text);font-style:italic;}
+  .verdict{margin-left:auto;flex-shrink:0;font-size:11px;font-weight:600;padding:4px 12px;border-radius:var(--r-pill);letter-spacing:.02em;}
+  .verdict.weak{background:var(--coral-soft);color:var(--coral)}
+  .verdict.promising{background:var(--sky-soft);color:var(--sky-deep)}
+  .verdict.mixed{background:var(--amber-soft);color:var(--amber)}
+  .verdict.new{background:var(--mint-soft);color:var(--mint)}
+  /* CONDITION CARD (filled header bar) */
+  .condition{background:var(--white);border:1px solid var(--rule);border-radius:var(--r-lg);overflow:hidden;margin:20px 0;box-shadow:var(--shadow-card);}
+  .condition-header{background:linear-gradient(135deg,var(--sky-deep) 0%,#255d8f 100%);color:#fff;padding:18px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+  .num-circle{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:800;font-size:18px;color:#fff;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,0.15);}
+  .num-circle.weak{background:var(--coral)}
+  .num-circle.promising{background:var(--mint)}
+  .num-circle.newm{background:var(--sky-bright)}
+  .cond-titles{flex:1;min-width:0}
+  .cond-code{font-family:'Inter',var(--font-text);font-size:10.5px;font-weight:600;letter-spacing:.14em;color:var(--sky-bright);text-transform:uppercase;}
+  .cond-titles h3{margin:1px 0 0;font-family:var(--font-display);font-size:18px;font-weight:700;color:#fff;letter-spacing:-.02em;}
+  .cond-en{font-family:'Inter',var(--font-text);font-style:italic;font-size:12.5px;color:#bcd6ee;}
+  .condition-header .verdict{margin-left:auto;}
+  .condition-body{padding:22px 26px;}
+  .condition-body>p{margin:0 0 12px}
+  .condition-body>p:last-child{margin-bottom:0}
+  .plain-meaning{background:var(--sky-soft);border-radius:var(--r-sm);padding:14px 16px;margin:0 0 14px;font-size:15px;font-weight:600;color:var(--sky-deep);line-height:1.5;}
+  .plain-meaning::before{content:'쉽게 풀면';display:block;font-family:'Inter',var(--font-text);font-size:10.5px;font-weight:700;letter-spacing:.12em;color:var(--sky);margin-bottom:5px;text-transform:uppercase;}
+  /* QUOTE */
+  .quote-box{background:var(--sky-soft2);border-left:3px solid var(--sky);padding:16px 20px;margin:16px 0;border-radius:0 var(--r-sm) var(--r-sm) 0;
+    font-family:'Inter',var(--font-text);font-style:italic;color:var(--mid);font-size:14.5px;line-height:1.68;}
+  .quote-box .attr{display:block;margin-top:8px;font-style:normal;font-size:12px;color:var(--xlight);}
+  .quote-box .trans{display:block;margin-top:10px;padding-top:10px;border-top:1px dashed #d4e3f2;font-family:var(--font-text);font-style:normal;font-size:13.5px;color:var(--ink);line-height:1.68;}
+  .quote-box .trans strong{color:var(--sky-deep);}
+  /* CALLOUT */
+  .callout{border-radius:var(--r-md);padding:16px 20px;margin:16px 0;font-size:14px;line-height:1.68;}
+  .callout.sky{background:var(--sky-soft);border-left:3px solid var(--sky);}
+  .callout.warm{background:var(--amber-soft);border-left:3px solid var(--amber);}
+  .callout.danger{background:var(--coral-soft);border-left:3px solid var(--coral);}
+  .callout.sage{background:var(--mint-soft);border-left:3px solid var(--mint);}
+  .callout strong{color:var(--ink);}
+  .callout-label{display:inline-block;font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:7px;padding:2px 9px;border-radius:var(--r-pill);}
+  .sky .callout-label{background:var(--sky-deep);color:#fff}
+  .warm .callout-label{background:var(--amber);color:#fff}
+  .danger .callout-label{background:var(--coral);color:#fff}
+  .sage .callout-label{background:var(--mint);color:#fff}
+  /* PAPER META CARD */
+  .paper-meta{background:linear-gradient(135deg,var(--sky-deep) 0%,#255d8f 100%);color:#fff;border-radius:var(--r-lg);padding:32px 34px;margin:20px 0;position:relative;overflow:hidden;box-shadow:var(--shadow-card);}
+  .paper-meta::before{content:'';position:absolute;right:-50px;top:-50px;width:190px;height:190px;border-radius:50%;background:rgba(108,176,228,0.18);}
+  .paper-meta-grid{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;margin-top:18px;}
+  .paper-meta-item .label{font-size:10px;color:var(--sky-bright);letter-spacing:.18em;text-transform:uppercase;font-weight:600;margin-bottom:6px;}
+  .paper-meta-item .value{font-size:14.5px;color:#eaf2fa;line-height:1.5;}
+  .paper-meta h3{margin:0 0 4px;font-family:var(--font-display);color:#fff;font-size:20px;font-weight:600;letter-spacing:-.02em;}
+  .paper-meta .sub{color:var(--sky-bright);font-style:italic;font-size:14px;font-family:'Inter',var(--font-text);}
+  /* FIGURE */
+  .figure-block{background:var(--white);border:1px solid var(--rule);border-radius:var(--r-md);padding:20px 22px;margin:20px 0;box-shadow:var(--shadow-soft);}
+  .figure-block .fig-title{font-family:var(--font-display);font-size:13.5px;font-weight:600;color:var(--ink);letter-spacing:-.01em;margin-bottom:4px;}
+  .fig-orig{text-align:center;background:var(--off);border:1px solid var(--rule);border-radius:var(--r-sm);padding:14px;margin:8px 0 4px;}
+  .fig-orig img{max-width:100%;height:auto;border-radius:6px;}
+  .fig-tag{display:inline-block;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:2px 10px;border-radius:var(--r-pill);margin-bottom:8px;}
+  .fig-tag.orig{background:var(--off);color:var(--light);border:1px solid var(--rule);}
+  .fig-tag.kr{background:var(--sky-soft);color:var(--sky-deep);}
+  .fig-cap{font-size:12px;color:var(--light);line-height:1.55;margin:6px 2px 0;}
+  .fig-kr{background:var(--sky-soft2);border:1px solid var(--rule);border-radius:var(--r-sm);padding:16px 14px 8px;margin-top:14px;text-align:center;}
+  .fig-implies{background:var(--sky-soft);border-radius:var(--r-sm);padding:13px 16px;margin-top:12px;font-size:13.5px;line-height:1.7;color:var(--mid);}
+  .fig-implies b{color:var(--sky-deep);}
+  .stat-inline{display:inline-block;background:var(--sky-deep);color:#fff;font-weight:600;font-size:12.5px;padding:1px 10px;border-radius:var(--r-pill);margin:0 2px;}
+  /* MINI TABLE */
+  .mini-table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0;}
+  .mini-table th{background:var(--off);font-weight:600;padding:9px 11px;text-align:left;border-bottom:2px solid var(--rule);color:var(--mid);}
+  .mini-table td{padding:8px 11px;border-bottom:1px solid var(--rule);}
+  .mini-table tr.hi td{background:var(--sky-soft2);font-weight:500;}
+  /* MOD GRID */
+  .mod-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0;}
+  .mod-card{background:var(--white);border:1px solid var(--rule);border-radius:var(--r-md);padding:18px 20px;box-shadow:var(--shadow-soft);border-top:3px solid var(--sky);}
+  .mod-card.risk{border-top-color:var(--coral)}
+  .mod-card.protect{border-top-color:var(--mint)}
+  .mod-card h4{margin:0 0 2px;font-family:var(--font-display);font-size:15px;font-weight:600;color:var(--ink);letter-spacing:-.01em;}
+  .mod-card .en{font-family:'Inter',var(--font-text);font-style:italic;font-size:12px;color:var(--light);margin-bottom:8px}
+  .mod-card p{margin:0;font-size:13.5px;line-height:1.62}
+  .mod-card .keynum{display:inline-block;margin-top:8px;background:var(--sky-soft);color:var(--sky-deep);font-weight:600;font-size:12px;padding:2px 11px;border-radius:var(--r-pill);}
+  /* PHRASES */
+  .phrase-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:8px 0;}
+  .phrase{background:var(--white);border:1px solid var(--rule);border-radius:var(--r-md);padding:18px 22px;box-shadow:var(--shadow-soft);}
+  .phrase.span2{grid-column:1 / -1;}
+  .phrase .en{font-family:'Inter',var(--font-text);font-style:italic;font-size:14.5px;color:var(--ink);line-height:1.62;}
+  .phrase .kr{margin-top:8px;font-size:13.5px;color:var(--sky-deep);line-height:1.62;font-weight:500;}
+  .phrase .why{margin-top:10px;padding-top:10px;border-top:1px dashed var(--rule);font-size:12.5px;color:var(--mid);line-height:1.6;}
+  .phrase .why b{color:var(--mint);font-weight:600;}
+  /* REFLECTION / WORKSHEET */
+  .reflection{background:var(--amber-soft);border:1px solid #f0e0bf;border-radius:var(--r-md);padding:16px 20px;margin-top:16px;}
+  .reflection h4{margin:0 0 10px;font-size:13px;font-weight:600;color:var(--amber);letter-spacing:.02em;}
+  .reflection h4::before{content:"\1F4A1  "}
+  .reflection ul{margin:0;padding-left:20px}
+  .reflection li{margin-bottom:6px;font-size:14px;line-height:1.62;color:var(--mid)}
+  .worksheet{background:var(--white);border:1px dashed var(--sky);border-radius:var(--r-md);padding:20px 24px;margin:14px 0;box-shadow:var(--shadow-soft);}
+  .worksheet h4{margin:0 0 8px;font-family:var(--font-display);color:var(--ink);font-size:15px;font-weight:600;}
+  .worksheet .prompt{font-size:14px;color:var(--mid);margin-bottom:12px;line-height:1.62;}
+  .worksheet textarea{width:100%;min-height:88px;border:1.5px solid var(--rule);border-radius:var(--r-sm);padding:12px 14px;font-family:inherit;font-size:14px;line-height:1.6;resize:vertical;background:var(--sky-soft2);color:var(--ink);transition:.18s;}
+  .worksheet textarea:focus{outline:none;border-color:var(--sky);box-shadow:0 0 0 3px rgba(63,134,196,0.15);background:#fff;}
+  .save-status{display:inline-block;font-size:11.5px;color:var(--mint);margin-top:6px;opacity:0;transition:opacity .3s;}
+  .save-status.show{opacity:1}
+  /* CLOSING */
+  .closing{background:linear-gradient(135deg,var(--sky-deep) 0%,#22537f 100%);color:#fff;border-radius:var(--r-lg);padding:38px 40px;margin-top:60px;position:relative;overflow:hidden;box-shadow:var(--shadow-card);}
+  .closing::before{content:'';position:absolute;right:-70px;bottom:-70px;width:230px;height:230px;border-radius:50%;background:rgba(108,176,228,0.18);}
+  .closing-inner{position:relative;z-index:1}
+  .closing h2{font-family:var(--font-display);color:var(--sky-bright);margin:0 0 14px;font-size:21px;font-weight:600;letter-spacing:-.02em;}
+  .closing p{color:#e6eef7;font-size:15px;line-height:1.72;margin:0 0 12px;}
+  .closing p strong{color:#fff;}
+  .closing .signature{margin-top:20px;padding-top:18px;border-top:1px solid rgba(255,255,255,0.18);font-family:'Inter',var(--font-text);font-style:italic;color:var(--sky-bright);font-size:13px;}
+  .footer{text-align:center;padding:28px 20px;color:var(--xlight);font-size:12px;border-top:1px solid var(--rule);margin-top:30px;}
+  svg text{font-family:var(--font-text);}
+  @media print{nav,.tool-btn{display:none!important}
+    .hero::before,.paper-meta,.closing{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .panel,.callout,.reflection,.phrase,.figure-block,.mod-card{break-inside:avoid}
+    body{font-size:11pt;line-height:1.55}.container{padding:20px}}
+  @media (max-width:900px){.mod-grid,.paper-meta-grid,.phrase-grid{grid-template-columns:1fr}
+    .nav-links{display:none}}
+  /* ════════ AIR Lab theme: navy → recovery-teal (synced with index) ════════ */
+  :root{ --sky:#2d6a9f; --sky-deep:#1f4e79; --sky-bright:#7fa9d1; --sky-soft:#e9eff6; --sky-soft2:#f4f7fb; --sky-soft-2:#f4f7fb; --mint:#3a9a8f; --mint-soft:#eaf5f2; --hover-bg:#eef3f9; }
+  .stripe{background:linear-gradient(90deg,#1f4e79 0%,#2d6a9f 45%,#3a9a8f 100%)}
+  .stripe span{background:transparent!important}
+  .nav-logo-dot .d3{background:#3a9a8f}
+  .hero{isolation:isolate}
+  .hero::before{background:radial-gradient(120% 140% at 88% 0%, rgba(58,154,143,0.38) 0%, rgba(58,154,143,0) 55%), linear-gradient(100deg, #15324f 0%, #1c4a73 48%, #22655f 100%)!important}
+  .overline{color:#9fd3ca!important}
+  .overline::before{background:#8cc7bd!important}
+  .hero h1{color:#fff!important}
+  .hero h1 em{color:#bfe6df!important}
+  .hero .citation{color:#b7c9da!important;border-left-color:#8cc7bd!important}
+  .hero .citation em{color:#d6e5f2!important}
+  .hero .citation a{color:#bfe6df!important}
+  .hero .subtitle{color:#d2e0ec!important}
+  .hero .subtitle strong,.hero .subtitle b{color:#fff!important}
+  .hero .subtitle em{color:#bfe6df}
+  .hero .stat{background:rgba(255,255,255,0.08)!important;border-color:rgba(255,255,255,0.2)!important;box-shadow:none!important;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+  .hero .stat .num{color:#fff!important}
+  .hero .stat .lbl{color:#a9c1d6!important}
+  .paper-meta,.condition-header{background:linear-gradient(120deg,#1c4a73 0%,#22655f 100%)!important}
+  .section-num{background:linear-gradient(120deg,#1f4e79 0%,#2d7d78 100%)!important}
+
+  /* ════════ figure originals + line-drawing helpers ════════ */
+  .fig-orig a{display:block}
+  .fig-orig img{display:block;margin:0 auto;background:#fff}
+  .fig-lic{font-size:11.5px;color:var(--light);line-height:1.55;margin:8px 2px 0;text-align:left}
+  .fig-lic a{color:var(--sky-deep)}
+  .guide-list{margin:6px 0 0;padding-left:20px}
+  .guide-list li{margin-bottom:5px}
+  .mini-table td.num,.mini-table th.num{text-align:right;font-variant-numeric:tabular-nums}
+  .mini-table td small{color:var(--light)}
+  .tbl-wrap{overflow-x:auto}
+  .three-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin:16px 0}
+  @media (max-width:900px){.three-grid{grid-template-columns:1fr}}
+  svg .ink{stroke:#20262e;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  svg .inkthin{stroke:#46505c;stroke-width:1.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+  .guide-list{margin:6px 0 0;padding-left:20px}
+  .num-chip{display:inline-block;background:var(--off);border:1px solid var(--rule);border-radius:999px;padding:1px 9px;font-size:12px;color:var(--mid);margin:0 2px}
+  .two-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+  @media (max-width:900px){.two-grid{grid-template-columns:1fr}}
+  .fig-orig img{width:100%;max-width:880px}
+</style>
+
+
+</head>
+<body id="top">
+<div class="stripe"><span class="s1"></span><span class="s2"></span><span class="s3"></span><span class="s4"></span><span class="s5"></span></div>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="../index.html">
+      <span class="nav-logo-dot"><span class="d1"></span><span class="d2"></span><span class="d3"></span></span>
+      AIR Lab · Journal Club
+    </a>
+    <ul class="nav-links">
+      <li><a href="#paper">논문 소개</a></li>
+      <li><a href="#intro">문제 제기</a></li>
+      <li><a href="#methods">방법</a></li>
+      <li><a href="#overall">전체 안정성</a></li>
+      <li><a href="#change">20%의 이동</a></li>
+      <li><a href="#moderators">조절변수</a></li>
+      <li><a href="#age">나이</a></li>
+      <li><a href="#disc">논의</a></li>
+      <li><a href="#phrases">명문장</a></li>
+      <li><a href="#ourstudy">우리 연구</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="tool-btn ghost" onclick="window.print()">인쇄</button>
+      <button class="tool-btn" onclick="saveAll()">저장</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="overline">Coleman et al. 2026 · Journal Club</div>
+    <h1>기억은 정말 흔들리는가:<br><em>학대에 대한 회고적 자기보고의 안정성을 49편으로 다시 재다</em></h1>
+    <div class="citation">Coleman, O., Al-Jaber, M., Aponsu, G., Stahl, D., &amp; Danese, A. (2026). Stability of childhood maltreatment self-reports: A systematic review and meta-analysis. <em>Nature Mental Health, 4</em>, 1315-1328. https://doi.org/10.1038/s44220-026-00677-7</div>
+    <p class="subtitle">아동기 학대 연구와 실천은 대부분 "어릴 때 이런 일을 겪었나요?"라는 <strong>회고적 자기보고</strong>에 기대고 있습니다. 그런데 기억은 기분, 정신건강, 지금의 해석에 따라 달라진다는 의심이 늘 따라다녔습니다. 이 메타분석은 같은 사람에게 두 번 이상 물었을 때 보고가 얼마나 일관되는지를 49편의 종단 연구로 계산합니다. 읽을 때는 세 가지를 따라가면 됩니다: 전체적으로 얼마나 안정적인가, 그럼에도 누가 답을 바꾸는가, 그리고 <strong>왜 아동·청소년의 보고는 시간이 갈수록 덜 안정적인가</strong>.</p>
+    <div class="hero-meta">
+      <div class="stat"><span class="num">r = 0.79</span><div class="lbl">전체 안정성 (95% CI 0.75-0.83)</div></div>
+      <div class="stat"><span class="num">49편</span><div class="lbl">추적 표본 38,332명 · 효과크기 235개</div></div>
+      <div class="stat"><span class="num">약 20%</span><div class="lbl">두 시점 사이에 답을 바꾼 비율 (추정)</div></div>
+      <div class="stat"><span class="num">0.31 vs 0.79</span><div class="lbl">5년 시점 예측 안정성: 18세 이하 vs 성인</div></div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+<div style="padding:1.3rem 0 0;font-size:0.8rem;color:var(--light);"><a href="../journal-club.html" style="color:var(--sky-deep);text-decoration:none;font-weight:500;">Journal Club</a><span style="margin:0 0.45rem;color:var(--xlight);">/</span>Coleman et al. (2026)</div>
+
+<!-- §01 -->
+<div class="section-head" id="paper">
+  <div class="section-num">01</div>
+  <div class="section-title-block"><h2>논문 소개</h2><p class="section-subtitle">측정의 문제를 이론의 문제로 바꾸는 메타분석</p></div>
+</div>
+
+<div class="panel">
+  <p>아동기 학대는 두 가지 방식으로 측정됩니다. 하나는 <strong>전향적 측정</strong>으로, 아동기 당시의 보호자 보고, 관찰, 공식 기록에서 나옵니다. 다른 하나는 <strong>회고적 자기보고</strong>로, 성인이 된 뒤(또는 청소년기에) 본인이 과거를 떠올려 답합니다. 런던 킹스칼리지의 Danese 연구팀은 이전 연구에서 두 방식이 <strong>대체로 서로 다른 사람들</strong>을 학대 경험자로 분류하고, 회고적 보고가 정신병리와 더 강하게 연관된다는 점을 보여 왔습니다.</p>
+  <p>그렇다면 회고적 보고는 믿을 만한가? 흔한 비판은 기억이 기분, 정신건강 상태, 재해석에 따라 바뀐다는 것입니다. 만약 보고가 시점마다 크게 흔들린다면, 학대 경험자와 비경험자를 나누는 분류 자체가 불안정해지고, 연구에서는 측정오차가 연관성을 약화시키며, 현장에서는 개입 판단이 흔들립니다. 이 논문은 이 질문에 처음으로 <strong>정량적 요약</strong>을 제시합니다. 같은 사람에게 최소 두 달 이상 간격을 두고 두 번 이상 물은 종단 연구만 모아, 그 두 보고 사이의 상관을 통합했습니다.</p>
+  <p>이 논문이 흥미로운 이유는 결론이 "괜찮다"에서 끝나지 않는다는 점입니다. 전체 안정성은 높지만, <strong>표본 유형, 학대 유형, 나이</strong>에 따라 안정성이 체계적으로 달라집니다. 그리고 그 차이를 자서전적 기억의 발달이라는 이론으로 설명하면서, 아동기가 트라우마 기억에 개입하기 좋은 시기일 수 있다는 임상적 함의로까지 나아갑니다.</p>
+</div>
+
+<div class="paper-meta">
+  <h3>Stability of Childhood Maltreatment Self-Reports: A Systematic Review and Meta-Analysis</h3>
+  <div class="sub">Oonagh Coleman · Maya Al-Jaber · Geethma Aponsu · Daniel Stahl · Andrea Danese (King's College London)</div>
+  <div class="paper-meta-grid">
+    <div class="paper-meta-item"><div class="label">Journal</div><div class="value">Nature Mental Health, 4권, 1315-1328쪽 (2026년 8월호, 온라인 7월 3일). 오픈액세스(CC BY 4.0). 등재 구분(SCIE/SSCI)은 Web of Science 확인 필요</div></div>
+    <div class="paper-meta-item"><div class="label">Type</div><div class="value">사전등록(PROSPERO CRD42023414023) 체계적 고찰과 다수준 메타분석. PRISMA·MOOSE 준수</div></div>
+    <div class="paper-meta-item"><div class="label">Core claim</div><div class="value">회고적 학대 보고는 수년 단위로 매우 안정적이지만, 대표 표본, 방임, 아동·청소년에서 덜 안정적이다</div></div>
+  </div>
+</div>
+
+<div class="quote-box">
+  "These findings challenge the view that retrospective self-reports are inherently unstable, although further research is needed to investigate long-term stability."
+  <span class="trans">이 결과는 회고적 자기보고가 <strong>본질적으로 불안정하다는 견해</strong>에 도전한다. 다만 장기적 안정성은 추가 연구가 필요하다.</span>
+  <span class="attr">출처: Abstract</span>
+</div>
+
+<div class="callout sky">
+  <span class="callout-label">🧭 길잡이 · 이 논문이 답하는 세 질문</span><br>
+  <strong>Q1.</strong> 같은 사람의 학대 보고는 시간이 지나도 얼마나 일관되는가? (전체 안정성)<br>
+  <strong>Q2.</strong> 실제로 몇 퍼센트가 "있었다"를 "없었다"로, 또는 그 반대로 바꾸는가? (변경 비율)<br>
+  <strong>Q3.</strong> 안정성은 어떤 조건에서 높아지고 낮아지는가? (조절변수: 표본, 학대 유형, 측정 방식, 나이, 간격)
+</div>
+
+<!-- §02 -->
+<div class="section-head" id="intro">
+  <div class="section-num">02</div>
+  <div class="section-title-block"><h2>문제 제기: 흔들리는 기억이라는 오래된 의심</h2><p class="section-subtitle">Why stability matters</p></div>
+</div>
+
+<div class="panel">
+  <p>저자들은 불안정성이 왜 문제인지 연구와 실천 두 쪽에서 설명합니다. 연구 쪽에서 보고가 흔들리면 <strong>측정오차와 오분류</strong>가 생기고, 그 결과 학대와 결과변수의 연관이 과소추정되며, 연구 간 결과가 엇갈리고, 매개·조절 검정이 약해집니다. 실천 쪽에서는 법률, 사회서비스, 임상 현장의 실무자가 부적절한 개입을 하게 될 수 있습니다.</p>
+  <p>서론은 또 하나의 이론적 배경을 깔아 둡니다. 신경생물학적으로 아주 어린 시기의 기억은 미성숙한 해마 체계에 의존해 약하게 부호화되고 비효율적으로 응고되며, 이것이 빠른 망각과 유아기 기억상실로 이어집니다. 나이가 들면서 해마가 성숙하고 해마와 피질의 연결이 늘어나, 스키마 기반의 조직화와 반복 회상, 이야기로 다시 말하기가 더해지면서 기억이 더 오래 유지된다는 것입니다. 이 배경이 나중에 <strong>나이 조절효과</strong>를 해석하는 열쇠가 됩니다.</p>
+</div>
+
+<div class="subhead"><span class="code">H</span><h3>저자들이 미리 세운 다섯 가지 조절 가설</h3><span class="en">a priori moderators</span></div>
+
+<div class="mod-grid">
+  <div class="mod-card"><h4>① 학대 유형</h4><div class="en">abuse vs neglect</div><p>경험마다 정서적 현저성이 달라, 시간이 지나며 다르게 평가되고 회상될 수 있다.</p></div>
+  <div class="mod-card"><h4>② 표본 특성</h4><div class="en">clinical · convenience · representative</div><p>편의 표본은 자기선택이나 차별적 탈락 때문에, 임상 표본은 기분 일치, 반추, 원인 탐색, 치료 중 회상 때문에 더 안정적일 수 있다.</p></div>
+  <div class="mod-card"><h4>③ 측정 방식</h4><div class="en">interview vs questionnaire</div><p>면접은 명료화로 오차를 줄이지만 사회적 바람직성에 취약하고, 설문은 오차가 크지만 사생활 보호로 일관성을 높일 수 있다.</p></div>
+  <div class="mod-card"><h4>④ 인구학적 요인</h4><div class="en">sex · age</div><p>여성의 보고가 더 안정적이라는 근거가 일부 있고, 어린 나이는 학대를 학대로 인식하기 어렵고 기억과 정체성이 발달 중이어서 덜 안정적일 수 있다.</p></div>
+  <div class="mod-card"><h4>⑤ 추적 간격</h4><div class="en">follow-up interval</div><p>망각 곡선과 일관되게, 간격이 길수록 안정성이 낮아질 수 있다.</p></div>
+  <div class="mod-card protect"><h4>그래서 이 논문은</h4><div class="en">from inconsistency to explanation</div><p>기존 연구의 엇갈린 결과를 "누가 옳은가"로 다투지 않고, 이질성을 설명하는 변수들로 바꿔 검정합니다. 메타분석의 이질성이 이론 질문이 되는 순간입니다.</p></div>
+</div>
+
+<div class="callout sky">
+  <span class="callout-label">🍳 비유</span><br>
+  같은 사람에게 2년 뒤 같은 질문지를 다시 주는 것은, 같은 체중계에 두 번 올라가 보는 것과 비슷합니다. 두 숫자가 거의 같으면 체중계(측정)가 안정적이라고 말할 수 있습니다. 다만 그 사이에 실제로 체중이 변했다면(새로운 학대 경험이 생겼다면) 숫자가 달라지는 것은 체중계 탓이 아닙니다. 이 논문이 아동·청소년 연구에서 "보고 기간이 같은지"를 따로 점검하는 이유가 여기에 있습니다.
+</div>
+
+<!-- §03 -->
+<div class="section-head" id="methods">
+  <div class="section-num">03</div>
+  <div class="section-title-block"><h2>방법: 서로 다른 신뢰도 지표를 한 척도로</h2><p class="section-subtitle">Search · selection · harmonization · multilevel model</p></div>
+</div>
+
+<div class="panel">
+  <p><strong>검색과 선정.</strong> Embase, PsycInfo, MEDLINE에서 데이터베이스 시작부터 2025년 10월 1일까지 출간된 영어 동료심사 논문을 검색했습니다. 같은 참여자에게 학대 자기보고를 최소 두 번 측정한 종단 연구를 포함했습니다. 제목·초록 선별의 평정자 간 일치도는 κ = 0.62, 전문 선별은 κ = 0.67이었고, 불일치는 교신저자와 논의해 해결했습니다.</p>
+  <p><strong>사전등록과 다른 결정 하나.</strong> 저자들은 사전등록 계획과 달리 <strong>측정 간격이 2개월 이상인 연구만</strong> 포함했습니다. 관심이 측정도구의 단기 검사-재검사 신뢰도가 아니라 시간에 따른 기억의 안정성이었기 때문이며, 이 결정으로 도구 개발 단계의 심리측정 연구 56편이 제외되었습니다. 사전등록에서 벗어난 결정을 본문에 명시하고 근거를 밝힌 점은 대학원생이 눈여겨볼 서술 방식입니다.</p>
+  <p><strong>학대의 정의.</strong> 출생부터 18세까지의 신체학대, 성학대, 정서학대, 신체방임, 정서방임, 시설 방임 또는 박탈, 가혹한 체벌, 그리고 이 중 하나 이상을 포함하는 더 넓은 역경 척도(예: ACEs)입니다.</p>
+</div>
+
+<div class="figure-block">
+  <div class="fig-title">효과크기를 한 척도로 맞추는 과정 (원문 Methods 서술 재구성)</div>
+  <span class="fig-tag kr">AIR Lab 개념도</span>
+  <div class="fig-kr">
+  <svg viewBox="0 0 900 300" width="100%" style="max-width:900px" role="img" aria-label="효과크기 통일 과정">
+    <defs><marker id="arC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#46505c"/></marker></defs>
+    <g font-size="13">
+      <rect x="20" y="30" width="190" height="44" rx="10" fill="#fff" stroke="#46505c"/><text x="115" y="57" text-anchor="middle" fill="#20262e">Pearson · Spearman r</text>
+      <rect x="20" y="92" width="190" height="44" rx="10" fill="#fff" stroke="#46505c"/><text x="115" y="119" text-anchor="middle" fill="#20262e">ICC</text>
+      <rect x="20" y="154" width="190" height="44" rx="10" fill="#fdeee9" stroke="#e0573e"/><text x="115" y="181" text-anchor="middle" fill="#20262e">Cohen's κ (예/아니오)</text>
+      <line x1="210" y1="176" x2="262" y2="176" stroke="#46505c" stroke-width="1.6" marker-end="url(#arC)"/>
+      <rect x="266" y="150" width="170" height="52" rx="10" fill="#fff" stroke="#e0573e"/><text x="351" y="172" text-anchor="middle" fill="#20262e" font-size="12">보정 모형으로</text><text x="351" y="191" text-anchor="middle" fill="#20262e" font-size="12">사분상관(tetrachoric) 추정</text>
+      <line x1="210" y1="52" x2="490" y2="110" stroke="#46505c" stroke-width="1.4" marker-end="url(#arC)"/>
+      <line x1="210" y1="114" x2="490" y2="122" stroke="#46505c" stroke-width="1.4" marker-end="url(#arC)"/>
+      <line x1="436" y1="176" x2="490" y2="134" stroke="#46505c" stroke-width="1.4" marker-end="url(#arC)"/>
+      <rect x="494" y="96" width="160" height="52" rx="10" fill="#e9eff6" stroke="#1f4e79"/><text x="574" y="118" text-anchor="middle" fill="#1f4e79" font-weight="700">Fisher z 변환</text><text x="574" y="137" text-anchor="middle" fill="#46505c" font-size="11.5">분산 안정화</text>
+      <line x1="654" y1="122" x2="700" y2="122" stroke="#46505c" stroke-width="1.6" marker-end="url(#arC)"/>
+      <rect x="704" y="84" width="176" height="76" rx="10" fill="#1f4e79"/><text x="792" y="110" text-anchor="middle" fill="#fff" font-weight="700">다수준 모형</text><text x="792" y="130" text-anchor="middle" fill="#d6e5f2" font-size="11.5">표집 · 연구 내 · 연구 간</text><text x="792" y="148" text-anchor="middle" fill="#d6e5f2" font-size="11.5">세 수준의 분산</text>
+      <text x="792" y="196" text-anchor="middle" fill="#46505c" font-size="12">다시 r로 역변환해 보고</text>
+      <line x1="792" y1="160" x2="792" y2="182" stroke="#aab4c1" stroke-width="1.4" marker-end="url(#arC)"/>
+      <text x="450" y="262" text-anchor="middle" fill="#828d9b" font-size="12">한 연구가 학대 유형별, 하위집단별로 여러 효과크기를 내므로 비독립성을 다수준으로 처리</text>
+    </g>
+  </svg>
+  </div>
+  <div class="fig-implies"><b>이게 무슨 뜻인가.</b> 연구마다 안정성을 다른 지표로 보고했습니다. 이분 응답(있다/없다)은 κ로, 점수형 척도는 r이나 ICC로 보고되곤 합니다. 저자들은 κ를 보정 모형으로 사분상관으로 바꾼 뒤 모든 값을 Fisher z로 변환해 합쳤습니다. 이 변환이 결과를 왜곡하지 않았는지 확인하려고 κ에서 추정한 효과크기(11편, 34개)를 빼고 다시 분석했고, 결과는 r = 0.79로 같았습니다.</div>
+</div>
+
+<div class="callout sky">
+  <span class="callout-label">🧪 용어 정리</span><br>
+  <strong>안정성(stability).</strong> 같은 사람이 두 시점에 한 보고 사이의 상관. 이 논문에서는 검사-재검사 상관을 "시간에 따른 기억의 안정성"으로 해석합니다.<br>
+  <strong>I².</strong> 전체 변동 중 표집오차가 아닌 실제 효과 차이에서 오는 비율. 이 논문은 98.69%로, 연구마다 안정성이 크게 다르다는 뜻입니다.<br>
+  <strong>Leave-one-out.</strong> 효과크기, 연구, 코호트를 하나씩 빼며 다시 추정해 특정 자료가 결과를 좌우하는지 보는 민감도 분석.
+</div>
+
+<!-- §04 -->
+<div class="section-head" id="overall">
+  <div class="section-num">04</div>
+  <div class="section-title-block"><h2>결과 1: 전체적으로는 높은 안정성</h2><p class="section-subtitle">r = 0.79 across 235 effect sizes</p></div>
+</div>
+
+<div class="panel">
+  <p>49편의 연구는 49개 코호트에 기반합니다(한 연구는 두 코호트를, 한 코호트는 두 연구에 쓰였습니다). 기저 시점에 92,807명이 평가되었고 그중 38,332명이 추적 시점까지 남았습니다. 평균 탈락률은 <strong>59%</strong>입니다. 참여자의 60.4%가 여성이었고 기저 평균 연령은 32.2세(범위 13.2-68.5세), 평균 추적 간격은 2.4년(123.6주; 2개월에서 12년)이었습니다. 포함 연구 중에는 서울에서 수행된 Park(2018)의 임상 표본 연구(86명, 신체·정서학대)도 있습니다.</p>
+  <p>235개 효과크기를 통합한 안정성은 <span class="stat-inline">r = 0.79 (95% CI 0.75, 0.83)</span>였습니다. 소규모 연구 효과(출판편향)의 증거는 없었고(P = 0.561), 효과크기 하나를 뺀 추정은 0.788-0.793, 연구 하나를 뺀 추정은 0.785-0.800 범위에 머물렀습니다. 다만 이질성은 <strong>I² = 98.69</strong>로 매우 컸고, 저자들도 전체 추정치를 신중히 해석해야 한다고 씁니다.</p>
+</div>
+
+<div class="figure-block">
+  <div class="fig-title">원문 Figure 1 · 연구별 안정성 추정치 숲 그림(forest plot)</div>
+  <span class="fig-tag orig">원문 그림</span>
+  <div class="fig-orig"><a href="figs/coleman-2026-fig1.jpg" target="_blank"><img src="figs/coleman-2026-fig1.jpg" alt="Coleman et al. 2026 Figure 1 forest plot" loading="lazy"></a></div>
+  <p class="fig-lic">출처: Coleman et al. (2026), <em>Nature Mental Health</em>, Fig. 1. CC BY 4.0 (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">licence</a>). 원문 그림을 잘라 실었고 캡션은 생략했습니다. 원문 캡션에 따르면 각 점은 연구별 상관, 가로선은 95% 신뢰구간이며, 보기 쉽게 연구당 효과크기 하나(연구 내 효과크기의 평균)만 표시했습니다.</p>
+  <div class="fig-implies"><b>📊 그림 읽는 법.</b> 가로축은 두 시점 보고의 상관(0에서 1)입니다. 맨 아래 검은 마름모가 통합 추정치 0.79입니다. 대부분의 연구가 0.7에서 0.9 사이에 몰려 있지만, 눈에 띄게 왼쪽으로 떨어진 점들이 있습니다. <b>Breton 등(2022) 0.11, Naicker 등(2017) 0.17, Peng 등(2023) 0.43, Fergusson 등(2011) 0.50</b>입니다. 원문 Table 1을 보면 이 네 연구는 모두 <b>인구 대표 표본</b>이고, Breton, Naicker, Peng은 기저 연령이 13-15세인 <b>청소년 표본</b>입니다. 뒤에서 볼 두 조절효과(표본 유형, 나이)가 이 그림 안에 이미 보입니다. 점의 크기는 정밀도를 반영하므로, 큰 표본(Okeke 등 2017, Colman 등 2016)은 크고 구간이 짧습니다.</div>
+</div>
+
+<!-- §05 -->
+<div class="section-head" id="change">
+  <div class="section-num">05</div>
+  <div class="section-title-block"><h2>결과 2: 그래도 다섯 명 중 한 명은 답을 바꾼다</h2><p class="section-subtitle">Translating r into people</p></div>
+</div>
+
+<div class="panel">
+  <p>r = 0.79는 "높다"고 말하기 쉽지만, 사람 단위로는 어떤 의미일까요? 저자들은 2×2 분할표를 보고한 인구 대표 연구 5편에서 두 시점의 학대 보고 유병률(평균 기저 41%, 추적 39%)을 뽑고, 이 유병률과 r = 0.79를 동시에 만족하는 응답 이동의 조합을 반복 탐색했습니다. 그 결과 참여자의 <strong>약 20%</strong>가 답을 바꾸는 것으로 추정되었습니다. <strong>11%</strong>는 기저에 보고한 학대를 추적 시점에 보고하지 않았고, <strong>9%</strong>는 기저에 없던 학대를 새로 보고했습니다.</p>
+</div>
+
+<div class="figure-block">
+  <div class="fig-title">원문 Figure 2 · 두 시점 사이 응답 이동을 보여 주는 생키(Sankey) 도표</div>
+  <span class="fig-tag orig">원문 그림</span>
+  <div class="fig-orig"><a href="figs/coleman-2026-fig2.jpg" target="_blank"><img src="figs/coleman-2026-fig2.jpg" alt="Coleman et al. 2026 Figure 2 Sankey plot" loading="lazy" style="max-width:620px"></a></div>
+  <p class="fig-lic">출처: Coleman et al. (2026), <em>Nature Mental Health</em>, Fig. 2. CC BY 4.0. 원문 캡션은 생략했습니다.</p>
+  <div class="fig-implies"><b>📊 그림 읽는 법.</b> 왼쪽 막대가 1차 시점, 오른쪽 막대가 2차 시점이고, 진한 부분이 "학대 있음(Yes)", 옅은 부분이 "없음(No)"입니다. 두 막대 사이 띠의 굵기가 사람의 이동량입니다. 대부분의 띠는 같은 높이로 곧게 이어지지만(같은 답 유지), 가운데에서 <b>서로 엇갈리는 두 갈래</b>가 보입니다. Yes에서 No로 내려가는 띠(11%)와 No에서 Yes로 올라가는 띠(9%)입니다. 두 이동이 거의 상쇄되기 때문에, 유병률만 보면 41%에서 39%로 거의 변하지 않은 것처럼 보입니다. <b>집단 수준의 유병률이 안정적이라는 것과 개인의 답이 안정적이라는 것은 다른 이야기</b>라는 점을 이 그림이 보여 줍니다.</div>
+</div>
+
+<div class="figure-block">
+  <div class="fig-title">같은 내용을 100명으로 바꿔 보기</div>
+  <span class="fig-tag kr">AIR Lab 개념도</span>
+  <div class="fig-kr">
+  <svg viewBox="0 0 900 250" width="100%" style="max-width:900px" role="img" aria-label="100명 중 응답 이동">
+    <g font-size="13">
+      <text x="150" y="28" text-anchor="middle" fill="#20262e" font-weight="700">1차 조사 (100명)</text>
+      <text x="750" y="28" text-anchor="middle" fill="#20262e" font-weight="700">약 2.5년 뒤 2차 조사</text>
+      <rect x="60" y="48" width="180" height="56" rx="10" fill="#1f4e79"/><text x="150" y="72" text-anchor="middle" fill="#fff" font-weight="700">"있었다" 41명</text><text x="150" y="92" text-anchor="middle" fill="#d6e5f2" font-size="12">학대 보고</text>
+      <rect x="60" y="150" width="180" height="56" rx="10" fill="#fff" stroke="#46505c"/><text x="150" y="174" text-anchor="middle" fill="#20262e" font-weight="700">"없었다" 59명</text><text x="150" y="194" text-anchor="middle" fill="#828d9b" font-size="12">학대 미보고</text>
+      <rect x="660" y="48" width="180" height="56" rx="10" fill="#1f4e79"/><text x="750" y="72" text-anchor="middle" fill="#fff" font-weight="700">"있었다" 39명</text><text x="750" y="92" text-anchor="middle" fill="#d6e5f2" font-size="12">30 유지 + 9 신규</text>
+      <rect x="660" y="150" width="180" height="56" rx="10" fill="#fff" stroke="#46505c"/><text x="750" y="174" text-anchor="middle" fill="#20262e" font-weight="700">"없었다" 61명</text><text x="750" y="194" text-anchor="middle" fill="#828d9b" font-size="12">50 유지 + 11 철회</text>
+      <path d="M240 70 L660 70" stroke="#1f4e79" stroke-width="10" opacity="0.35"/><text x="450" y="62" text-anchor="middle" fill="#1f4e79">30명 계속 "있었다"</text>
+      <path d="M240 186 L660 186" stroke="#828d9b" stroke-width="12" opacity="0.3"/><text x="450" y="210" text-anchor="middle" fill="#46505c">50명 계속 "없었다"</text>
+      <path d="M240 90 C450 90 450 168 660 168" stroke="#e0573e" stroke-width="4" fill="none"/><text x="390" y="118" fill="#e0573e" font-weight="700">11명 철회</text>
+      <path d="M240 166 C450 166 450 88 660 88" stroke="#3a9a8f" stroke-width="4" fill="none" stroke-dasharray="7 5"/><text x="470" y="150" fill="#3a9a8f" font-weight="700">9명 신규 보고</text>
+    </g>
+  </svg>
+  </div>
+  <div class="fig-implies"><b>이게 무슨 뜻인가.</b> 원문의 비율(41%, 39%, 11%, 9%)을 100명으로 옮겨 그린 설명용 그림입니다. 유지 인원(30명, 50명)은 원문 비율에서 산술적으로 계산한 값입니다. 이 추정은 2×2 표를 제공한 <b>인구 대표 연구 5편</b>에만 근거한 것이라, 임상 표본처럼 안정성이 더 높은 집단에서는 변경 비율이 더 낮을 것으로 예상할 수 있습니다. 또 원문 그림 안에는 "평균 간격 2.5년"으로, 본문 전체 평균은 2.4년으로 적혀 있습니다. 앞의 것은 이 5편 연구의 간격, 뒤의 것은 49편 전체의 간격으로 보이지만 원문이 이를 따로 설명하지는 않습니다(확인 필요).</div>
+</div>
+
+<!-- §06 -->
+<div class="section-head" id="moderators">
+  <div class="section-num">06</div>
+  <div class="section-title-block"><h2>결과 3: 무엇이 안정성을 흔드는가</h2><p class="section-subtitle">Moderation analyses (원문 Table 2)</p></div>
+</div>
+
+<div class="figure-block">
+  <div class="fig-title">조절분석 요약 (원문 Table 2의 수치 재구성)</div>
+  <span class="fig-tag kr">AIR Lab 재구성</span>
+  <div class="tbl-wrap">
+  <table class="mini-table">
+    <thead><tr><th>조절변수</th><th>범주</th><th class="num">연구 수</th><th class="num">r (95% CI)</th><th class="num">Q, P</th></tr></thead>
+    <tbody>
+      <tr class="hi"><td rowspan="7"><b>학대 유형</b></td><td>신체학대</td><td class="num">42</td><td class="num">0.81 (0.77, 0.85)</td><td class="num" rowspan="7">25.83, &lt;0.0001</td></tr>
+      <tr class="hi"><td>성학대</td><td class="num">42</td><td class="num">0.81 (0.76, 0.85)</td></tr>
+      <tr class="hi"><td>ACEs</td><td class="num">5</td><td class="num">0.81 (0.70, 0.88)</td></tr>
+      <tr class="hi"><td>학대 전반</td><td class="num">16</td><td class="num">0.81 (0.75, 0.86)</td></tr>
+      <tr class="hi"><td>정서학대</td><td class="num">32</td><td class="num">0.79 (0.74, 0.84)</td></tr>
+      <tr class="hi"><td>정서방임</td><td class="num">22</td><td class="num">0.75 (0.67, 0.81)</td></tr>
+      <tr class="hi"><td><b>신체방임</b></td><td class="num">24</td><td class="num"><b>0.69 (0.60, 0.76)</b></td></tr>
+      <tr><td rowspan="3"><b>표본 유형</b></td><td><b>인구 대표</b></td><td class="num">9</td><td class="num"><b>0.62 (0.46, 0.74)</b></td><td class="num" rowspan="3">11.54, 0.003</td></tr>
+      <tr><td>편의·비대표</td><td class="num">18</td><td class="num">0.81 (0.74, 0.86)</td></tr>
+      <tr><td>임상</td><td class="num">22</td><td class="num">0.83 (0.78, 0.87)</td></tr>
+      <tr class="hi"><td rowspan="2">측정 방식</td><td>면접</td><td class="num">8</td><td class="num">0.78 (0.65, 0.86)</td><td class="num" rowspan="2">0.07, 0.793</td></tr>
+      <tr class="hi"><td>설문</td><td class="num">41</td><td class="num">0.79 (0.75, 0.83)</td></tr>
+      <tr><td><b>기저 연령</b> (연속)</td><td>1세 증가당</td><td class="num">48</td><td class="num">0.01 (0.00, 0.02)</td><td class="num">7.02, 0.008</td></tr>
+      <tr><td><b>추적 연령</b> (연속)</td><td>1세 증가당</td><td class="num">48</td><td class="num">0.01 (0.00, 0.01)</td><td class="num">4.59, 0.032</td></tr>
+      <tr class="hi"><td>성비, 간격, 탈락률, 연구 질</td><td>연속</td><td class="num">48-49</td><td class="num">유의하지 않음</td><td class="num">P = 0.074-0.161</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="fig-implies"><b>📊 표 읽는 법.</b> 굵게 표시한 값이 상대적으로 낮은 안정성입니다. 학대 유형에서는 <b>신체방임</b>이 가장 낮고, 사후분석에서 방임 전체(25편, r = 0.72)가 학대 전체(45편, r = 0.81)보다 유의하게 낮았습니다(Q = 19.94, P &lt; 0.0001). 표본 유형에서는 <b>인구 대표 표본</b>이 0.62로 가장 낮고, 이 한 변수가 이질성의 12.11%를 설명했습니다. 반대로 면접인가 설문인가는 아무 차이를 만들지 않았습니다. 다만 전체 이질성(I² = 98.69)에 비해 각 조절변수의 설명 분산은 1-12% 수준이어서, <b>설명되지 않은 이질성이 여전히 크다</b>는 점도 함께 읽어야 합니다.</div>
+</div>
+
+<div class="condition">
+  <div class="condition-header">
+    <div class="num-circle weak">1</div>
+    <div class="cond-titles"><div class="cond-code">Moderator · Sample type</div><h3>대표 표본일수록 덜 안정적이다</h3><div class="cond-en">Population-representative &lt; convenience ≈ clinical</div></div>
+    <span class="verdict mixed">설명은 가설 수준</span>
+  </div>
+  <div class="condition-body">
+    <div class="plain-meaning">연구에 스스로 지원한 사람이나 치료 중인 사람보다, 무작위로 뽑힌 일반 인구가 같은 질문에 덜 일관되게 답했다.</div>
+    <p>저자들은 세 갈래의 설명을 검토합니다. 첫째, <strong>측정 특성</strong>: 대규모 조사는 짧고 덜 상세한 질문을 써서 불일치가 커질 수 있습니다. 그러나 면접과 설문의 차이가 없었고, 단일문항(r = 0.73)과 다문항(r = 0.81) 설문의 차이도 유의하지 않았기 때문에(P = 0.08) 이 설명은 지지가 약했습니다. 둘째, <strong>참여자 특성</strong>: 스스로 연구에 참여하지 않은 사람들은 설문 경험, 주제 지식, 확신, 내성이 낮을 수 있습니다. 셋째, <strong>임상 표본의 인지 기제</strong>: 기분 일치 효과, 반추, 치료 중의 반복 회상, 고통을 설명하려는 원인 탐색 편향이 회상을 더 일관되게 만들 수 있습니다.</p>
+    <p>흥미로운 점은 임상 표본 안에서는 진단 비율, 정신병리의 종류(우울, 정신증, PTSD, 성격장애 등), 중간 개입 유무가 안정성을 바꾸지 않았다는 것입니다(원문 Table 3). 저자들은 이를 장애 특이적이기보다 <strong>진단 횡단적(transdiagnostic)</strong> 기제가 작동하는 신호로 읽습니다. 다만 이 세 설명 모두 이 메타분석에서 직접 검정된 것은 아니며, 저자들의 해석입니다.</p>
+  </div>
+</div>
+
+<div class="condition">
+  <div class="condition-header">
+    <div class="num-circle weak">2</div>
+    <div class="cond-titles"><div class="cond-code">Moderator · Maltreatment type</div><h3>방임은 학대보다 덜 안정적으로 기억된다</h3><div class="cond-en">Neglect r = 0.72 vs abuse r = 0.81</div></div>
+    <span class="verdict promising">이론과 정합</span>
+  </div>
+  <div class="condition-body">
+    <div class="plain-meaning">"맞았다"는 사건으로 남지만, "돌봐 주지 않았다"는 사건이 아니라 부재여서 기억을 붙잡을 닻이 약하다.</div>
+    <p>저자들은 두 가지 설명을 나란히 둡니다. 학대처럼 위협적인 경험은 더 강하게 부호화되어 오래 남는 반면, 방임은 행동이나 자원의 <strong>부재</strong>여서 기억을 고정하는 구체적 사건이 적습니다. 또 무엇이 아이의 "기본 욕구"이고 적절한 돌봄인지에 대한 해석이 개인과 사회의 변화에 따라 달라질 수 있습니다. 이 결과는 방임의 회고적 보고가 전향적 측정과 덜 일치한다는 기존 근거와도 맞아떨어집니다.</p>
+  </div>
+</div>
+
+<div class="callout warm">
+  <span class="callout-label">대학원생을 위한 방법론 포인트 · 효과크기 종류도 조절변수가 된다</span><br>
+  사후분석에서 ICC를 쓴 연구(17편, r = 0.86)가 사분상관(24편, r = 0.75)이나 Pearson·Spearman 상관(10편, r = 0.72)을 쓴 연구보다 안정성이 높게 나왔습니다(Q = 14.1, P = 0.001). 저자들은 모두 "큰" 효과라서 결론은 같다고 정리합니다. 그러나 이 결과는 <strong>어떤 신뢰도 지표를 쓰느냐가 숫자를 바꾼다</strong>는 점을 보여 줍니다. 우리 연구에서 척도의 검사-재검사 신뢰도를 보고하거나 다른 연구와 비교할 때, 지표의 종류를 함께 밝혀야 하는 이유입니다.
+</div>
+
+<!-- §07 -->
+<div class="section-head" id="age">
+  <div class="section-num">07</div>
+  <div class="section-title-block"><h2>결과 4: 아이의 기억은 시간이 갈수록 달라진다</h2><p class="section-subtitle">Baseline age × follow-up interval</p></div>
+</div>
+
+<div class="panel">
+  <p>나이는 안정성을 조절했습니다. 기저 연령과 추적 연령이 높을수록 안정성이 높았고, 그 관계는 직선이 아니라 어린 나이에서 급격히 낮아지는 모양이어서 로그항을 더한 모형이 더 잘 맞았습니다(χ² = 5.501, P = 0.019). 기저 연령이 18세 이하인 연구(8편)의 안정성은 <span class="stat-inline">r = 0.65</span>, 18세 초과(40편)는 <span class="stat-inline">r = 0.81</span>이었습니다(Q = 6.88, P = 0.009).</p>
+  <p>더 중요한 것은 <strong>상호작용</strong>입니다. 추적 간격 자체는 전체적으로 안정성을 유의하게 조절하지 않았지만(P = 0.085), 나이와 간격의 상호작용은 유의했습니다(b = 0.002, P = 0.04). 성인은 간격이 길어져도 안정성이 유지되지만, 18세 이하에서는 간격이 길어질수록 안정성이 떨어졌습니다. 모형 예측값으로 보면 2.5년 시점에 18세 이하 r = 0.59, 성인 r = 0.81이고, 5년 시점에는 <strong>18세 이하 r = 0.31, 성인 r = 0.79</strong>입니다.</p>
+</div>
+
+<div class="figure-block">
+  <div class="fig-title">원문 Figure 3 · 기저 연령과 추적 간격의 상호작용</div>
+  <span class="fig-tag orig">원문 그림</span>
+  <div class="fig-orig"><a href="figs/coleman-2026-fig3.jpg" target="_blank"><img src="figs/coleman-2026-fig3.jpg" alt="Coleman et al. 2026 Figure 3 interaction plot" loading="lazy" style="max-width:640px"></a></div>
+  <p class="fig-lic">출처: Coleman et al. (2026), <em>Nature Mental Health</em>, Fig. 3. CC BY 4.0. 원문 캡션은 생략했습니다.</p>
+  <div class="fig-implies"><b>📊 그림 읽는 법.</b> 가로축은 추적 간격(주, 0-261주 즉 0-5년), 세로축은 예측된 검사-재검사 상관입니다. 위쪽의 거의 평평한 선이 <b>성인(&gt;18세)</b>, 아래로 휘어지는 선이 <b>18세 이하</b>이고, 회색 띠는 95% 신뢰구간입니다. 두 선은 출발점(간격 0)에서는 거의 같지만 시간이 갈수록 벌어집니다. 동시에 18세 이하의 회색 띠가 오른쪽으로 갈수록 아주 넓어지고 5년 근처에서는 0 아래까지 내려간다는 점도 보아야 합니다. 이 영역의 예측은 <b>매우 불확실</b>하며, 18세 이하 연구가 8편뿐이라는 사실과 연결됩니다.</div>
+</div>
+
+<div class="callout danger">
+  <span class="callout-label">비판적 읽기 · 새 경험인가, 다시 쓴 기억인가</span><br>
+  청소년을 2년 뒤 다시 조사하면, 그 사이에 실제로 새로운 학대가 일어났을 수 있습니다. 그러면 보고가 바뀐 것은 기억이 변해서가 아니라 경험이 늘어서입니다. 저자들도 이 점을 고려해, 두 시점의 보고 기간을 똑같이 명시하지 않은 연구 2편을 빼고 다시 분석했습니다. 전체 추정치는 r = 0.80으로 비슷했지만, 18세 기준의 조절효과(P = 0.10)와 상호작용(P = 0.09)은 <strong>유의 수준에 이르지 못했습니다</strong>. 기준을 21세나 24세로 넓히면 같은 분석에서 유의한 결과가 나왔고, 저자들은 18세 기준의 비유의 결과를 하위집단의 작은 연구 수로 인한 검정력 부족으로 해석합니다. 이 해석은 그럴듯하지만, 나이 효과의 근거가 <strong>연구 8편과 연령 기준 선택에 상당히 의존한다</strong>는 점은 그대로 남습니다.
+</div>
+
+<div class="figure-block">
+  <div class="fig-title">왜 아이의 기억은 더 유연한가 (원문 서론과 논의의 설명 정리)</div>
+  <span class="fig-tag kr">AIR Lab 개념도</span>
+  <div class="fig-kr">
+  <svg viewBox="0 0 900 290" width="100%" style="max-width:900px" role="img" aria-label="아동기와 성인기 기억 비교">
+    <defs><marker id="arC2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#46505c"/></marker></defs>
+    <g font-size="13">
+      <rect x="20" y="20" width="420" height="250" rx="16" fill="#fff" stroke="#e0573e" stroke-dasharray="6 5"/>
+      <text x="230" y="48" text-anchor="middle" font-weight="700" fill="#e0573e">아동·청소년의 기억</text>
+      <circle cx="110" cy="120" r="34" class="inkthin"/><circle cx="98" cy="112" r="3" fill="#20262e"/><circle cx="122" cy="112" r="3" fill="#20262e"/><path d="M98 132 Q110 126 122 132" class="inkthin"/>
+      <text x="110" y="178" text-anchor="middle" fill="#46505c" font-size="12">미성숙한 해마</text>
+      <text x="110" y="196" text-anchor="middle" fill="#46505c" font-size="12">약한 부호화 · 응고</text>
+      <g fill="none" stroke="#aab4c1" stroke-width="2"><path d="M190 96 h40"/><path d="M190 120 h28"/><path d="M190 144 h48"/></g>
+      <text x="320" y="96" fill="#20262e" font-size="12.5">새 지식이 생긴다</text>
+      <text x="320" y="122" fill="#20262e" font-size="12.5">삶의 이야기가 바뀐다</text>
+      <text x="320" y="148" fill="#20262e" font-size="12.5">자기와 관계가 바뀐다</text>
+      <text x="230" y="240" text-anchor="middle" fill="#e0573e" font-weight="700">다시 해석되기 쉽다 → 덜 안정적</text>
+      <rect x="460" y="20" width="420" height="250" rx="16" fill="#fff" stroke="#1f4e79"/>
+      <text x="670" y="48" text-anchor="middle" font-weight="700" fill="#1f4e79">성인의 기억</text>
+      <circle cx="550" cy="120" r="34" class="inkthin"/><circle cx="538" cy="112" r="3" fill="#20262e"/><circle cx="562" cy="112" r="3" fill="#20262e"/><path d="M538 130 h24" class="inkthin"/>
+      <text x="550" y="178" text-anchor="middle" fill="#46505c" font-size="12">성숙한 해마-피질 연결</text>
+      <text x="550" y="196" text-anchor="middle" fill="#46505c" font-size="12">반복 회상 · 이야기로 정리</text>
+      <rect x="630" y="88" width="220" height="70" rx="10" fill="#e9eff6" stroke="#1f4e79"/>
+      <text x="740" y="116" text-anchor="middle" fill="#1f4e79" font-size="12.5">일관된 생애 서사 속에</text>
+      <text x="740" y="138" text-anchor="middle" fill="#1f4e79" font-size="12.5">통합된 기억</text>
+      <text x="670" y="240" text-anchor="middle" fill="#1f4e79" font-weight="700">잘 바뀌지 않는다 → 안정적</text>
+    </g>
+  </svg>
+  </div>
+  <div class="fig-implies"><b>이게 무슨 뜻인가.</b> 저자들은 이 결과를 자서전적 기억과 생애 서사의 발달 문헌과 연결합니다. 기억은 시간 순서, 인과와 주제의 일관성, 문화적 "전기" 개념이 발달하면서 아동기에서 성인기로 갈수록 더 안정되고 일관된다는 것입니다. 저자들은 인지능력이나 성격처럼 매우 안정적인 특성에서도 비슷한 나이 패턴이 관찰된다는 점을 덧붙입니다. 이 그림의 신경생물학적 설명은 서론과 논의에 제시된 저자들의 설명이며, 이 메타분석이 직접 검정한 내용은 아닙니다.</div>
+</div>
+
+<!-- §08 -->
+<div class="section-head" id="disc">
+  <div class="section-num">08</div>
+  <div class="section-title-block"><h2>논의: 연구, 현장, 임상에 주는 함의</h2><p class="section-subtitle">Implications and limitations</p></div>
+</div>
+
+<div class="three-grid">
+  <div class="mod-card"><h4>연구에 대해</h4><div class="en">for research</div><p>단일 시점의 회고적 측정을 "안정적 특성"으로 쓰는 것을 적어도 단기적으로는 지지합니다. 또 전향적 측정과 회고적 측정이 어긋나는 이유는 회고적 보고가 시간에 따라 흔들리는 측정오차 때문이라기보다, <b>사람들이 학대 경험을 회상하는 방식의 안정적인 개인차</b> 때문일 가능성이 큽니다.</p></div>
+  <div class="mod-card"><h4>현장에 대해</h4><div class="en">for legal and social care</div><p>전반적 안정성이 높으므로 개시(disclosure)는 진지하게 다뤄 개입의 근거로 삼아야 합니다. 동시에 20%의 변화는 예상해야 하며, 특히 아동에서 <b>보고가 바뀌었다고 해서 성급히 조작으로 결론 내리지 말아야</b> 합니다. 개시 기록에 맥락과 발달 요인을 함께 남기고, 실무자의 기억·발달 전문성을 강화할 필요가 있습니다.</p></div>
+  <div class="mod-card protect"><h4>임상에 대해</h4><div class="en">for treatment</div><p>학대에 대한 회상과 인지는 몇 년 사이에 저절로 바뀌기 어렵습니다. 그래서 도움이 되지 않는 평가(appraisal)를 바꾸려면 TF-CBT, EMDR, 심상 재구성 같은 <b>의도적 개입</b>이 필요할 수 있고, 기억이 더 유연한 아동·청소년기에 개입하는 것이 더 효과적일 수 있다고 제안합니다.</p></div>
+</div>
+
+<div class="callout sage">
+  <span class="callout-label">현장 실천의 언어로</span><br>
+  아동보호 현장에서 아이의 진술이 첫 면담과 두 번째 면담에서 달라지는 일은 흔합니다. 이 논문은 그 변화를 해석할 때 <strong>두 극단을 모두 피하라</strong>고 말합니다. 진술 대부분은 시간이 지나도 유지되므로 개시를 가볍게 여겨서는 안 되고, 일부의 변화는 기억의 재구성, 평가의 변화, 동기와 맥락의 변화, 단순한 오류 같은 여러 과정에서 생길 수 있으므로 변화 자체를 거짓의 증거로 보아서도 안 됩니다. 다만 저자들은 연구 상황과 실제 현장(경찰 조사, 아동보호 조사, 법정)의 보고는 스트레스, 두려움, 이해관계가 달라 이 결과가 그대로 일반화되지 않을 수 있다고 분명히 적습니다.
+</div>
+
+<div class="panel">
+  <p><strong>저자들이 밝힌 한계.</strong> 첫째, 인구 대표 표본이 9편으로 적습니다(그래도 이 집단의 안정성도 r = 0.62로 비교적 높습니다). 둘째, 평균 탈락률이 59%로 높고, 대부분의 연구가 탈락자와 잔류자의 차이를 보고하지 않았습니다. 정신건강 문제가 있는 사람이 더 많이 탈락했다면 인구 표본의 안정성이 낮게 추정되었을 수 있습니다. 셋째, 평균 간격이 2.4년으로 짧아 장기 안정성은 알 수 없습니다. 넷째, 18세 이하 연구가 적고 그중 2편은 변화가 새 경험인지 보고 변화인지 불분명합니다. 다섯째, 사전등록된 검색이 간호학, <strong>사회복지학</strong>, 교육학, 범죄학 데이터베이스를 포함하지 않았고, "폭력"이나 "피해" 같은 넓은 용어를 쓴 연구를 놓쳤을 수 있습니다. 여섯째, 학대 시작 연령, 심각도, 지속기간, 인종, 사회경제적 지위, 성격, 치료 개입 같은 요인은 자료가 부족해 검토하지 못했습니다.</p>
+</div>
+
+<div class="callout danger">
+  <span class="callout-label">비판적 읽기 · 안정성은 정확성이 아니다</span><br>
+  이 논문이 보여 주는 것은 <strong>일관성</strong>이지 <strong>정확성</strong>이 아닙니다. 두 번 모두 "없었다"고 답한 사람이 실제로 학대를 겪지 않았는지, 두 번 모두 "있었다"고 답한 사람의 기억이 사실과 같은지는 이 설계로 알 수 없습니다. 저자들 스스로도 임상 표본의 높은 안정성이 반추나 원인 탐색 편향 때문일 수 있다고 설명하는데, 이는 높은 안정성이 때로는 <strong>부정적 해석의 고착</strong>을 반영할 수도 있다는 뜻입니다. 우리 논문에서 이 연구를 인용할 때는 "retrospective reports are accurate"가 아니라 "retrospective reports are temporally stable"로 써야 정확합니다.
+</div>
+
+<!-- §09 -->
+<div class="section-head" id="phrases">
+  <div class="section-num">09</div>
+  <div class="section-title-block"><h2>명문장</h2><p class="section-subtitle">우리 영어 논문에 가져다 쓸 수 있는 문장들</p></div>
+</div>
+
+<div class="phrase-grid">
+  <div class="phrase">
+    <div class="en">"Childhood maltreatment can be measured through either prospective measures, typically derived from informant reports and observations, or retrospective self-reported measures, which identify largely non-overlapping groups."</div>
+    <div class="kr">아동기 학대는 대개 정보제공자 보고와 관찰에서 나오는 전향적 측정이나, 대체로 겹치지 않는 집단을 식별하는 회고적 자기보고로 측정될 수 있다.</div>
+    <div class="why"><b>왜 유용한가.</b> 측정 방식의 선택이 곧 표본 정의의 선택이라는 점을 한 문장에 담습니다. 회고적 ACE 측정을 쓰는 우리 논문의 Measures나 Limitations 첫 문장으로 적합합니다.</div>
+  </div>
+  <div class="phrase">
+    <div class="en">"But how stable is this method of classification over time?"</div>
+    <div class="kr">그런데 이 분류 방법은 시간에 따라 얼마나 안정적인가?</div>
+    <div class="why"><b>왜 유용한가.</b> 긴 배경 설명 뒤에 짧은 의문문 하나로 연구 질문을 던지는 서론 기법입니다. 영어 서론에서 문단의 전환점을 만들 때 씁니다.</div>
+  </div>
+  <div class="phrase">
+    <div class="en">"In turn, misclassification could lead researchers to underestimate associations between maltreatment and outcomes, observe inconsistent findings across studies and struggle to identify underlying mechanisms by weakening mediation and moderation tests."</div>
+    <div class="kr">결국 오분류는 연구자가 학대와 결과 사이의 연관을 과소추정하고, 연구 간 비일관된 결과를 관찰하며, 매개·조절 검정을 약화시켜 기저 기제를 밝히기 어렵게 만들 수 있다.</div>
+    <div class="why"><b>왜 유용한가.</b> 측정 문제가 왜 실질적 문제인지를 세 가지 결과로 나열하는 구조입니다. 측정 타당화 논문의 Significance 문단에 그대로 응용할 수 있습니다.</div>
+  </div>
+  <div class="phrase">
+    <div class="en">"The overall meta-analytic estimate showed high heterogeneity and should therefore be interpreted with caution."</div>
+    <div class="kr">전체 메타분석 추정치는 이질성이 높았으므로 신중히 해석해야 한다.</div>
+    <div class="why"><b>왜 유용한가.</b> 주 결과를 제시한 직후 스스로 경계를 긋는 문장입니다. 이어서 "To better understand this heterogeneity, we undertook moderation analyses"로 이어지는 흐름이 메타분석 Discussion의 모범입니다.</div>
+  </div>
+  <div class="phrase">
+    <div class="en">"On the other hand, neglect involves the absence of actions or resources, rather than the occurrence of more tangible events that typically serve to anchor memories."</div>
+    <div class="kr">반면 방임은 대개 기억을 고정하는 역할을 하는 보다 구체적인 사건의 발생이 아니라, 행동이나 자원의 부재를 수반한다.</div>
+    <div class="why"><b>왜 유용한가.</b> 방임 측정의 어려움을 이론적으로 설명하는 데 아주 좋은 문장입니다. 방임 하위척도의 신뢰도가 낮게 나온 우리 결과를 해석할 때 인용할 수 있습니다.</div>
+  </div>
+  <div class="phrase">
+    <div class="en">"In such cases, it is important to avoid premature conclusions about fabrication."</div>
+    <div class="kr">이런 경우에는 조작이라는 성급한 결론을 피하는 것이 중요하다.</div>
+    <div class="why"><b>왜 유용한가.</b> 실천적 함의를 짧고 단호하게 제시합니다. "premature conclusions"라는 표현은 실천 함의 문단에서 과잉 해석을 경계할 때 두루 쓸 수 있습니다.</div>
+  </div>
+  <div class="phrase span2">
+    <div class="en">"It also suggests that the lack of agreement between prospective and retrospective measures is unlikely to be driven by shifting retrospective reports over time (that is, measurement error) and instead may be driven by stable individual differences in the way individuals do or do not recall maltreatment experiences."</div>
+    <div class="kr">이는 또한 전향적 측정과 회고적 측정의 불일치가 시간에 따라 변하는 회고적 보고(즉 측정오차)에서 비롯되었을 가능성은 낮고, 오히려 사람들이 학대 경험을 회상하거나 회상하지 않는 방식의 안정적인 개인차에서 비롯될 수 있음을 시사한다.</div>
+    <div class="why"><b>왜 유용한가.</b> "is unlikely to be driven by X and instead may be driven by Y"는 경쟁 설명 하나를 기각하고 다른 설명으로 옮겨 가는 전형적인 이론 진술 구조입니다. 대안 설명을 정리하는 Discussion 문단의 뼈대로 쓸 수 있습니다.</div>
+  </div>
+  <div class="phrase span2">
+    <div class="en">"The findings should also be interpreted within the context of research studies similar to those included in the meta-analyses and may not generalize to other contexts (for example, to disclosures that reach the attention of authorities)."</div>
+    <div class="kr">이 결과는 메타분석에 포함된 연구와 비슷한 연구 맥락 안에서 해석되어야 하며, 다른 맥락(예: 당국의 주의를 받게 되는 개시)에는 일반화되지 않을 수 있다.</div>
+    <div class="why"><b>왜 유용한가.</b> 일반화의 경계를 구체적인 예시와 함께 긋는 한계 서술입니다. 조사 자료를 쓰는 우리 연구에서 "행정자료나 아동보호 기록에는 그대로 적용되지 않을 수 있다"는 문장을 쓸 때 참고할 만합니다.</div>
+  </div>
+</div>
+
+<!-- §10 -->
+<div class="section-head" id="ourstudy">
+  <div class="section-num">10</div>
+  <div class="section-title-block"><h2>AIR Lab 연구와의 연결</h2><p class="section-subtitle">회고적 ACE 자료를 쓰는 우리 연구에 무엇을 바꾸는가</p></div>
+</div>
+
+<div class="panel">
+  <p>우리 랩의 ACEs 연구는 대부분 청소년이나 성인의 <strong>회고적 자기보고</strong>에 기반합니다. 심사에서 가장 흔히 받는 지적 가운데 하나가 "회상 편향(recall bias)"입니다. 이 논문은 그 지적에 대해 막연한 방어가 아니라 <strong>구체적인 숫자와 조건</strong>으로 답할 수 있게 해 줍니다. 성인 표본이라면 수년 단위의 안정성이 높다는 근거를 들 수 있습니다. 반대로 청소년 표본, 방임 문항, 일반 인구 대표 조사라면 이 논문이 오히려 <strong>한계를 더 분명히 써야 하는 근거</strong>가 됩니다.</p>
+  <p>사람 중심 분석의 관점에서도 의미가 있습니다. LPA나 LCA로 학대 유형을 도출할 때 약 20%의 응답 이동은 일부 사례의 계층 배정을 바꿀 수 있는 크기입니다. 특히 방임이 두드러지는 계층은 다른 계층보다 측정 시점에 따라 덜 안정적일 가능성이 있습니다. 이 논문은 이를 직접 검정하지 않았지만, 계층의 시간적 안정성을 따로 점검해야 할 이유를 줍니다.</p>
+</div>
+
+<div class="tbl-wrap">
+<table class="mini-table">
+  <thead><tr><th>우리 연구 요소</th><th>이 논문에서의 대응</th><th>논문 작성 시 활용</th></tr></thead>
+  <tbody>
+    <tr><td>성인 대상 회고적 ACE 척도</td><td>18세 초과 연구 r = 0.81, 간격이 길어도 유지</td><td>Limitations에서 회상 편향에 대한 근거 있는 반론</td></tr>
+    <tr><td>청소년 패널(예: 아동·청소년 패널조사)의 학대 문항</td><td>18세 이하 r = 0.65, 간격이 길수록 감소</td><td>시점 간 보고 변화 가능성과 보고 기간 일치 여부를 명시</td></tr>
+    <tr><td>방임 문항, 방임 하위척도</td><td>신체방임 r = 0.69, 방임 전체 0.72</td><td>방임 관련 결과의 신뢰도 해석에서 측정 불안정성 고려</td></tr>
+    <tr><td>전국 대표 표본 자료</td><td>인구 대표 표본 r = 0.62</td><td>편의 표본보다 낮은 안정성 가능성을 한계에 포함</td></tr>
+    <tr><td>가정 밖 청소년, 위기청소년 표본</td><td>청소년이면서 임상적 특성이 혼재</td><td>두 조절효과가 반대 방향일 수 있음을 논의</td></tr>
+    <tr><td>LPA/LCA 학대 유형화</td><td>약 20% 응답 이동(인구 대표 연구 기준)</td><td>계층 배정의 시간적 안정성, 잠재전이분석 고려</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="callout sky">
+  <span class="callout-label">스터디 토론 질문</span><br>
+  <strong>Q1.</strong> 임상 표본의 높은 안정성을 저자들은 반추와 원인 탐색 편향으로도 설명합니다. 그렇다면 높은 안정성은 언제 "좋은 측정"의 신호이고, 언제 "고착된 부정적 해석"의 신호일까요? 두 경우를 구별하려면 어떤 자료가 필요할까요?<br>
+  <strong>Q2.</strong> 가정 밖 청소년은 나이로 보면 덜 안정적인 집단이고, 임상적 특성으로 보면 더 안정적인 집단입니다. 이런 표본에서 회고적 학대 보고의 안정성을 어떻게 예측하고, 어떻게 직접 확인할 수 있을까요?<br>
+  <strong>Q3.</strong> "기억이 유연한 아동기에 개입이 더 효과적일 수 있다"는 제안은 이 메타분석의 자료에서 직접 나온 결론일까요, 아니면 결과와 이론을 이은 추론일까요? 이 둘을 영어 논문에서 어떻게 구분해 쓸 수 있을까요?
+</div>
+
+<!-- §11 -->
+<div class="section-head" id="work">
+  <div class="section-num">11</div>
+  <div class="section-title-block"><h2>정리 활동</h2><p class="section-subtitle">입력한 내용은 이 브라우저에 자동 저장됩니다</p></div>
+</div>
+
+<div class="worksheet">
+  <h4>활동 1 · 내 연구의 회상 편향 한계 문단 다시 쓰기</h4>
+  <div class="prompt">진행 중인 논문의 Limitations에서 회고적 측정에 관한 문장을 가져와, 이 논문의 표본 유형, 나이, 학대 유형 결과를 근거로 두세 문장의 영어 문단으로 다시 써 보세요. 내 표본에 유리한 결과와 불리한 결과를 모두 언급합니다.</div>
+  <textarea data-key="w1" placeholder="기존 문장: ...&#10;수정한 문단: ..."></textarea>
+  <span class="save-status">저장됨</span>
+</div>
+
+<div class="worksheet">
+  <h4>활동 2 · 안정성과 정확성 구분하기</h4>
+  <div class="prompt">"안정적이지만 부정확한 보고"와 "불안정하지만 정확한 보고"의 예를 하나씩 만들어 보세요. 아동보호 현장 사례를 떠올려도 좋습니다. 각각을 확인하려면 어떤 연구 설계가 필요할까요?</div>
+  <textarea data-key="w2" placeholder="안정적이지만 부정확한 보고: ...&#10;불안정하지만 정확한 보고: ...&#10;필요한 설계: ..."></textarea>
+  <span class="save-status">저장됨</span>
+</div>
+
+<div class="worksheet">
+  <h4>활동 3 · 우리 자료로 할 수 있는 작은 검증</h4>
+  <div class="prompt">우리 랩이 접근할 수 있는 종단 자료 가운데 같은 학대·역경 문항을 두 번 이상 물은 자료가 있는지 떠올려 보고, 그 자료로 이 논문의 어떤 조절효과(나이, 방임, 간격)를 재현해 볼 수 있을지 계획을 적어 보세요.</div>
+  <textarea data-key="w3" placeholder="자료: ...&#10;반복 측정 문항과 간격: ...&#10;검증할 조절효과와 분석 방법: ..."></textarea>
+  <span class="save-status">저장됨</span>
+</div>
+
+<div class="closing">
+  <div class="closing-inner">
+    <h2>이 논문이 보여 주는 것: 오래된 의심을 숫자로 바꾸면 새로운 질문이 생긴다</h2>
+    <p>"회고적 보고는 믿을 수 없다"는 말은 오래된 비판이었지만, 그 비판은 대개 근거의 크기 없이 반복되었습니다. 이 논문은 그 의심을 <strong>r = 0.79와 약 20%라는 두 숫자</strong>로 바꿉니다. 그리고 숫자로 바꾸는 순간 질문이 달라집니다. "믿을 수 있는가"가 아니라 "<strong>누구의, 어떤 경험에 대한, 언제의 보고가</strong> 덜 안정적인가"가 됩니다.</p>
+    <p>그 답을 설명하는 과정에서 측정의 문제는 발달의 문제로 넘어갑니다. 아동의 기억이 덜 안정적이라는 결과는 측정의 약점이면서 동시에 개입의 기회로 읽힙니다. 기억이 아직 생애 서사에 단단히 통합되기 전이라면, 트라우마 기억이 어떻게 조직될지에 영향을 줄 여지가 있다는 것입니다. 물론 이것은 아직 검증을 기다리는 가설입니다. 측정 연구가 이론의 전진에 기여하는 방식, 즉 방법론적 의심을 정량화하고, 그 이질성에서 이론적 설명을 끌어내고, 다음 검증 과제를 남기는 방식을 이 논문이 잘 보여 줍니다.</p>
+    <div class="signature">Coleman, O., Al-Jaber, M., Aponsu, G., Stahl, D., &amp; Danese, A. (2026). Stability of childhood maltreatment self-reports: A systematic review and meta-analysis. Nature Mental Health, 4, 1315-1328. https://doi.org/10.1038/s44220-026-00677-7 · AIR Lab Journal Club</div>
+  </div>
+</div>
+
+</main>
+
+
+<div style="text-align:center;margin:2.6rem 0 0;"><a href="../journal-club.html" style="display:inline-flex;align-items:center;gap:0.6rem;padding:0.8rem 1.5rem;border-radius:980px;background:#fff;border:1px solid var(--rule);color:var(--sky-deep);font-weight:600;font-size:0.92rem;text-decoration:none;box-shadow:0 6px 22px rgba(31,78,121,0.12);"><span style="width:20px;height:20px;display:inline-flex;"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="7" height="7" rx="1.5" fill="#1f4e79"/><rect x="14" y="3" width="7" height="7" rx="1.5" fill="#3a9a8f"/><rect x="3" y="14" width="7" height="7" rx="1.5" fill="#3a9a8f"/><rect x="14" y="14" width="7" height="7" rx="1.5" fill="#1f4e79"/></svg></span>Journal Club의 다른 리뷰 보기</a></div>
+
+<footer class="footer">
+  이 페이지는 AIR Lab(ACEs-Informed Recovery Lab) 대학원 세미나의 교육 목적으로 제작되었습니다. 원문의 짧은 인용은 출처를 밝혀 사용했습니다. 이 논문은 Creative Commons Attribution 4.0 International License로 공개된 오픈액세스 논문이며, "원문 그림"으로 표시한 Figure 1-3은 원문에서 잘라 실은 것입니다(캡션은 생략하고 한글 설명으로 대신함). "AIR Lab 재구성"과 "AIR Lab 개념도"로 표시한 그림과 표는 원문의 수치와 서술을 바탕으로 랩에서 새로 그린 설명용 자료입니다. 정확한 수치와 전체 내용은 원문과 보충자료를 확인하십시오.
+</footer>
+
+<script>
+(function(){
+  var PREFIX='jc_coleman2026_';
+  var areas=document.querySelectorAll('.worksheet textarea[data-key]');
+  function store(k,v){try{localStorage.setItem(PREFIX+k,v);return true;}catch(e){return false;}}
+  function load(k){try{return localStorage.getItem(PREFIX+k);}catch(e){return null;}}
+  function flash(ta){var s=ta.parentNode.querySelector('.save-status');if(!s)return;s.classList.add('show');clearTimeout(s._t);s._t=setTimeout(function(){s.classList.remove('show');},1400);}
+  areas.forEach(function(ta){
+    var v=load(ta.getAttribute('data-key'));
+    if(v!==null)ta.value=v;
+    var timer;
+    ta.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(function(){if(store(ta.getAttribute('data-key'),ta.value))flash(ta);},400);});
+  });
+  window.saveAll=function(){var ok=true;areas.forEach(function(ta){if(store(ta.getAttribute('data-key'),ta.value))flash(ta);else ok=false;});if(!ok)alert('이 브라우저에서는 저장 공간을 사용할 수 없습니다. 내용을 따로 복사해 두세요.');};
+})();
+</script>
+</body>
+</html>
