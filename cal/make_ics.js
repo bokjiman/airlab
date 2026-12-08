@@ -108,7 +108,7 @@ for (const e of events) {
   let title = String(e.it.t || '').replace(/^\[오프라인\]\s*/, '');
   if (e.est) title = '[예상] ' + title;
   if (PUB) {
-    if (e.it.cat === 'review' || /논문 심사|심사 요청|심사\(|handling|BMC|OMNES/i.test(title)) title = (e.est ? '[예상] ' : '') + '논문 심사(저널 업무)';
+    if (!/학위논문/.test(title) && (e.it.cat === 'review' || /논문 심사|심사 요청|handling|BMC|OMNES/i.test(title))) title = (e.est ? '[예상] ' : '') + '논문 심사(저널 업무)';
     // titles are kept as entered (real names allowed by the owner, 2026-12-09)
   }
   let desc = PUB ? '' : clean(e.it.d);
