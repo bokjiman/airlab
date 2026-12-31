@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>대학원생 연중 로드맵: AIR Lab @ CBNU</title>
+<meta name="claude:search" content="AIR Lab 대학원생을 위한 연중 연구비·장학금·학술대회·공모전 로드맵. 1월부터 12월까지 접수 기간과 개최일을 한 줄씩 막대로 보여 주는 연간 타임라인과 월별 체크리스트가 있고, 분야별로 걸러 볼 수 있다. 펀딩 캘린더, 장학금 일정표.">
+<meta name="description" content="AIR Lab(충북대학교 아동복지학과) 대학원생을 위한 연중 연구비·장학금·학술대회·공모전 로드맵">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable.css">
+<style>
+:root{
+  color-scheme:light;
+  --font:-apple-system,BlinkMacSystemFont,'SF Pro Text','Pretendard Variable',Pretendard,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',system-ui,sans-serif;
+  --white:#fff;--off:#f4f7fb;--black:#20262e;--mid:#46505c;--light:#6d7886;--rule:#e6ebf1;--rule2:#d8e0ea;
+  --sky:#2d6a9f;--sky-deep:#1f4e79;--sky-soft:#e9eff6;--hover:#eef3f9;
+  --grant:#1f4e79;--grant-soft:#e4edf6;
+  --sch:#1f7a70;--sch-soft:#e2f2ef;
+  --conf:#6b5aa0;--conf-soft:#efecf7;
+  --contest:#c24a32;--contest-soft:#fbe9e4;
+  --band-a:#15324f;--band-b:#1c4a73;--band-c:#22655f;
+  --shadow:0 1px 2px rgba(36,64,102,.04),0 10px 30px rgba(36,64,102,.07);
+  --label:340px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);color:var(--black);background:var(--white);line-height:1.5;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--sky-deep)}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px;border-radius:6px}
+.gutter{padding-left:16px;padding-right:16px}
+@media (min-width:760px){.gutter{padding-left:2.5rem;padding-right:2.5rem}}
+.inner{max-width:1280px;margin:0 auto}
+
+nav.site{position:sticky;top:0;z-index:200;background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.06)}
+.stripe{height:3px;background:linear-gradient(90deg,#1f4e79 0%,#2d6a9f 45%,#3a9a8f 100%)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:52px;gap:1rem}
+.logo{font-weight:600;font-size:1rem;color:var(--black);text-decoration:none;display:flex;align-items:center;gap:.6rem;white-space:nowrap}
+.dots{display:flex;gap:3px}.dots span{width:6px;height:6px;border-radius:50%}
+.dots .d1{background:#1f4e79}.dots .d2{background:#2d6a9f}.dots .d3{background:#3a9a8f}
+.nav-links{display:flex;gap:1.3rem;list-style:none;margin:0;padding:0}
+.nav-links a{font-size:.8rem;color:var(--mid);text-decoration:none}
+.nav-links a:hover{color:var(--sky-deep)}
+.nav-links a.active{color:var(--sky-deep);font-weight:600}
+@media (max-width:900px){.nav-links li.site-only{display:none}}
+
+.head{position:relative;isolation:isolate;color:#fff}
+.head::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(120% 140% at 88% 0%,rgba(58,154,143,.38) 0%,rgba(58,154,143,0) 55%),linear-gradient(100deg,var(--band-a) 0%,var(--band-b) 48%,var(--band-c) 100%)}
+.head .inner{padding-block:2.6rem 2.2rem}
+.sn{display:block;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:#9fd3ca;font-weight:600;margin-bottom:.7rem}
+.head h1{font-size:clamp(2rem,4.4vw,3.2rem);font-weight:600;letter-spacing:-.03em;line-height:1.08;margin:0;text-wrap:balance}
+.head p{margin:.9rem 0 0;max-width:660px;font-size:1rem;color:#d2e0ec;line-height:1.7}
+.head-stats{display:flex;gap:1.8rem;margin-top:1.5rem;flex-wrap:wrap}
+.hs b{display:block;font-size:1.9rem;font-weight:600;font-variant-numeric:tabular-nums;line-height:1}
+.hs span{font-size:.72rem;letter-spacing:.1em;color:#9fd3ca;font-weight:600}
+.updated{margin-top:1.2rem;font-size:.78rem;color:#b9cfe0}
+
+.bar{position:sticky;top:55px;z-index:150;background:rgba(255,255,255,.96);border-bottom:1px solid var(--rule)}
+.bar .inner{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;padding-block:.8rem}
+.pill{font-size:.92rem;font-weight:500;padding:.5rem 1.05rem;border-radius:980px;border:1px solid var(--rule2);background:#fff;color:var(--mid);display:inline-flex;align-items:center;gap:.45rem;white-space:nowrap}
+.pill:hover{background:var(--hover)}
+.pill .sw{width:10px;height:10px;border-radius:3px;background:var(--k)}
+.pill .n{opacity:.65;font-variant-numeric:tabular-nums;font-weight:600}
+.pill.on{background:var(--k,var(--sky-deep));border-color:var(--k,var(--sky-deep));color:#fff}
+.pill.on .sw{background:#fff}
+.vsep{width:1px;height:24px;background:var(--rule);margin:0 .3rem}
+.spacer{flex:1}
+.jump{font-size:.88rem;font-weight:600;text-decoration:none;color:var(--sky-deep);padding:.45rem .2rem}
+
+section{padding-block:2.4rem}
+h2{font-size:1.6rem;font-weight:600;letter-spacing:-.02em;margin:0 0 .3rem}
+.sub{color:var(--light);font-size:.95rem;margin:0 0 1.2rem}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem 1.3rem;font-size:.88rem;color:var(--mid);margin-bottom:1rem;align-items:center}
+.legend span{display:inline-flex;align-items:center;gap:.45rem}
+.lg-bar{width:30px;height:12px;border-radius:6px;background:var(--mid)}
+.lg-ev{width:13px;height:13px;transform:rotate(45deg);background:var(--mid);border-radius:2px}
+.lg-due{width:12px;height:12px;border-radius:50%;border:3px solid var(--mid);background:#fff}
+.lg-today{width:2px;height:16px;background:#e0573e}
+
+/* timeline */
+.tl{border:1px solid var(--rule);border-radius:18px;box-shadow:var(--shadow);background:#fff}
+.tl>:first-child{border-radius:18px 18px 0 0}.tl>:last-child{border-radius:0 0 18px 18px;border-bottom:0}
+.track{overflow:hidden}
+.months{display:grid;grid-template-columns:var(--label) 1fr;position:sticky;top:112px;z-index:20;background:#fff;border-bottom:1px solid var(--rule2)}
+.months .mgrid{display:grid;grid-template-columns:repeat(12,1fr)}
+.months .m{font-size:.95rem;font-weight:600;color:var(--mid);text-align:center;padding:.7rem 0;border-left:1px solid var(--rule)}
+.months .m.now{color:#fff;background:var(--sky-deep)}
+.months .m:last-child{border-top-right-radius:17px}
+.months .lh{padding:.7rem 1rem;font-size:.8rem;color:var(--light);font-weight:600;letter-spacing:.06em}
+.grp{display:flex;align-items:center;gap:.6rem;padding:.75rem 1rem;background:var(--ks);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);font-weight:700;font-size:1.08rem;color:var(--k)}
+.grp i{width:12px;height:12px;border-radius:4px;background:var(--k)}
+.grp small{font-weight:600;font-size:.82rem;opacity:.8}
+.row{display:grid;grid-template-columns:var(--label) 1fr;border-bottom:1px solid var(--rule);width:100%;text-align:left;background:#fff;border-left:0;border-right:0;border-top:0;padding:0}
+.row:hover{background:#fafcfe}
+.row .lab{padding:.7rem 1rem;min-width:0}
+.row .org{font-size:.78rem;color:var(--light);font-weight:500;display:flex;gap:.4rem;align-items:center;flex-wrap:wrap}
+.row .ttl{font-size:1rem;font-weight:600;line-height:1.35;margin-top:.1rem}
+.star{color:#c98a12;font-size:.85rem}
+.tag{font-size:.68rem;font-weight:600;padding:.1rem .45rem;border-radius:980px;background:var(--off);color:var(--mid);border:1px solid var(--rule)}
+.track{position:relative;min-height:58px;background-image:linear-gradient(to right,var(--rule) 1px,transparent 1px);background-size:calc(100%/12) 100%}
+.seg{position:absolute;top:50%;height:16px;margin-top:-8px;border-radius:8px;background:var(--k);min-width:8px}
+.seg.cont-r{border-top-right-radius:0;border-bottom-right-radius:0}
+.seg.cont-l{border-top-left-radius:0;border-bottom-left-radius:0}
+.ev{position:absolute;top:50%;width:15px;height:15px;margin:-7.5px 0 0 -7.5px;transform:rotate(45deg);background:var(--k);border-radius:2px;box-shadow:0 0 0 2px #fff}
+.evr{position:absolute;top:50%;height:10px;margin-top:-5px;background:var(--k);opacity:.9;border-radius:2px;min-width:10px;box-shadow:0 0 0 2px #fff}
+.due{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:3.5px solid var(--k);background:#fff}
+.ntc{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:2px dashed var(--k);background:#fff}
+.st{position:absolute;top:50%;width:0;height:0;margin:-7px 0 0 -4px;border-left:9px solid var(--k);border-top:7px solid transparent;border-bottom:7px solid transparent;opacity:.55}
+.cap{position:absolute;top:calc(50% + 11px);font-size:.7rem;color:var(--mid);white-space:nowrap;font-weight:500;line-height:1.2}
+.cap.r{transform:translateX(-100%)}
+.today{position:absolute;top:0;bottom:0;width:2px;background:#e0573e;opacity:.7;pointer-events:none}
+.detail{grid-column:1/-1;padding:1rem 1.2rem 1.2rem;background:var(--ks);border-top:1px dashed var(--rule2);display:none}
+.row[aria-expanded="true"] .detail{display:block}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.9rem 1.6rem}
+.dgrid dt{font-size:.74rem;font-weight:700;color:var(--k);letter-spacing:.06em;margin-bottom:.15rem}
+.dgrid dd{margin:0;font-size:.95rem;color:var(--black);line-height:1.6}
+.dgrid ul{margin:0;padding-left:1.1rem}
+.src{display:inline-block;margin-top:.9rem;font-size:.88rem;font-weight:600}
+.basis{font-size:.72rem;color:var(--contest);font-weight:600}
+
+@media (max-width:900px){
+  :root{--label:1fr}
+  .months{grid-template-columns:1fr;top:auto;position:static}
+  .months .lh{display:none}
+  .months .m{font-size:.72rem;padding:.5rem 0}
+  .row{grid-template-columns:1fr}
+  .row .lab{padding:.7rem .9rem .1rem}
+  .track{min-height:50px}
+  .cap{display:none}
+  .bar{position:static}
+  .mhead{display:grid;grid-template-columns:repeat(12,1fr);font-size:.62rem;color:var(--light);text-align:center;padding:0}
+}
+@media (min-width:901px){.mhead{display:none}}
+
+/* month cards */
+.mcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem}
+.mc{border:1px solid var(--rule);border-radius:18px;padding:1.1rem 1.2rem 1.2rem;box-shadow:var(--shadow);background:#fff}
+.mc.now{border-color:var(--sky-deep);box-shadow:0 0 0 2px var(--sky-deep)}
+.mc h3{margin:0 0 .7rem;font-size:1.7rem;font-weight:600;letter-spacing:-.02em;display:flex;align-items:baseline;gap:.5rem}
+.mc h3 small{font-size:.78rem;font-weight:600;color:var(--light)}
+.mc ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.5rem}
+.mc li{display:grid;grid-template-columns:auto 1fr;gap:.55rem;align-items:start;font-size:.93rem;line-height:1.4}
+.mc .d{font-variant-numeric:tabular-nums;font-weight:700;color:var(--k);font-size:.82rem;min-width:3.4em;padding-top:.08rem}
+.mc .k{font-size:.68rem;font-weight:700;color:#fff;background:var(--k);border-radius:5px;padding:.08rem .35rem;margin-right:.3rem;white-space:nowrap}
+.mc .k.o{background:#fff;color:var(--k);box-shadow:inset 0 0 0 1.5px var(--k)}
+.mc .none{color:var(--light);font-size:.9rem}
+.notes{background:var(--off);border-radius:18px;padding:1.3rem 1.5rem;font-size:.95rem;color:var(--mid);line-height:1.75}
+.notes ul{margin:.4rem 0 0;padding-left:1.2rem}
+footer{border-top:1px solid var(--rule);padding:1.6rem 0;color:var(--light);font-size:.82rem}
+.c-grant{--k:var(--grant);--ks:var(--grant-soft)}.c-sch{--k:var(--sch);--ks:var(--sch-soft)}
+.c-conf{--k:var(--conf);--ks:var(--conf-soft)}.c-contest{--k:var(--contest);--ks:var(--contest-soft)}
+
+/* compact pass */
+:root{--label:400px}
+.head .inner{padding-block:1.5rem 1.3rem}
+.head h1{font-size:clamp(1.6rem,3vw,2.2rem)}
+.head p{font-size:.9rem;margin-top:.5rem;max-width:none}
+.head-stats{margin-top:.9rem;gap:1.4rem}.hs{display:flex;align-items:baseline;gap:.35rem}.hs b{font-size:1.3rem}
+.updated{margin-top:.7rem}
+.bar .inner{padding-block:.5rem}.pill{font-size:.82rem;padding:.32rem .8rem}
+section{padding-block:1.3rem}
+h2{font-size:1.25rem;display:inline-block;margin-right:.7rem}.sub{display:inline;font-size:.85rem}
+.legend{margin:.6rem 0 .6rem;font-size:.8rem}
+.months{top:99px}
+.months .m{font-size:.82rem;padding:.35rem 0}.months .lh{padding:.35rem .8rem}
+.grp{padding:.3rem .8rem;font-size:.9rem}
+.row .lab{padding:0 .8rem;display:flex;align-items:center;gap:.4rem;min-width:0;white-space:nowrap;overflow:hidden}
+.row .star{width:.8rem;flex:none;font-size:.72rem}
+.row .ttl{font-size:.86rem;font-weight:600;margin:0;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}
+.row .org{font-size:.72rem;color:var(--light);overflow:hidden;text-overflow:ellipsis;flex:1 10 0;min-width:0;display:block}
+.row .tag{flex:none;font-size:.62rem}
+.track{min-height:30px}
+.seg{height:12px;margin-top:-6px;border-radius:6px}
+.ev{width:12px;height:12px;margin:-6px 0 0 -6px}
+.evr{height:10px;margin-top:-5px}
+.due,.ntc{width:12px;height:12px;margin:-6px 0 0 -6px;border-width:3px}
+.ntc{border-width:2px}
+.cap{top:50%;transform:translateY(-50%);font-size:.68rem}
+.cap.r{transform:translate(-100%,-50%)}
+.detail{padding:.7rem 1rem .8rem}.dgrid dd{font-size:.86rem}.src{margin-top:.5rem;font-size:.82rem}
+.mcards{grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:.7rem}
+.mc{padding:.7rem .9rem .8rem;border-radius:14px}
+.mc h3{font-size:1.15rem;margin-bottom:.4rem}
+.mc ul{gap:.22rem}.mc li{font-size:.8rem;line-height:1.35}.mc .d{font-size:.74rem;min-width:3em}.mc .k{font-size:.62rem}
+.notes{padding:.9rem 1.2rem;font-size:.84rem;line-height:1.65}
+@media (max-width:900px){
+  :root{--label:1fr}
+  .row .lab{padding:.45rem .8rem 0;white-space:normal;flex-wrap:wrap}
+  .row .ttl{white-space:normal;flex:1 1 auto}.row .org{flex:none;width:100%;padding-left:1.2rem}
+  .track{min-height:26px}
+  .h2wrap h2{display:block}
+}
+
+/* click affordance */
+.row{cursor:pointer;transition:background .12s}
+.chev{flex:none;width:18px;height:18px;border-radius:50%;background:var(--ks,#eef3f8);position:relative;transition:transform .15s,background .12s}
+.chev::before{content:"";position:absolute;left:5.5px;top:5px;width:5px;height:5px;border-right:2px solid var(--k,#1f4e79);border-bottom:2px solid var(--k,#1f4e79);transform:rotate(45deg)}
+.row:hover{background:#f1f6fb}
+.row:hover .chev{background:var(--k,#1f4e79)}.row:hover .chev::before{border-color:#fff}
+.row:hover .ttl{text-decoration:underline;text-underline-offset:3px}
+.row:focus-visible{outline:2px solid var(--k,#1f4e79);outline-offset:-2px}
+.row[aria-expanded="true"]{background:#f6f9fc}
+.row[aria-expanded="true"] .chev{transform:rotate(180deg);background:var(--k,#1f4e79)}
+.row[aria-expanded="true"] .chev::before{border-color:#fff}
+.row[aria-expanded="true"] .ttl{color:var(--k,inherit)}
+.legend .hint{margin-left:auto;display:inline-flex;align-items:center;gap:.4rem;font-weight:600;color:#1f4e79;background:#eef3f8;border-radius:999px;padding:.2rem .7rem .2rem .3rem}
+.legend .hint .chev{background:#1f4e79}.legend .hint .chev::before{border-color:#fff}
+@media (max-width:900px){.legend .hint{margin-left:0}}
+</style>
+</head>
+<body>
+<nav class="site">
+  <div class="stripe"></div>
+  <div class="gutter"><div class="inner nav-inner">
+    <a class="logo" href="https://bokjiman.github.io/airlab/index.html"><span class="dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></span>AIR Lab</a>
+    <ul class="nav-links">
+      <li class="site-only"><a href="https://bokjiman.github.io/airlab/index.html#news">News</a></li>
+      <li class="site-only"><a href="https://bokjiman.github.io/airlab/index.html#publications">Publications</a></li>
+      <li class="site-only"><a href="https://bokjiman.github.io/airlab/statistics.html">Statistics</a></li>
+      <li class="site-only"><a href="https://bokjiman.github.io/airlab/journal-club.html">Journal Club</a></li>
+      <li class="site-only"><a href="https://bokjiman.github.io/airlab/research.html">Research</a></li>
+      <li class="site-only"><a href="https://bokjiman.github.io/airlab/practice.html">Practice</a></li>
+      <li><a href="#top" class="active">Funding</a></li>
+    </ul>
+  </div></div>
+</nav>
+
+<header class="head gutter" id="top">
+  <div class="inner">
+    <span class="sn">Resources: Graduate Funding Roadmap</span>
+    <h1>대학원생 연중 로드맵</h1>
+    <p>연구비, 장학금, 학술대회, 공모전을 1월부터 12월까지 한 장에 모았습니다. 막대는 접수 기간, 마름모는 개최일입니다. 줄을 누르면 지원 금액과 자격, 공고 원문이 열립니다.</p>
+    <div class="head-stats" id="stats"></div>
+    <div class="updated">2026년 공고 기준 · 마지막 확인 2026.12.31 · 매년 비슷한 시기에 열리지만 2027년 날짜는 공고 원문으로 다시 확인하세요</div>
+  </div>
+</header>
+
+<div class="bar gutter"><div class="inner" id="filters"></div></div>
+
+<main class="gutter"><div class="inner">
+  <section id="timeline">
+    <h2>연간 타임라인</h2>
+    <p class="sub">★은 우리 랩 주제(아동·청소년, 정신건강, 자살예방, 충북 지역)와 바로 맞닿은 항목입니다.</p>
+    <div class="legend">
+      <span><i class="lg-bar"></i>접수 기간</span>
+      <span><i class="lg-due"></i>마감일</span>
+      <span><i class="lg-ev"></i>개최·시상·발간</span>
+      <span><i class="lg-today"></i>오늘</span>
+      <span class="hint"><span class="chev" aria-hidden="true"></span>줄을 누르면 금액·자격·공고 원문이 아래로 펼쳐집니다</span>
+    </div>
+    <div class="tl" id="tl"></div>
+  </section>
+
+  <section id="monthly">
+    <h2>월별 체크리스트</h2>
+    <p class="sub">그 달에 마감하는 접수와 열리는 행사를 날짜순으로 정리했습니다.</p>
+    <div class="mcards" id="mcards"></div>
+  </section>
+
+  <section>
+    <div class="notes">
+      <strong>읽을 때 알아 둘 점</strong>
+      <ul>
+        <li>날짜는 따로 적지 않은 한 2026년 공고에서 옮겼습니다. 2025년 공고를 쓴 항목과 마감일만 확인한 항목은 줄에 표시해 두었습니다.</li>
+        <li>한국연구재단 2027년 인문사회 사업은 교육부 종합계획에 따라 2027년 1월부터 사업별 공고가 차례로 올라옵니다.</li>
+        <li>한국장학재단에는 인문사회계열 대학원생 전용 국가장학금이 없습니다. 인문100년장학금은 학부생, 석사·박사우수장학금은 이공계 대상입니다. 그래서 석·박사과정생 연구장려금이 사실상 가장 큰 장학 재원입니다.</li>
+        <li>민간 재단과 시·군 장학회는 대학 추천이나 주소지 요건이 붙는 경우가 많아 재단 공고에서 자격을 먼저 확인해야 합니다.</li>
+      </ul>
+    </div>
+  </section>
+</div></main>
+
+<footer class="gutter"><div class="inner">AIR Lab · 충북대학교 아동복지학과 · 문의 jayb.kim@cbnu.ac.kr</div></footer>
+
+<script>
+/* 대학원생 연중 로드맵 데이터. 날짜는 MM-DD, 별도 표시가 없으면 2026년 공고 기준.
+   span.t: apply(접수 기간) | due(마감일) | event(개최·시상) | notice(공고) | start(연구 개시) */
+const H='https://www.hibrain.net/research/researches/486/recruitments/115/recruits?listType=ING';
+const HS='https://www.hibrain.net/research/researches/486/recruitments/114/recruits?listType=ING';
+const NRF='https://www.hknu.ac.kr/bbs/sanhak/354/107251/download.do';
+const ITEMS=[
+/* ───── 연구비 ───── */
+{c:'grant',star:1,org:'한국연구재단',t:'인문사회학술연구교수 B유형',
+ s:[{t:'apply',a:'02-04',b:'02-11',l:'신청'},{t:'start',a:'06-01',l:'연구 개시'}],
+ amt:'연 2,000만 원 · 1년',who:'석사 또는 박사학위 소지자(만 64세 이하). 최근 5년 연구업적이 석사 3편, 박사 1편 이상이어야 합니다. 석사학위가 있는 박사과정생·수료생도 신청할 수 있고, 석사학위가 없는 석·박사 통합과정생은 신청할 수 없습니다.',
+ note:'처음 지원하면 성장연구 트랙, 수행 경험이 있으면 일반 트랙입니다. 2026년 약 1,295과제. 김준범 교수도 박사과정 때 B유형에 선정되었습니다. 2027년 세부 공고는 1월부터 순차 게시됩니다.',
+ u:'https://law.snu.ac.kr/bbs/board.php?bo_table=normal_board&wr_id=7127'},
+{c:'grant',org:'한국연구재단',t:'인문사회학술연구교수 A유형',tag:'졸업 후',
+ s:[{t:'apply',a:'02-02',b:'02-09',l:'신청'},{t:'start',a:'06-01',l:'연구 개시'}],
+ amt:'연 4,000만 원 · 5년(2+3)',who:'박사학위 소지자(만 60세 이하).',note:'박사학위 취득 직후를 대비해 미리 봐 둘 사업입니다. 2027년에는 국내 박사 취득 3년 이내, 만 39세 이하를 위한 인문사회성장연구(연 2,000만 원, 2년, 100명)도 신설됩니다.',u:NRF},
+{c:'grant',star:1,org:'충북학연구소',t:'충북학 연구자 발굴 및 지원사업',
+ s:[{t:'apply',a:'05-29',b:'06-21',l:'이메일 접수'}],
+ amt:'편당 250만 원 · 4편',who:'대학원 석사과정 2학기 이상 수료 연구자. 충북의 가치를 다루는 전 학문 분야.',
+ note:'전문 연구진 1:1 멘토링(2회 이상)을 받고, 연구물은 『충북학』에 실릴 기회가 주어집니다. 문의 043-279-5493.',u:'https://cbsi.re.kr/board/view/media/60'},
+{c:'grant',star:1,org:'충북학연구소',t:'『충북학』 수록 논문 공모',
+ s:[{t:'apply',a:'09-18',b:'10-08',l:'투고'},{t:'event',a:'11-15',l:'11월 심사'},{t:'event',a:'12-20',l:'12월 발간'}],
+ amt:'편당 200만 원',who:'소속·전공 제한 없음. 충북학 중심의 인문·사회·공학 융합 연구.',note:'2026년 제28집 기준입니다.',u:'https://cbsi.re.kr/board/view/media/32'},
+{c:'grant',star:1,org:'충주학연구소 (충주문화원 부설)',t:'『충주학 연구』 논문 모집',
+ s:[{t:'apply',a:'08-03',b:'10-02',l:'온라인 투고'},{t:'event',a:'12-15',l:'발행'}],
+ amt:'편당 최대 200만 원',who:'참여 제한 없음. 충주 지역과 관련된 인문·사회·자연계열 연구논문.',note:'심사료와 게재료가 없습니다. 다른 연구비를 받은 원고에는 지급되지 않습니다. 2026년 제7호 기준.',u:'https://linkareer.com/activity/340611'},
+{c:'grant',org:'사랑의열매 나눔문화연구소',t:'사랑의열매 학술연구지원 공모',
+ s:[{t:'apply',a:'08-03',b:'10-31',l:'이메일 접수'}],
+ amt:'일반연구자 200만 원(1건), 전문연구자 500만 원(3건)',who:'일반연구자 부문은 석사학위 과정생 이상. 필란트로피·비영리·나눔 관련 인문사회 연구.',note:'연구 기간은 이듬해 1~11월이며 학술지 게재료도 실비로 지원합니다.',u:'https://linkareer.com/activity/341492'},
+{c:'grant',org:'한국아동복지학회',t:'신진연구자 지원사업',basis:'2025년 공고 기준',
+ s:[{t:'apply',a:'03-13',b:'04-15',l:'지원서 접수'},{t:'event',a:'05-23',l:'춘계학술대회 시상'}],
+ amt:'과제당 최대 300만 원',who:'아동복지 분야 박사수료생, 박사학위 취득 후 5년 이하 연구자. 공동연구자는 석사과정생 이상.',note:'선정되면 이듬해 춘계학술대회 구두 발표와 『한국아동복지학』 투고 의무가 있습니다.',u:'https://childwelfare.or.kr/board/notice/article/258296'},
+{c:'grant',org:'초록우산 아동복지연구소',t:'『동광』 투고 논문 모집',
+ s:[{t:'due',a:'10-31',l:'해당 호 마감'}],
+ amt:'게재 시 편당 원고료 50만 원',who:'투고 자격 제한 없음. 아동 관련 모든 주제.',note:'수시 접수이며 심사료와 게재료가 없습니다.',u:'https://www.syu.ac.kr/blog/%EC%B4%88%EB%A1%9D%EC%9A%B0%EC%82%B0-%EB%8F%99%EA%B4%91-%EC%A0%9C121%EA%B6%8C-%EC%A0%9C2%ED%98%B8-%ED%88%AC%EA%B3%A0-%EB%85%BC%EB%AC%B8-%EB%AA%A8%EC%A7%91-%EC%95%88%EB%82%B4/'},
+
+/* ───── 장학금 ───── */
+{c:'sch',star:1,org:'한국연구재단',t:'인문사회 석사과정생 연구장려금',
+ s:[{t:'apply',a:'03-04',b:'03-11',l:'신청'},{t:'start',a:'09-01',l:'지원 개시'}],
+ amt:'1,200만 원 · 1년',who:'국내 대학원 전일제 석사과정생(1학기 이상 이수). 연구 기간 중 미취업, 단독 수행.',note:'직접비는 본인 학생인건비로만 씁니다. 신규 과제가 2026년 약 200건에서 2027년 300건으로 늘어납니다.',u:'https://www.mju.ac.kr/bbs/mjukr/141/229537/artclView.do'},
+{c:'sch',star:1,org:'한국연구재단',t:'인문사회 박사과정생 연구장려금',
+ s:[{t:'apply',a:'03-04',b:'03-11',l:'신청'},{t:'start',a:'09-01',l:'지원 개시'}],
+ amt:'연 2,000만 원 · 2년',who:'국내 대학원 전일제 박사과정 재학생과 수료생. 연구 기간 중 미취업, 단독 수행.',note:'신규 과제가 2026년 약 429건에서 2027년 500건으로 늘어납니다.',u:'https://www.mju.ac.kr/bbs/mjukr/141/229537/artclView.do'},
+{c:'sch',org:'관정이종환교육재단',t:'국내 대학원 장학생',
+ s:[{t:'apply',a:'02-16',b:'03-13',l:'대학 추천·서류'},{t:'event',a:'05-05',l:'5월 초 발표'}],
+ amt:'학기당 최대 600만 원 · 최대 4학기',who:'일반대학원 석사·박사·통합과정 신입생. 전 과정 평점 4.0/4.5 이상, 재단 지원 대학 총장 추천.',note:'대학 추천이 필요하므로 충북대학교 대학원 장학 담당에 추천 대상인지 먼저 확인하세요.',u:'https://mse.snu.ac.kr/wp-content/uploads/2025/11/2-1.-관정재단-2026년도-국내대학-장학생-선발계획기존.pdf'},
+{c:'sch',org:'용운장학재단',t:'대학원 장학생',
+ s:[{t:'apply',a:'12-21',b:'01-22',l:'모집'}],
+ amt:'생활비 학기당 500만 원 · 최대 4학기',who:'일반대학원 석사과정 신입생(통합과정 제외). 학부 평점 3.8/4.5 이상.',note:'자격과 금액은 서울대학교 공지 기준입니다. 학교별 추천 절차를 확인하세요.',u:'https://asia.snu.ac.kr/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/?mod=document&uid=785'},
+{c:'sch',org:'숲과나눔',t:'인재양성 프로그램 학업·연구 장학생',tag:'마감일만 확인',
+ s:[{t:'apply',a:'12-14',b:'01-05',l:'모집'}],amt:'공고 확인',who:'공고 확인',note:'하이브레인넷 목록에서 모집 기간만 확인했습니다.',u:HS},
+{c:'sch',org:'아산사회복지재단',t:'보건의료정책분야 대학원 장학생',tag:'마감일만 확인',
+ s:[{t:'due',a:'10-26',l:'마감'}],amt:'공고 확인',who:'공고 확인',note:'하이브레인넷 목록에서 마감일만 확인했습니다.',u:HS},
+{c:'sch',org:'민간 장학재단',t:'연말연초 장학생 모집 (대상·종근당고촌·성옥·우양·백엽·OK배정)',tag:'자격은 재단별 확인',
+ s:[{t:'apply',a:'12-07',b:'02-12',l:'모집 집중 시기'}],amt:'재단별 상이',who:'재단마다 학부·대학원 대상이 다릅니다.',
+ note:'2027학년도 모집 기간입니다. 대상문화재단 12/7~1/20, OK배정장학재단 12/7~1/11, 성옥문화재단 12/21~1/29, 백엽장학재단 12/21~2/12, 종근당고촌재단 12/22~1/20, 우양재단 12/23~1/15.',u:HS},
+{c:'sch',org:'충북 시·군 장학회',t:'제천·괴산·음성·옥천·진천 장학생 모집',tag:'주소지 요건 확인',
+ s:[{t:'due',a:'03-27',l:'제천'},{t:'due',a:'04-14',l:'괴산'},{t:'due',a:'04-24',l:'음성'},{t:'due',a:'04-27',l:'옥천'},{t:'due',a:'05-22',l:'진천'},{t:'due',a:'10-23',l:'진천(하반기)'}],
+ amt:'장학회별 상이',who:'해당 시·군 주소지 요건이 있고, 대학원생 포함 여부는 장학회마다 다릅니다.',note:'하이브레인넷 목록에서 2026년 마감일을 확인했습니다.',u:HS},
+
+/* ───── 학술대회 ───── */
+{c:'conf',star:1,org:'대한신경정신의학회',t:'춘계학술대회',s:[{t:'event',a:'04-16',b:'04-17',l:'개최'}],amt:'',who:'',note:'2026년 4월 16~17일.',u:'https://www.knpa.or.kr/content/event/calendar_list.php'},
+{c:'conf',star:1,org:'대한신경정신의학회',t:'추계학술대회',s:[{t:'event',a:'10-16',b:'10-17',l:'개최'}],amt:'',who:'',note:'2026년 10월 16~17일.',u:'https://www.knpa.or.kr/content/event/calendar_list.php'},
+{c:'conf',org:'정신의학 분과학회',t:'소아청소년·청소년·사회정신의학회 학술대회',
+ s:[{t:'event',a:'05-08',l:'청소년정신의학회 춘계'},{t:'event',a:'06-05',l:'사회정신의학회 춘계'},{t:'event',a:'11-06',l:'청소년정신의학회 추계'},{t:'event',a:'11-12',l:'소아청소년정신의학회 추계'},{t:'event',a:'12-04',l:'사회정신의학회 추계'}],
+ amt:'',who:'',note:'대한청소년정신의학회 5/8·11/6, 대한사회정신의학회 6/5·12/4, 대한소아청소년정신의학회 추계 11/12.',u:'https://www.knpa.or.kr/content/event/calendar_list.php'},
+{c:'conf',star:1,org:'한국정신건강사회복지학회',t:'추계학술대회',
+ s:[{t:'apply',a:'09-14',b:'10-02',l:'자유주제·포스터 신청'},{t:'event',a:'11-20',l:'개최'}],
+ amt:'',who:'발표 신청은 당해 연도 정회원(연회비 납부자).',note:'2026년은 국립정신건강센터에서 열렸고 자살예방·아동청소년·정책 분과 세션이 있었습니다. 발표 자료 제출은 10월 30일까지.',u:'https://kamhsw.org/board/notice/article/284949'},
+{c:'conf',star:1,org:'한국자살예방협회',t:'자살예방종합학술대회 · 학술초록 공모',
+ s:[{t:'apply',a:'06-22',b:'07-17',l:'학술초록 접수'},{t:'event',a:'09-04',l:'개최·현장 시상'}],
+ amt:'당일 우수작 현장 시상',who:'학술적 주제, 실무, 석·박사 학위논문, 기타 자살예방 주제.',note:'2026년 제20회는 백범김구기념관에서 열렸습니다. 이미 제출한 초록은 중복 접수할 수 없고, 포스터 게시자도 참가 접수와 참가비 납부가 필요합니다.',u:'http://suicideprevention.or.kr/04_sub/01_sub.html'},
+{c:'conf',org:'한국자살예방연구실천협회(KASPRA)',t:'춘계학술대회',s:[{t:'event',a:'05-30',l:'개최'}],amt:'',who:'',note:'2026년 5월 30일 서울시자살예방센터.',u:'http://www.docdocdoc.co.kr/news/articleView.html?idxno=3039668'},
+{c:'conf',star:1,org:'한국사회복지학회 외 16개 학회',t:'사회복지 공동학술대회',
+ s:[{t:'apply',a:'07-01',b:'07-31',l:'자유발표 초록'},{t:'due',a:'10-08',l:'포스터 신청 마감'},{t:'event',a:'10-23',b:'10-24',l:'개최'}],
+ amt:'대학원생 참가비 3만~5만 원',who:'자유발표에 대학원생 세션이 따로 있습니다.',note:'2026년 숭실대학교. 선정 결과 8/14, 발표 원고 마감 9/30, 사전등록 8/28~10/9. 한국아동복지학회·한국청소년복지학회·한국학교사회복지학회가 함께합니다.',u:'https://kasw.org/board/info/article/277886'},
+{c:'conf',org:'한국아동복지학회',t:'춘계학술대회',s:[{t:'due',a:'04-27',l:'포스터 원고 마감'},{t:'event',a:'05-08',l:'개최'}],amt:'',who:'',note:'추계학술대회는 10월 초에 공지됩니다.',u:'https://childwelfare.or.kr/board/notice'},
+{c:'conf',org:'한국청소년복지학회',t:'추계학술대회 (공동학술대회 세션)',s:[{t:'apply',a:'08-12',b:'08-21',l:'주제·포스터 발표자 모집'},{t:'event',a:'10-23',b:'10-24',l:'개최'}],amt:'',who:'',note:'사회복지 공동학술대회 안에서 전문 세션으로 열립니다.',u:'http://www.youthwelfare.org/'},
+{c:'conf',star:1,org:'육아정책연구소',t:'한국아동패널 · 영유아 교육·보육 패널 공동학술대회',
+ s:[{t:'event',a:'09-04',l:'개최·시상'}],amt:'대학원생 논문 최우수·우수·장려상',who:'',note:'2026년 제17회는 9월 4일 대한상공회의소에서 열렸습니다. 논문 공모 일정은 육아정책연구소 공고를 확인하세요.',u:'https://childfamily.snu.ac.kr/33719/'},
+{c:'conf',star:1,org:'한국청소년정책연구원',t:'한국아동·청소년패널 학술대회',
+ s:[{t:'apply',a:'04-06',b:'04-24',l:'연구계획서'},{t:'event',a:'11-20',l:'개최'}],amt:'시상 규모 400만 원',who:'대학원생 세션과 일반 세션을 따로 공모합니다.',note:'2026년 제15회 기준.',u:'https://childwelfare.or.kr/board/notice/article/274593'},
+{c:'conf',org:'한국청소년정책연구원',t:'다문화청소년패널 학술대회',s:[{t:'due',a:'05-08',l:'연구계획서 마감'},{t:'event',a:'11-18',l:'개최'}],amt:'',who:'',note:'',u:'https://childfamily.snu.ac.kr/32494/'},
+
+/* ───── 공모전 ───── */
+{c:'contest',star:1,org:'한국청소년학회 (청소년학연구)',t:'대학원생을 위한 논문공모전',
+ s:[{t:'apply',a:'06-30',b:'10-31',l:'참가 신청'},{t:'due',a:'12-11',l:'논문 제출 마감'}],
+ amt:'대상 1·최우수 1·우수 2·장려 3편. 상금과 게재료 50% 감면',who:'석·박사 재학생과 휴학생, 박사 수료 후 3년 이내 신진연구자(학회 준회원 이상).',
+ note:'참가 신청 때 논문계획서와 재학(수료)증명서를 냅니다. 지도교수 공동연구 논문, 졸업논문과 이를 수정한 논문, 이미 발표한 논문은 지원할 수 없습니다. 심사·시상은 이듬해 2월.',u:'https://www.kyra.or.kr/competition/index.asp'},
+{c:'contest',star:1,org:'한국자살예방협회',t:'생명사랑대상 수상자 추천',
+ s:[{t:'apply',a:'06-22',b:'07-17',l:'추천서 접수'},{t:'event',a:'09-04',l:'시상'}],
+ amt:'',who:'자살 관련 학술연구·논문에 공헌한 개인, 생명존중문화 확산에 헌신한 개인·단체, 언론인.',note:'자살예방종합학술대회 당일에 시상합니다.',u:'http://suicideprevention.or.kr/04_sub/01_sub.html'},
+{c:'contest',org:'한국자살예방연구실천협회(KASPRA)',t:'자살예방 정책&실천 공모전',
+ s:[{t:'due',a:'07-31',l:'제안서 마감'},{t:'event',a:'08-20',l:'수상작 발표'}],amt:'총상금 1,000만 원',who:'자살예방 캠페인 연구, 실천, 인문사회 3개 부문.',note:'수상작은 이듬해 학술대회에서 발표합니다.',u:'https://www.fnnews1.com/news/articleView.html?idxno=108065'},
+{c:'contest',org:'질병관리청·중앙손상관리센터',t:'국가손상통계자료 활용 연구 공모전',
+ s:[{t:'apply',a:'07-15',b:'10-02',l:'초록 접수'}],amt:'최우수 100만·우수 50만·장려 30만 원',who:'보건·의학·역학·보건정책 분야 대학원생과 연구자.',note:'퇴원손상·응급실손상환자 심층조사 등 4종 자료를 씁니다. 자해·자살 손상 연구에 활용할 수 있습니다.',u:'https://linkareer.com/activity/351627'},
+{c:'contest',org:'한국보건사회연구원',t:'한국복지패널 대학원생 논문경진대회',basis:'접수 일정은 2025년 기준',
+ s:[{t:'due',a:'05-16',l:'연구계획서'},{t:'due',a:'08-08',l:'최종 논문'},{t:'event',a:'09-17',l:'발표·시상'}],amt:'최우수 200만·우수 100만·장려 50만 원(2025년)',who:'대학원 재학·휴학·수료생, 졸업예정자.',note:'2026년 대회는 9월 17일에 열렸습니다.',u:'https://www.kihasa.re.kr/news/event/view?seq=76818'},
+{c:'contest',org:'한국보건사회연구원',t:'한국의료패널 대학원생 논문경진대회',
+ s:[{t:'apply',a:'08-10',b:'10-16',l:'논문 공모'},{t:'event',a:'12-18',l:'학술대회'}],amt:'최우수 300만·우수 200만·장려 100만 원',who:'석사·박사과정생과 수료생.',note:'',u:'https://www.kihasa.re.kr/news/notice/view?seq=76354'},
+{c:'contest',org:'한국장애인고용공단',t:'장애인고용패널 대학원생 논문경진대회',
+ s:[{t:'apply',a:'04-01',b:'06-29',l:'연구계획서'},{t:'due',a:'10-06',l:'최종 논문'},{t:'event',a:'11-06',l:'시상'}],amt:'최우수 200만·우수 100만·장려 70만 원',who:'국내외 대학원 석·박사과정 재학생(휴학생·연구생 포함).',note:'',u:'https://linkareer.com/activity/317617'},
+{c:'contest',org:'한국장애인개발원',t:'장애인삶 패널조사 대학원생 논문경진대회',s:[{t:'event',a:'10-01',l:'학술대회'}],amt:'최우수 300만·우수 150만·장려 50만 원',who:'석·박사과정 재학·휴학·수료생.',note:'접수 일정은 장애통계데이터포털 공고를 확인하세요.',u:'https://health.snu.ac.kr/%EC%84%B8%EB%AF%B8%EB%82%98%EC%A0%95%EB%B3%B4/?mod=document&uid=5227'},
+{c:'contest',org:'삼성꿈장학재단',t:'교육소외 아동청소년 종단연구 대학원생 논문대회',s:[{t:'notice',a:'04-15',l:'4월 공고'}],amt:'',who:'대학원생 논문대회와 박사학위 소지자 논문공모를 함께 진행합니다.',note:'마감일은 재단 공고문을 확인하세요.',u:'https://childwelfare.or.kr/board/notice/article/275513'},
+{c:'contest',org:'한국여성정책연구원',t:'KWDI 대학원생 패널논문경진대회',basis:'2025년 공고 기준',
+ s:[{t:'due',a:'08-28',l:'연구계획서'},{t:'due',a:'10-22',l:'최종 논문'},{t:'event',a:'12-04',l:'시상·발표'}],amt:'최우수 200만·우수 100만·장려 50만 원',who:'국내외 대학원 재학생과 휴학생.',note:'',u:'https://gsis.kwdi.re.kr/gsis/kr/board/BoardDetail.html?board_seq=14019&rootId=2005000&searchType=subject&pageIndex=1&board_class=BOARD24&menuId=2005101&pageUnit=10&lastIndex=10'},
+{c:'contest',org:'한국직업능력연구원',t:'KRIVET 학술대회 대학원생 논문 경진대회',s:[{t:'due',a:'07-13',l:'연구계획서(연장 마감)'}],amt:'',who:'대학원 재학생과 수료생. KEEP·HCCP·PIAAC 자료 활용.',note:'',u:'https://www.hansung.ac.kr/bbs/gshansung/2182/223014/artclView.do'},
+{c:'contest',org:'국민연금연구원',t:'국민노후보장패널 학술대회 대학원생 논문경진',s:[{t:'apply',a:'12-11',b:'12-27',l:'연구계획서'},{t:'event',a:'06-30',l:'이듬해 6월 말~7월 초 학술대회'}],amt:'최우수 200만·우수 100만·장려 50만 원',who:'국내외 대학원 석·박사과정 재학생과 휴학생.',note:'',u:'https://linkareer.com/activity/370824'},
+{c:'contest',org:'한국고용정보원',t:'고용패널조사 학술대회 연구계획서 공모',tag:'마감일만 확인',s:[{t:'due',a:'01-30',l:'마감'}],amt:'',who:'',note:'하이브레인넷 목록에서 마감일만 확인했습니다.',u:H},
+{c:'contest',org:'서울연구원',t:'서울청년패널조사 청년논문 공모전',tag:'마감일만 확인',s:[{t:'due',a:'04-10',l:'마감'}],amt:'',who:'',note:'하이브레인넷 목록에서 마감일만 확인했습니다.',u:H},
+{c:'contest',org:'청년재단',t:'청년연구 아이디어 공모전',tag:'마감일만 확인',s:[{t:'due',a:'06-03',l:'마감'}],amt:'',who:'',note:'하이브레인넷 목록에서 마감일만 확인했습니다.',u:H},
+{c:'contest',org:'한국여성심리학회',t:'학술연구 공모전',tag:'마감일만 확인',s:[{t:'due',a:'06-30',l:'마감'}],amt:'',who:'',note:'하이브레인넷 목록에서 마감일만 확인했습니다.',u:H},
+{c:'contest',org:'한국사회복지질적연구학회',t:'우수연구지원상·우수논문상',tag:'마감일만 확인',s:[{t:'due',a:'07-31',l:'마감'}],amt:'',who:'',note:'하이브레인넷 목록에서 마감일만 확인했습니다.',u:H},
+{c:'contest',org:'이민정책연구원',t:'대학원생 대상 이민정책연구 논문공모전',tag:'마감일만 확인',s:[{t:'due',a:'09-30',l:'마감'}],amt:'',who:'',note:'하이브레인넷 목록에서 마감일만 확인했습니다. 다문화·이주배경 청소년 연구에 맞습니다.',u:H},
+{c:'contest',org:'참여연대 참여사회연구소',t:'신진학자 논문상',tag:'마감일만 확인',s:[{t:'due',a:'10-25',l:'마감'}],amt:'',who:'',note:'',u:'https://peoplepower21.org/research/2027414'}
+];
+
+const CATS=[['grant','연구비'],['sch','장학금'],['conf','학술대회'],['contest','공모전']];
+const DIM=[31,28,31,30,31,30,31,31,30,31,30,31];
+const doy=s=>{const [m,d]=s.split('-').map(Number);let n=d-1;for(let i=0;i<m-1;i++)n+=DIM[i];return n};
+const pct=s=>doy(s)/365*100;
+const md=s=>{const [m,d]=s.split('-').map(Number);return m+'/'+d};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const now=new Date();const nowKey=String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+let state={cat:'all',star:false};
+try{const s=JSON.parse(localStorage.getItem('airlab-funding')||'{}');if(s.cat)state.cat=s.cat;state.star=!!s.star}catch(e){}
+const save=()=>{try{localStorage.setItem('airlab-funding',JSON.stringify(state))}catch(e){}};
+const visible=()=>ITEMS.filter(i=>(state.cat==='all'||i.c===state.cat)&&(!state.star||i.star));
+
+function stats(){
+  const el=document.getElementById('stats');
+  el.innerHTML=CATS.map(([k,n])=>`<div class="hs"><b>${ITEMS.filter(i=>i.c===k).length}</b><span>${n}</span></div>`).join('');
+}
+function filters(){
+  const el=document.getElementById('filters');
+  const b=(k,n,cls)=>`<button class="pill ${cls||''} ${state.cat===k?'on':''}" data-cat="${k}" aria-pressed="${state.cat===k}">${k==='all'?'':'<i class="sw"></i>'}${n}<span class="n">${k==='all'?ITEMS.length:ITEMS.filter(i=>i.c===k).length}</span></button>`;
+  el.innerHTML=b('all','전체')+CATS.map(([k,n])=>b(k,n,'c-'+k)).join('')+
+   `<span class="vsep"></span><button class="pill ${state.star?'on':''}" data-star="1" aria-pressed="${state.star}">★ 핵심만</button><span class="spacer"></span><a class="jump" href="#timeline">타임라인</a><a class="jump" href="#monthly">월별</a>`;
+  el.querySelectorAll('[data-cat]').forEach(x=>x.addEventListener('click',()=>{state.cat=x.dataset.cat;save();render()}));
+  el.querySelector('[data-star]').addEventListener('click',()=>{state.star=!state.star;save();render()});
+}
+function marks(it){
+  let h='';const occ=[],caps=[];
+  const CW=.82; /* 글자 하나가 차지하는 폭(트랙 대비 %) 추정 */
+  it.s.forEach(sp=>{
+    const a=pct(sp.a);let lab,l,r;
+    if(sp.t==='apply'||(sp.t==='event'&&sp.b)){
+      const cls=sp.t==='apply'?'seg':'evr';lab=sp.l+' '+md(sp.a)+'~'+md(sp.b);
+      if(doy(sp.b)<doy(sp.a)){
+        h+=`<span class="${cls} cont-r" style="left:${a}%;right:0" title="${esc(lab)}"></span><span class="${cls} cont-l" style="left:0;width:${pct(sp.b)+.3}%" title="${esc(lab)}"></span>`;
+        l=a;r=100;occ.push([0,pct(sp.b)+.3]);
+      }else{
+        const w=Math.max(pct(sp.b)-a+.28,.9);h+=`<span class="${cls}" style="left:${a}%;width:${w}%" title="${esc(lab)}"></span>`;l=a;r=a+w;
+      }
+    }else{
+      const cls={due:'due',event:'ev',notice:'ntc',start:'st'}[sp.t];lab=sp.l+' '+md(sp.a);
+      h+=`<span class="${cls}" style="left:${a}%" title="${esc(lab)}"></span>`;l=a-.8;r=a+.8;
+    }
+    occ.push([l,r]);caps.push({l,r,lab,len:lab.length*CW});
+  });
+  const free=(x,y)=>x>=0&&y<=100&&!occ.some(o=>x<o[1]+.3&&y>o[0]-.3);
+  caps.forEach(c=>{
+    const rl=c.r+.5,ll=c.l-.5-c.len;
+    if(free(rl,rl+c.len)){h+=`<span class="cap" style="left:${rl}%">${esc(c.lab)}</span>`;occ.push([rl,rl+c.len])}
+    else if(free(ll,c.l-.5)){h+=`<span class="cap r" style="left:${c.l-.5}%">${esc(c.lab)}</span>`;occ.push([ll,c.l-.5])}
+  });
+  return h;
+}
+function timeline(){
+  const el=document.getElementById('tl');const vis=visible();
+  const mnow=now.getMonth();
+  let h=`<div class="months"><div class="lh">기관 · 사업</div><div class="mgrid">${DIM.map((_,i)=>`<div class="m${i===mnow?' now':''}">${i+1}월</div>`).join('')}</div></div>`;
+  CATS.forEach(([k,n])=>{
+    const rows=vis.filter(i=>i.c===k);if(!rows.length)return;
+    h+=`<div class="grp c-${k}"><i></i>${n}<small>${rows.length}건</small></div>`;
+    rows.forEach(it=>{
+      const idx=ITEMS.indexOf(it);
+      h+=`<div class="row c-${k}" role="button" tabindex="0" aria-expanded="false" data-i="${idx}">
+        <div class="lab" title="${esc(it.org+' · '+it.t)} (눌러서 자세히 보기)"><span class="chev" aria-hidden="true"></span><span class="star">${it.star?'★':''}</span><span class="ttl">${esc(it.t)}</span><span class="org">${esc(it.org)}</span>${it.basis||it.tag?`<span class="tag">${esc(it.basis?'2025 기준':it.tag==='졸업 후'?'졸업 후':'확인 필요')}</span>`:''}</div>
+        <div class="track"><span class="today" style="left:${pct(nowKey)}%"></span>${marks(it)}</div>
+        <div class="detail"><dl class="dgrid">
+          <div><dt>일정</dt><dd><ul>${it.s.map(sp=>`<li>${esc(sp.l)}: ${md(sp.a)}${sp.b?' ~ '+md(sp.b):''}</li>`).join('')}</ul></dd></div>
+          ${it.amt?`<div><dt>지원·시상</dt><dd>${esc(it.amt)}</dd></div>`:''}
+          ${it.who?`<div><dt>자격</dt><dd>${esc(it.who)}</dd></div>`:''}
+          ${it.note?`<div><dt>메모</dt><dd>${esc(it.note)}</dd></div>`:''}
+        </dl><a class="src" href="${esc(it.u)}" target="_blank" rel="noopener">공고·출처 보기 ↗</a></div>
+      </div>`;
+    });
+  });
+  if(!vis.length)h+='<div style="padding:2rem;color:var(--light)">조건에 맞는 항목이 없습니다.</div>';
+  el.innerHTML=h;
+  el.querySelectorAll('.row').forEach(r=>{
+    const tog=e=>{if(e.target.closest('a'))return;r.setAttribute('aria-expanded',r.getAttribute('aria-expanded')!=='true')};
+    r.addEventListener('click',tog);r.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog(e)}});
+  });
+}
+function monthly(){
+  const el=document.getElementById('mcards');const vis=visible();const mnow=now.getMonth();
+  let h='';
+  for(let m=1;m<=12;m++){
+    const ev=[];
+    vis.forEach(it=>it.s.forEach(sp=>{
+      const am=+sp.a.slice(0,2),bm=sp.b?+sp.b.slice(0,2):null;
+      if(sp.t==='apply'){
+        if(bm===m)ev.push({d:sp.b,k:'마감',o:0,it,l:sp.l});
+        else if(am===m)ev.push({d:sp.a,k:'접수 시작',o:1,it,l:sp.l});
+      }else if(sp.t==='due'&&am===m)ev.push({d:sp.a,k:'마감',o:0,it,l:sp.l});
+      else if(sp.t==='event'&&am===m)ev.push({d:sp.a,k:'개최',o:1,it,l:sp.l});
+      else if(sp.t==='notice'&&am===m)ev.push({d:sp.a,k:'공고',o:1,it,l:sp.l});
+    }));
+    ev.sort((x,y)=>doy(x.d)-doy(y.d));
+    h+=`<div class="mc${m-1===mnow?' now':''}"><h3>${m}월<small>${ev.filter(e=>e.k==='마감').length}건 마감</small></h3>`+
+      (ev.length?`<ul>${ev.map(e=>`<li class="c-${e.it.c}"><span class="d">${md(e.d)}</span><span><span class="k${e.o?' o':''}">${e.k}</span>${esc(e.it.t)}${e.l&&!/^(마감|개최|신청|모집)$/.test(e.l)?` <span style="color:var(--light)">· ${esc(e.l)}</span>`:''}</span></li>`).join('')}</ul>`:'<div class="none">이 달에 확인된 일정이 없습니다.</div>')+'</div>';
+  }
+  el.innerHTML=h;
+}
+function render(){filters();timeline();monthly()}
+stats();render();
+</script>
+</body>
+</html>
